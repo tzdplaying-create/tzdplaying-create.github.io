@@ -1,59 +1,41 @@
 /* =========================================
-   FINE-ART EXHIBITION MOTION STAGE
+   FULL-WIDTH WORKFLOW STAGE (LINEAR / VERCEL)
 ========================================= */
 .motion-tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 28px;
+  gap: 10px;
+  margin-bottom: 16px;
 }
 
 .motion-tab {
-  position: relative;
   text-align: left;
-  padding: 20px 20px 20px 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  transition: opacity 240ms ease;
-  opacity: 0.56;
-}
-
-.motion-tab:not(:first-child) {
-  padding-left: 24px;
-  border-left: 1px solid var(--line);
+  gap: 4px;
+  opacity: 0.72;
+  transition: border-color 200ms ease, opacity 200ms ease, box-shadow 220ms ease;
 }
 
 .motion-tab:hover {
-  opacity: 0.88;
+  opacity: 1;
+  border-color: var(--line-strong);
 }
 
 .motion-tab.is-active {
   opacity: 1;
-}
-
-.motion-tab::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  background: var(--ink);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 420ms var(--ease-expo);
-}
-
-.motion-tab.is-active::after {
-  transform: scaleX(1);
+  border-color: var(--accent-border);
+  box-shadow: 0 10px 24px -18px rgba(37, 99, 235, 0.35);
 }
 
 .motion-tab__idx {
   font-family: var(--font-mono);
   font-size: 10px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   color: var(--muted);
 }
 
@@ -62,38 +44,38 @@
 }
 
 .motion-tab__title {
-  font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 14.5px;
   font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--ink);
 }
 
-/* Gallery Exhibition Plate */
 .motion-stage {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   min-width: 0;
 }
 
 .motion-stage__bar {
-  padding: 14px 24px;
+  padding: 12px 20px;
   border-bottom: 1px solid var(--line);
+  background: #fafafa;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
 .motion-stage__meta {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   font-family: var(--font-mono);
   font-size: 10.5px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   color: var(--ink-2);
 }
 
@@ -113,30 +95,31 @@
 .wf-ctrl-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 0 12px;
-  border-radius: 999px;
+  gap: 5px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 7px;
   border: 1px solid var(--line);
+  background: var(--surface);
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
+  font-size: 10px;
+  letter-spacing: 0.06em;
   color: var(--ink-2);
-  transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease;
+  transition: border-color 180ms ease, color 180ms ease;
 }
 
 .wf-ctrl-btn:hover {
   border-color: var(--ink);
-  background: var(--ink);
-  color: var(--bg);
+  color: var(--ink);
 }
 
-/* Pure Archival Print Canvas */
 .motion-canvas {
   position: relative;
   width: 100%;
   background-color: var(--surface);
-  padding: clamp(12px, 2.4vw, 28px);
+  background-image: radial-gradient(circle at 1px 1px, rgba(9, 9, 11, 0.045) 1px, transparent 0);
+  background-size: 22px 22px;
+  padding: clamp(12px, 2vw, 24px);
   overflow: hidden;
 }
 
@@ -147,39 +130,35 @@
   user-select: none;
 }
 
-/* Understated Museum Caption Bar */
 .motion-stage__foot {
-  padding: 18px 24px;
+  padding: 16px 22px;
   border-top: 1px solid var(--line);
-  background: var(--bg);
+  background: #fafafa;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
 .motion-stage__caption {
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--ink-2);
-  max-width: 620px;
-  line-height: 1.65;
+  max-width: 580px;
+  line-height: 1.6;
 }
 
 .motion-stage__specs {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 8px;
   flex-wrap: wrap;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--muted);
 }
 
-/* Synchronized 5-Stage Keynote Scrubber Rail */
+/* Synchronized 5-Stage Phase Rail */
 .phase-rail {
-  margin-top: 16px;
-  padding-top: 14px;
+  margin-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid var(--line-faint);
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -187,19 +166,18 @@
 }
 
 .phase-rail__step {
-  position: relative;
-  padding-top: 10px;
+  padding-top: 8px;
   border-top: 2px solid var(--line);
   display: flex;
   align-items: baseline;
-  gap: 7px;
+  gap: 6px;
   opacity: 0.45;
-  transition: border-color 320ms var(--ease-expo), opacity 280ms ease;
+  transition: border-color 260ms var(--ease-expo), opacity 220ms ease;
 }
 
 .phase-rail__step.is-done {
   border-top-color: var(--emerald);
-  opacity: 0.78;
+  opacity: 0.8;
 }
 
 .phase-rail__step.is-current {
@@ -213,7 +191,7 @@
 }
 
 .phase-rail__label {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
   color: var(--ink);
   white-space: nowrap;
@@ -224,12 +202,6 @@
 @media (max-width: 900px) {
   .motion-tabs {
     grid-template-columns: 1fr;
-  }
-
-  .motion-tab:not(:first-child) {
-    padding-left: 0;
-    border-left: 0;
-    border-top: 1px solid var(--line);
   }
 
   .phase-rail {

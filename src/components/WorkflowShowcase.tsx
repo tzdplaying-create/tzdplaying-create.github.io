@@ -13,22 +13,22 @@ export function WorkflowShowcase() {
   const current = MOTION_SCENES.find((s) => s.id === activeId) ?? MOTION_SCENES[0]
 
   return (
-    <section className="section" id="workflows">
+    <section className="section section--bordered section--subtle" id="workflows">
       <div className="container">
         <div className="section-head" data-reveal>
           <div>
             <div className="eyebrow">
-              <span className="eyebrow__bar" aria-hidden="true" />
-              <span>01 / SYSTEMS IN MOTION</span>
+              <span className="eyebrow__dot" aria-hidden="true" />
+              <span>02 / END-TO-END WORKFLOW</span>
             </div>
-            <h2 className="section-head__title">看系统如何运转。</h2>
+            <h2 className="section-head__title">完整闭环如何协同运转。</h2>
           </div>
           <p className="section-head__desc">
-            省去冗长说明书，直接观看 AI 工作流如何读取、组装、自动填报与归档。
+            从原始报告入台、AI 光学抽取、ESO 签章、Playwright 自动填报到四级归档。
           </p>
         </div>
 
-        <div className="motion-tabs" role="tablist" aria-label="切换动态工作流">
+        <div className="motion-tabs" role="tablist" aria-label="切换全链路演示">
           {MOTION_SCENES.map((scene) => {
             const isActive = scene.id === activeId
             return (
@@ -52,14 +52,14 @@ export function WorkflowShowcase() {
           })}
         </div>
 
-        <div className="motion-stage" role="tabpanel" data-cursor="LIVE">
+        <div className="motion-stage" role="tabpanel">
           <div className="motion-stage__bar">
             <div className="motion-stage__meta">
               <span>
                 <i className={`wf-live-dot${paused ? ' is-paused' : ''}`} aria-hidden="true" />
                 {paused ? 'PAUSED' : 'LIVE LOOP'}
               </span>
-              <span>—</span>
+              <span>/</span>
               <span>{current.title}</span>
             </div>
 
@@ -99,7 +99,9 @@ export function WorkflowShowcase() {
             <p className="motion-stage__caption">{current.caption}</p>
             <div className="motion-stage__specs">
               {current.specs.map((spec) => (
-                <span key={spec}>{spec}</span>
+                <span className="tag-chip" key={spec}>
+                  {spec}
+                </span>
               ))}
             </div>
           </div>

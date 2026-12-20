@@ -1,0 +1,532 @@
+/* =========================================
+   LINEAR / VERCEL / STRIPE BENTO GRID
+========================================= */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.bento-card {
+  --speed: 1;
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: border-color 240ms ease, box-shadow 280ms ease, transform 300ms var(--ease-expo);
+}
+
+.bento-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(37, 99, 235, 0.055),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 280ms ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bento-card:hover {
+  border-color: rgba(37, 99, 235, 0.34);
+  box-shadow: 0 22px 48px -34px rgba(9, 9, 11, 0.2), 0 0 0 1px rgba(37, 99, 235, 0.08);
+  transform: translateY(-2px);
+}
+
+.bento-card:hover::before {
+  opacity: 1;
+}
+
+.bento-card--wide {
+  grid-column: span 7;
+}
+
+.bento-card--compact {
+  grid-column: span 5;
+}
+
+/* Upper Visual Micro-Animation Stage */
+.bento-card__stage {
+  position: relative;
+  height: 272px;
+  padding: 20px;
+  background-color: var(--bg-subtle);
+  background-image: radial-gradient(circle at 1px 1px, rgba(9, 9, 11, 0.06) 1px, transparent 0);
+  background-size: 20px 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bento-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 232px;
+  display: block;
+}
+
+/* Lower Crisp Copy Footer */
+.bento-card__copy {
+  padding: 20px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.bento-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bento-card__title {
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.bento-card__code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.bento-card__desc {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+/* =========================================
+   MICRO-ANIMATION 01: FILE TRANSFER & PARSE
+========================================= */
+@keyframes fileFlowIn {
+  0% {
+    transform: translateX(-18px) scale(0.92);
+    opacity: 0;
+  }
+  18% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+  44% {
+    transform: translateX(132px) scale(0.96);
+    opacity: 1;
+  }
+  56% {
+    transform: translateX(158px) scale(0.84);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(158px) scale(0.84);
+    opacity: 0;
+  }
+}
+
+@keyframes scanBeamFlash {
+  0%, 34%, 64%, 100% {
+    transform: translateY(-28px);
+    opacity: 0;
+  }
+  44% {
+    transform: translateY(-22px);
+    opacity: 0.95;
+  }
+  56% {
+    transform: translateY(26px);
+    opacity: 0.95;
+  }
+}
+
+@keyframes nodePulseCore {
+  0%, 34%, 66%, 100% {
+    transform: scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.85;
+  }
+}
+
+@keyframes rowEmerge {
+  0%, 42% {
+    transform: translateY(8px);
+    opacity: 0.18;
+  }
+  56%, 86% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-4px);
+    opacity: 0.18;
+  }
+}
+
+.bento-file-a {
+  animation: fileFlowIn 4.8s var(--ease-silk) infinite;
+}
+
+.bento-file-b {
+  animation: fileFlowIn 4.8s var(--ease-silk) -2.4s infinite;
+}
+
+.bento-scan-laser {
+  animation: scanBeamFlash 2.4s ease-in-out infinite;
+}
+
+.bento-core-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodePulseCore 2.4s ease-in-out infinite;
+}
+
+.bento-row-1 {
+  animation: rowEmerge 2.4s var(--ease-expo) 0.05s infinite;
+}
+
+.bento-row-2 {
+  animation: rowEmerge 2.4s var(--ease-expo) 0.22s infinite;
+}
+
+.bento-row-3 {
+  animation: rowEmerge 2.4s var(--ease-expo) 0.38s infinite;
+}
+
+.bento-card:hover .bento-file-a,
+.bento-card:hover .bento-file-b {
+  animation-duration: 3.4s;
+}
+
+.bento-card:hover .bento-scan-laser,
+.bento-card:hover .bento-core-ring,
+.bento-card:hover .bento-row-1,
+.bento-card:hover .bento-row-2,
+.bento-card:hover .bento-row-3 {
+  animation-duration: 1.7s;
+}
+
+/* =========================================
+   MICRO-ANIMATION 02: VISUAL SCAN & EXTRACT
+========================================= */
+@keyframes verticalScanner {
+  0% {
+    transform: translateY(0px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(144px);
+    opacity: 0;
+  }
+}
+
+@keyframes hitTargetOne {
+  0%, 18%, 94%, 100% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  26%, 84% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hitTargetTwo {
+  0%, 54%, 94%, 100% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  62%, 86% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.extract-beam {
+  animation: verticalScanner 4s linear infinite;
+}
+
+.extract-hit-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hitTargetOne 4s var(--ease-expo) infinite;
+}
+
+.extract-hit-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hitTargetTwo 4s var(--ease-expo) infinite;
+}
+
+.bento-card:hover .extract-beam,
+.bento-card:hover .extract-hit-1,
+.bento-card:hover .extract-hit-2 {
+  animation-duration: 2.6s;
+}
+
+/* =========================================
+   MICRO-ANIMATION 03: DATA PIPELINE FLOW
+========================================= */
+@keyframes particleFlow {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  100% {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes targetNodePulse {
+  0%, 62%, 100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  76% {
+    transform: scale(1.16);
+    opacity: 0.7;
+  }
+  92% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+@keyframes targetBorderGlow {
+  0%, 60%, 100% {
+    stroke: rgba(9, 9, 11, 0.12);
+  }
+  76% {
+    stroke: #2563eb;
+  }
+}
+
+.pipe-particle {
+  stroke-dasharray: 22 258;
+  animation: particleFlow 2.6s linear infinite;
+}
+
+.pipe-particle--d1 {
+  animation-delay: -0.2s;
+}
+
+.pipe-particle--d2 {
+  animation-delay: -0.9s;
+}
+
+.pipe-particle--d3 {
+  animation-delay: -1.6s;
+}
+
+.pipe-node-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: targetNodePulse 2.6s ease-out infinite;
+}
+
+.pipe-node-halo--d1 {
+  animation-delay: -0.2s;
+}
+
+.pipe-node-halo--d2 {
+  animation-delay: -0.9s;
+}
+
+.pipe-node-halo--d3 {
+  animation-delay: -1.6s;
+}
+
+.pipe-node-box {
+  animation: targetBorderGlow 2.6s ease-out infinite;
+}
+
+.pipe-node-box--d1 {
+  animation-delay: -0.2s;
+}
+
+.pipe-node-box--d2 {
+  animation-delay: -0.9s;
+}
+
+.pipe-node-box--d3 {
+  animation-delay: -1.6s;
+}
+
+.bento-card:hover .pipe-particle,
+.bento-card:hover .pipe-node-halo,
+.bento-card:hover .pipe-node-box {
+  animation-duration: 1.5s;
+}
+
+/* =========================================
+   MICRO-ANIMATION 04: LIVE MINI TERMINAL
+========================================= */
+.mini-term {
+  width: 100%;
+  max-width: 390px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px -18px rgba(9, 9, 11, 0.14);
+}
+
+.mini-term__bar {
+  height: 30px;
+  padding: 0 12px;
+  background: #fafafa;
+  border-bottom: 1px solid var(--line-faint);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.mini-term__dots {
+  display: flex;
+  gap: 5px;
+}
+
+.mini-term__dots span {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #d4d4d8;
+}
+
+.mini-term__body {
+  padding: 14px 15px 12px;
+  display: grid;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.term-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  color: var(--muted);
+  transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, transform 240ms var(--ease-expo);
+}
+
+.term-line.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--ink);
+}
+
+.term-line.is-verified {
+  background: var(--emerald-soft);
+  border-color: var(--emerald-border);
+  color: var(--emerald);
+}
+
+.term-line__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.term-line__tag {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+.term-status-bar {
+  padding: 9px 15px;
+  border-top: 1px solid var(--line-faint);
+  background: #fafafa;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.term-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.term-step {
+  color: var(--dim);
+  transition: color 220ms ease;
+}
+
+.term-step.is-on {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.term-step.is-ok {
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+@keyframes blinkCaret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.term-caret {
+  display: inline-block;
+  width: 6px;
+  height: 11px;
+  background: var(--accent);
+  vertical-align: -1px;
+  margin-left: 4px;
+  animation: blinkCaret 0.9s steps(1) infinite;
+}
+
+/* Responsive Bento Grid */
+@media (max-width: 960px) {
+  .bento-card--wide,
+  .bento-card--compact {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 560px) {
+  .bento-card__stage {
+    height: 236px;
+    padding: 14px;
+  }
+}

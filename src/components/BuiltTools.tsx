@@ -7,7 +7,7 @@ const CANDIDATE_EVIDENCE = [
     key: '结构经验',
     page: 'P.02',
     score: 'MATCH 92%',
-    quote: '“主导 3 个量产平台座椅骨架与机构开发，独立完成 DVP 试验闭环。”',
+    quote: '“主导 3 个量产平台结构开发，独立完成 DVP 试验闭环。”',
   },
   {
     key: '量产交付',
@@ -35,10 +35,10 @@ function RecruitmentMiniPreview() {
           <span />
           <span />
         </div>
-        <span>RECRUITMENT · INTERACTIVE PREVIEW</span>
-        <span style={{ color: 'var(--emerald)' }}>{active.score}</span>
+        <span>RECRUITMENT · LOCAL-FIRST</span>
+        <span style={{ color: 'var(--emerald)', fontWeight: 600 }}>{active.score}</span>
       </div>
-      <div className="mini-ui__content" style={{ display: 'grid', gap: 12 }}>
+      <div className="mini-ui__content" style={{ display: 'grid', gap: 10 }}>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
           {CANDIDATE_EVIDENCE.map((ev, i) => (
             <button
@@ -46,13 +46,14 @@ function RecruitmentMiniPreview() {
               type="button"
               onClick={() => setTab(i)}
               style={{
-                padding: '4px 10px',
-                borderRadius: 999,
+                padding: '3px 10px',
+                borderRadius: 6,
                 fontSize: 11,
+                fontWeight: 500,
                 border: `1px solid ${i === tab ? 'var(--ink)' : 'var(--line)'}`,
-                background: i === tab ? 'var(--ink)' : 'transparent',
-                color: i === tab ? 'var(--bg)' : 'var(--ink-2)',
-                transition: 'all 200ms ease',
+                background: i === tab ? 'var(--ink)' : 'var(--bg)',
+                color: i === tab ? '#ffffff' : 'var(--ink-2)',
+                transition: 'all 180ms ease',
               }}
             >
               {ev.key}
@@ -60,21 +61,21 @@ function RecruitmentMiniPreview() {
           ))}
         </div>
 
-        <div style={{ padding: '12px 14px', background: 'var(--bg)', borderRadius: 3 }}>
-          <div className="mono" style={{ fontSize: 9.5, color: 'var(--accent)', letterSpacing: '0.1em' }}>
-            SOURCE ANCHOR · {active.page}
+        <div style={{ padding: '10px 12px', background: 'var(--bg)', borderRadius: 7, border: '1px solid var(--line-faint)' }}>
+          <div className="mono" style={{ fontSize: 9.5, color: 'var(--accent)', letterSpacing: '0.08em' }}>
+            EVIDENCE ANCHOR · {active.page}
           </div>
-          <div style={{ fontSize: 12.5, color: 'var(--ink)', marginTop: 6, lineHeight: 1.6 }}>
+          <div style={{ fontSize: 12, color: 'var(--ink)', marginTop: 4, lineHeight: 1.55 }}>
             {active.quote}
           </div>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 11, color: 'var(--emerald)' }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
             <ShieldCheck size={13} />
-            每条结论均附原文证据锚点 · 纯本地运行
+            每条结论可溯源 · 纯本地运行
           </span>
-          <span className="mono" style={{ color: 'var(--muted)' }}>
+          <span className="mono" style={{ color: 'var(--muted)', fontSize: 10 }}>
             VERIFIED
           </span>
         </div>
@@ -91,12 +92,11 @@ function AutomationMiniPreview() {
     if (running) return
     setRunning(true)
     setProgress(8)
-    const ticks = [34, 62, 88, 100]
-    ticks.forEach((val, idx) => {
+    ;[34, 62, 88, 100].forEach((val, idx) => {
       window.setTimeout(() => {
         setProgress(val)
         if (val === 100) setRunning(false)
-      }, (idx + 1) * 320)
+      }, (idx + 1) * 280)
     })
   }
 
@@ -109,12 +109,12 @@ function AutomationMiniPreview() {
           <span />
         </div>
         <span>DOCUMENT ENGINE · V1.0</span>
-        <span style={{ color: 'var(--accent)' }}>OFFICE / WPS</span>
+        <span style={{ color: 'var(--accent)', fontWeight: 600 }}>OFFICE / WPS</span>
       </div>
-      <div className="mini-ui__content" style={{ display: 'grid', gap: 12 }}>
+      <div className="mini-ui__content" style={{ display: 'grid', gap: 11 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
           <div>
-            <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--ink)' }}>
+            <div style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--ink)' }}>
               Word / Excel 模板批量导出
             </div>
             <div className="mono" style={{ fontSize: 10, color: 'var(--muted)', marginTop: 2 }}>
@@ -128,28 +128,28 @@ function AutomationMiniPreview() {
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 6,
-              height: 30,
-              padding: '0 12px',
-              borderRadius: 999,
-              background: running ? 'var(--bg-stone)' : 'var(--ink)',
-              color: running ? 'var(--ink)' : 'var(--bg)',
-              fontSize: 11,
+              gap: 5,
+              height: 28,
+              padding: '0 11px',
+              borderRadius: 7,
+              background: running ? 'var(--bg-subtle)' : 'var(--ink)',
+              color: running ? 'var(--ink)' : '#ffffff',
+              fontSize: 10.5,
               fontFamily: 'var(--font-mono)',
             }}
           >
             <Play size={10} />
-            <span>{running ? 'RUNNING' : '模拟批处理'}</span>
+            <span>{running ? 'RUNNING' : '运行模拟'}</span>
           </button>
         </div>
 
-        <div style={{ height: 4, borderRadius: 99, background: 'var(--bg-stone)', overflow: 'hidden' }}>
+        <div style={{ height: 5, borderRadius: 99, background: 'var(--bg-subtle)', overflow: 'hidden' }}>
           <div
             style={{
               width: `${progress}%`,
               height: '100%',
               background: progress === 100 ? 'var(--emerald)' : 'var(--accent)',
-              transition: 'width 280ms var(--ease-expo)',
+              transition: 'width 240ms var(--ease-expo)',
             }}
           />
         </div>
@@ -159,7 +159,7 @@ function AutomationMiniPreview() {
             <CheckCircle2 size={12} />
             {progress === 100 ? '48 份交付文档已打包为 ZIP' : `正在本地生成交付文档 (${progress}%)...`}
           </span>
-          <span className="mono" style={{ color: 'var(--muted)' }}>
+          <span className="mono" style={{ color: 'var(--muted)', fontSize: 10.5 }}>
             {progress}%
           </span>
         </div>
@@ -170,17 +170,17 @@ function AutomationMiniPreview() {
 
 export function BuiltTools() {
   return (
-    <section className="section section--stone" id="tools">
+    <section className="section section--bordered" id="tools">
       <div className="container">
         <div className="section-head" data-reveal>
           <div>
             <div className="eyebrow">
-              <span className="eyebrow__bar" aria-hidden="true" />
-              <span>02 / SELECTED WORKS</span>
+              <span className="eyebrow__dot" aria-hidden="true" />
+              <span>03 / BUILT TOOLS</span>
             </div>
             <h2 className="section-head__title">本地优先的工程软件。</h2>
           </div>
-          <p className="section-head__desc">可直接点击卡片内的微交互，感受克制而透明的本地工程体验。</p>
+          <p className="section-head__desc">可直接点击卡片内交互，体验克制透明的本地工具设计。</p>
         </div>
 
         <div className="tools-grid">
@@ -199,7 +199,9 @@ export function BuiltTools() {
                 <p className="tool-plate__quote">{tool.statement}</p>
                 <div className="tool-plate__tags">
                   {tool.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
+                    <span className="tag-chip" key={tag}>
+                      {tag}
+                    </span>
                   ))}
                 </div>
               </div>

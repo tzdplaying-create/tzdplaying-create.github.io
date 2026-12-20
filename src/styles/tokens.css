@@ -1,43 +1,49 @@
 :root {
-  /* Fine-Art Archival Paper & Sumi Ink Palette */
-  --bg: #f4f2ec;
-  --bg-stone: #ebe7dd;
-  --surface: #fcfbf8;
-  --surface-dark: #141413;
+  /* Linear / Vercel / Stripe Precision Light Palette */
+  --bg: #fafafa;
+  --bg-subtle: #f4f4f6;
+  --bg-stone: #f3f4f6;
+  --surface: #ffffff;
+  --surface-dark: #09090b;
 
-  /* Ink Hierarchy */
-  --ink: #141413;
-  --ink-2: #57544d;
-  --muted: #8a867c;
-  --dim: #b0aba0;
+  /* High-Contrast Low-Saturation Ink */
+  --ink: #09090b;
+  --ink-2: #52525b;
+  --muted: #71717a;
+  --dim: #a1a1aa;
 
-  /* Pigment Accents (Restrained, Fine-Art Grade) */
-  --accent: #1b3698;
-  --accent-soft: #e9edf7;
-  --accent-border: rgba(27, 54, 152, 0.24);
+  /* Disciplined Accent (Reserved Strictly for Data Flow, Scan Beams & Verified Highlights) */
+  --accent: #2563eb;
+  --accent-deep: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --accent-border: rgba(37, 99, 235, 0.28);
 
-  --emerald: #26644c;
-  --emerald-soft: #e6f1ec;
+  --emerald: #059669;
+  --emerald-soft: #ecfdf5;
+  --emerald-border: rgba(5, 150, 105, 0.28);
 
-  --vermilion: #b54532;
-  --vermilion-soft: #f9ebe7;
+  --amber: #d97706;
+  --amber-soft: #fffbeb;
+  --vermilion: #dc2626;
 
-  /* Architectural Hairlines */
-  --line: rgba(20, 20, 19, 0.11);
-  --line-strong: rgba(20, 20, 19, 0.26);
-  --line-faint: rgba(20, 20, 19, 0.06);
+  /* 1px Solid Precision Borders */
+  --line: rgba(9, 9, 11, 0.085);
+  --line-strong: rgba(9, 9, 11, 0.18);
+  --line-faint: rgba(9, 9, 11, 0.05);
 
-  /* Editorial Typography */
-  --font-display: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
-  --font-serif-en: 'Cormorant Garamond', Georgia, serif;
+  /* Crisp Technical Grotesk + Mono Typography */
+  --font-display: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
   --font-sans: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Motion */
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Layout */
-  --max-w: 1340px;
-  --gutter: clamp(22px, 4.5vw, 68px);
+  --max-w: 1240px;
+  --gutter: clamp(18px, 4vw, 48px);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
 }

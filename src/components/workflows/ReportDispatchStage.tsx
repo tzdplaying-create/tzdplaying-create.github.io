@@ -118,12 +118,12 @@ export function ReportDispatchStage({ paused, stepSignal }: Props) {
       gsap.set('#fmea-val-pass', { opacity: 0 })
       gsap.set('#fmea-caret', { opacity: 0 })
       gsap.set('#fmea-input-1, #fmea-input-2', { stroke: '#D4D0C7' })
-      gsap.set('#fmea-submit-bg', { fill: '#141413' })
+      gsap.set('#fmea-submit-bg', { fill: '#09090B' })
       gsap.set('#fmea-submit-ok', { opacity: 0 })
       gsap.set('#fmea-submit-txt', { opacity: 1 })
 
       gsap.set('#folder-l1, #folder-l2, #folder-l3, #folder-l4', { opacity: 0.42 })
-      gsap.set('#folder-flap', { y: 0, fill: '#E9EDF7', stroke: '#1B3698' })
+      gsap.set('#folder-flap', { y: 0, fill: '#EFF6FF', stroke: '#2563EB' })
       gsap.set('#folder-badge', { scale: 0.6, opacity: 0, transformOrigin: 'center center' })
 
       if (reduced) {
@@ -189,7 +189,7 @@ export function ReportDispatchStage({ paused, stepSignal }: Props) {
         .to('#chip-date', { x: 352, y: 12, scale: 0.82, duration: 0.7, ease: 'power3.inOut' }, 3.08)
         .to('#chip-date', { opacity: 0, scale: 0.5, duration: 0.2 }, 3.72)
         .to('#pw-cursor', { opacity: 1, x: 42, y: 12, duration: 0.34, ease: 'power2.out' }, 3.58)
-        .to('#fmea-input-1', { stroke: '#1B3698', duration: 0.16 }, 3.88)
+        .to('#fmea-input-1', { stroke: '#2563EB', duration: 0.16 }, 3.88)
         .to('#fmea-caret', { opacity: 1, duration: 0.1 }, 3.9)
         .to(
           typeObj,
@@ -205,12 +205,12 @@ export function ReportDispatchStage({ paused, stepSignal }: Props) {
         )
         .to('#fmea-caret', { opacity: 0, duration: 0.1 }, 4.38)
         .to('#pw-cursor', { x: 174, y: 12, duration: 0.3, ease: 'power2.inOut' }, 4.38)
-        .to('#fmea-input-2', { stroke: '#1B3698', duration: 0.16 }, 4.62)
+        .to('#fmea-input-2', { stroke: '#2563EB', duration: 0.16 }, 4.62)
         .to('#fmea-val-pass', { opacity: 1, duration: 0.2 }, 4.68)
         .to('#pw-cursor', { x: 256, y: 58, duration: 0.34, ease: 'power2.inOut' }, 4.88)
         .to('#pw-ripple', { scale: 1.75, opacity: 0.65, duration: 0.26, ease: 'power2.out' }, 5.22)
         .to('#pw-ripple', { opacity: 0, duration: 0.22 }, 5.42)
-        .to('#fmea-submit-bg', { fill: '#26644C', duration: 0.2 }, 5.24)
+        .to('#fmea-submit-bg', { fill: '#059669', duration: 0.2 }, 5.24)
         .to('#fmea-submit-txt', { opacity: 0, duration: 0.12 }, 5.22)
         .to('#fmea-submit-ok', { opacity: 1, duration: 0.22 }, 5.3)
 
@@ -228,7 +228,7 @@ export function ReportDispatchStage({ paused, stepSignal }: Props) {
         .to('#folder-l4', { opacity: 1, duration: 0.22 }, 4.06)
         .to('#folder-flap', { y: -6, duration: 0.22, ease: 'power2.out' }, 4.06)
         .to('#active-doc', { opacity: 0, scale: 0.2, duration: 0.24, ease: 'power2.in' }, 4.24)
-        .to('#folder-flap', { y: 0, fill: '#E6F1EC', stroke: '#26644C', duration: 0.28, ease: 'back.out(2)' }, 4.38)
+        .to('#folder-flap', { y: 0, fill: '#ECFDF5', stroke: '#059669', duration: 0.28, ease: 'back.out(2)' }, 4.38)
         .to('#folder-badge', { scale: 1, opacity: 1, duration: 0.34, ease: 'back.out(2)' }, 4.48)
 
         // Hold complete telemetry cleanly
@@ -256,26 +256,26 @@ export function ReportDispatchStage({ paused, stepSignal }: Props) {
       >
         <defs>
           <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="135%">
-            <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#141413" floodOpacity="0.07" />
+            <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#09090B" floodOpacity="0.07" />
           </filter>
           <filter id="lensShadow" x="-25%" y="-25%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="12" stdDeviation="14" floodColor="#1B3698" floodOpacity="0.2" />
+            <feDropShadow dx="0" dy="12" stdDeviation="14" floodColor="#2563EB" floodOpacity="0.2" />
           </filter>
           <linearGradient id="lensGlass" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FCFBF8" stopOpacity="0.9" />
-            <stop offset="55%" stopColor="#E9EDF7" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#1B3698" stopOpacity="0.16" />
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.9" />
+            <stop offset="55%" stopColor="#EFF6FF" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#2563EB" stopOpacity="0.16" />
           </linearGradient>
           <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#1B3698" stopOpacity="0.26" />
-            <stop offset="100%" stopColor="#1B3698" stopOpacity="0" />
+            <stop offset="0%" stopColor="#2563EB" stopOpacity="0.26" />
+            <stop offset="100%" stopColor="#2563EB" stopOpacity="0" />
           </linearGradient>
         </defs>
 
         <text x="40" y="34" fontFamily="JetBrains Mono, monospace" fontSize="10.5" letterSpacing="1.6" fill="#8A867C">
           01 / RAW REPORTS
         </text>
-        <text x="234" y="34" fontFamily="JetBrains Mono, monospace" fontSize="10.5" letterSpacing="1.6" fill="#1B3698" fontWeight="600">
+        <text x="234" y="34" fontFamily="JetBrains Mono, monospace" fontSize="10.5" letterSpacing="1.6" fill="#2563EB" fontWeight="600">
           02 / AI OPTICAL EXTRACTION
         </text>
         <text x="688" y="34" fontFamily="JetBrains Mono, monospace" fontSize="10.5" letterSpacing="1.6" fill="#8A867C">
@@ -288,7 +288,7 @@ export function ReportDispatchStage({ paused, stepSignal }: Props) {
           width="242"
           height="336"
           rx="14"
-          fill="#F4F2EC"
+          fill="#F4F4F6"
           fillOpacity="0.58"
           stroke="rgba(20,20,19,0.1)"
           strokeDasharray="4 6"
@@ -302,63 +302,63 @@ export function ReportDispatchStage({ paused, stepSignal }: Props) {
         <path d="M 454 256 C 554 256, 584 260, 684 260" stroke="rgba(20,20,19,0.11)" strokeWidth="1.2" strokeDasharray="4 6" />
         <path d="M 380 340 C 446 446, 560 442, 684 442" stroke="rgba(20,20,19,0.11)" strokeWidth="1.2" strokeDasharray="4 6" />
 
-        <path id="trail-eso" d="M 454 196 C 560 196, 578 96, 684 96" stroke="#1B3698" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="440" />
-        <path id="trail-fmea" d="M 454 256 C 554 256, 584 260, 684 260" stroke="#141413" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="440" />
-        <path id="trail-folder" d="M 380 340 C 446 446, 560 442, 684 442" stroke="#26644C" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="440" />
+        <path id="trail-eso" d="M 454 196 C 560 196, 578 96, 684 96" stroke="#2563EB" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="440" />
+        <path id="trail-fmea" d="M 454 256 C 554 256, 584 260, 684 260" stroke="#09090B" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="440" />
+        <path id="trail-folder" d="M 380 340 C 446 446, 560 442, 684 442" stroke="#059669" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="440" />
 
         {/* Left Stack */}
         <g id="stack-back" opacity="0.55">
-          <rect x="40" y="182" width="122" height="162" rx="8" fill="#FCFBF8" stroke="rgba(20,20,19,0.14)" />
+          <rect x="40" y="182" width="122" height="162" rx="8" fill="#FFFFFF" stroke="rgba(20,20,19,0.14)" />
           <rect x="54" y="204" width="54" height="6" rx="3" fill="#E3DFD6" />
           <rect x="54" y="220" width="90" height="5" rx="2.5" fill="#ECE8DF" />
         </g>
 
         <g id="stack-mid" opacity="0.82">
-          <rect x="48" y="174" width="122" height="162" rx="8" fill="#FCFBF8" stroke="rgba(20,20,19,0.16)" />
+          <rect x="48" y="174" width="122" height="162" rx="8" fill="#FFFFFF" stroke="rgba(20,20,19,0.16)" />
           <rect x="62" y="196" width="58" height="6" rx="3" fill="#DFDCD3" />
           <rect x="62" y="212" width="88" height="5" rx="2.5" fill="#ECE8DF" />
-          <rect x="62" y="232" width="94" height="44" rx="4" fill="#F4F2EC" stroke="#E5E1D8" />
+          <rect x="62" y="232" width="94" height="44" rx="4" fill="#F4F4F6" stroke="#E5E1D8" />
         </g>
 
         {/* Active Report Graphic */}
         <g id="active-doc" filter="url(#cardShadow)">
-          <rect x="56" y="166" width="144" height="190" rx="8" fill="#FCFBF8" stroke="rgba(20,20,19,0.2)" strokeWidth="1.2" />
+          <rect x="56" y="166" width="144" height="190" rx="8" fill="#FFFFFF" stroke="rgba(20,20,19,0.2)" strokeWidth="1.2" />
           <path d="M174 166 L200 192 L174 192 Z" fill="#EBE7DD" />
-          <rect x="70" y="180" width="44" height="17" rx="3" fill="#141413" />
-          <text x="92" y="192" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9" fontWeight="600" fill="#FCFBF8">
+          <rect x="70" y="180" width="44" height="17" rx="3" fill="#09090B" />
+          <text x="92" y="192" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9" fontWeight="600" fill="#FFFFFF">
             PDF
           </text>
           <text x="120" y="192" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fill="#8A867C">
             {sample.docTag}
           </text>
 
-          <rect id="doc-hl-1" x="68" y="206" width="120" height="22" rx="3" fill="#E9EDF7" stroke="#1B3698" strokeWidth="1" />
-          <text x="74" y="220" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fontWeight="600" fill="#141413">
+          <rect id="doc-hl-1" x="68" y="206" width="120" height="22" rx="3" fill="#EFF6FF" stroke="#2563EB" strokeWidth="1" />
+          <text x="74" y="220" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fontWeight="600" fill="#09090B">
             NO: {sample.reportNo}
           </text>
 
-          <rect x="70" y="236" width="116" height="58" rx="4" fill="#F4F2EC" stroke="#E3DFD6" />
+          <rect x="70" y="236" width="116" height="58" rx="4" fill="#F4F4F6" stroke="#E3DFD6" />
           <line x1="70" y1="255" x2="186" y2="255" stroke="#E3DFD6" />
           <line x1="70" y1="274" x2="186" y2="274" stroke="#E3DFD6" />
           <line x1="126" y1="236" x2="126" y2="294" stroke="#E3DFD6" />
-          <rect id="doc-hl-2" x="72" y="257" width="112" height="16" rx="2" fill="#E6F1EC" stroke="#26644C" strokeWidth="1" />
+          <rect id="doc-hl-2" x="72" y="257" width="112" height="16" rx="2" fill="#ECFDF5" stroke="#059669" strokeWidth="1" />
           <text x="78" y="249" fontFamily="JetBrains Mono, monospace" fontSize="8" fill="#8A867C">
             ITEM
           </text>
           <text x="134" y="249" fontFamily="JetBrains Mono, monospace" fontSize="8" fill="#8A867C">
             RESULT
           </text>
-          <text x="78" y="268" fontFamily="Inter, sans-serif" fontSize="8.5" fontWeight="600" fill="#141413">
+          <text x="78" y="268" fontFamily="Inter, sans-serif" fontSize="8.5" fontWeight="600" fill="#09090B">
             力学/阻燃
           </text>
-          <text x="134" y="268" fontFamily="JetBrains Mono, monospace" fontSize="8.5" fontWeight="700" fill="#26644C">
+          <text x="134" y="268" fontFamily="JetBrains Mono, monospace" fontSize="8.5" fontWeight="700" fill="#059669">
             PASS ✓
           </text>
           <rect x="78" y="281" width="38" height="4" rx="2" fill="#D8D4CB" />
           <rect x="134" y="281" width="34" height="4" rx="2" fill="#D8D4CB" />
 
-          <rect id="doc-hl-3" x="68" y="304" width="84" height="20" rx="3" fill="#E9EDF7" stroke="#1B3698" strokeWidth="1" />
-          <text x="73" y="317" fontFamily="JetBrains Mono, monospace" fontSize="8.5" fontWeight="600" fill="#141413">
+          <rect id="doc-hl-3" x="68" y="304" width="84" height="20" rx="3" fill="#EFF6FF" stroke="#2563EB" strokeWidth="1" />
+          <text x="73" y="317" fontFamily="JetBrains Mono, monospace" fontSize="8.5" fontWeight="600" fill="#09090B">
             {sample.date}
           </text>
 
@@ -379,56 +379,56 @@ export function ReportDispatchStage({ paused, stepSignal }: Props) {
         {/* AI Optical Magnifier */}
         <g id="ai-lens" transform="translate(302, 174)" filter="url(#lensShadow)">
           <polygon id="lens-beam" points="16,42 68,42 96,112 -12,112" fill="url(#beamGrad)" />
-          <line x1="74" y1="74" x2="108" y2="108" stroke="#141413" strokeWidth="11" strokeLinecap="round" />
+          <line x1="74" y1="74" x2="108" y2="108" stroke="#09090B" strokeWidth="11" strokeLinecap="round" />
           <line x1="74" y1="74" x2="108" y2="108" stroke="#3D3B37" strokeWidth="4.5" strokeLinecap="round" />
-          <circle cx="42" cy="42" r="44" fill="url(#lensGlass)" stroke="#1B3698" strokeWidth="3.8" />
-          <circle id="lens-ring-spin" cx="42" cy="42" r="35" stroke="#1B3698" strokeOpacity="0.35" strokeWidth="1.2" strokeDasharray="5 5" />
-          <line x1="28" y1="42" x2="56" y2="42" stroke="#1B3698" strokeWidth="1.2" strokeOpacity="0.6" />
-          <line x1="42" y1="28" x2="42" y2="56" stroke="#1B3698" strokeWidth="1.2" strokeOpacity="0.6" />
-          <path d="M 18 26 A 30 30 0 0 1 44 12" stroke="#FCFBF8" strokeWidth="3" strokeLinecap="round" strokeOpacity="0.88" />
-          <rect x="6" y="-12" width="38" height="17" rx="8.5" fill="#1B3698" />
-          <text x="25" y="-0.5" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9" fontWeight="700" fill="#FCFBF8">
+          <circle cx="42" cy="42" r="44" fill="url(#lensGlass)" stroke="#2563EB" strokeWidth="3.8" />
+          <circle id="lens-ring-spin" cx="42" cy="42" r="35" stroke="#2563EB" strokeOpacity="0.35" strokeWidth="1.2" strokeDasharray="5 5" />
+          <line x1="28" y1="42" x2="56" y2="42" stroke="#2563EB" strokeWidth="1.2" strokeOpacity="0.6" />
+          <line x1="42" y1="28" x2="42" y2="56" stroke="#2563EB" strokeWidth="1.2" strokeOpacity="0.6" />
+          <path d="M 18 26 A 30 30 0 0 1 44 12" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeOpacity="0.88" />
+          <rect x="6" y="-12" width="38" height="17" rx="8.5" fill="#2563EB" />
+          <text x="25" y="-0.5" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9" fontWeight="700" fill="#FFFFFF">
             AI
           </text>
         </g>
 
         {/* Floating Extracted Data Chips */}
         <g id="chip-report" transform="translate(350, 200)" filter="url(#cardShadow)">
-          <rect x="0" y="0" width="124" height="30" rx="15" fill="#1B3698" />
-          <text x="62" y="19" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="600" fill="#FCFBF8">
+          <rect x="0" y="0" width="124" height="30" rx="15" fill="#2563EB" />
+          <text x="62" y="19" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="600" fill="#FFFFFF">
             {sample.reportNo}
           </text>
         </g>
 
         <g id="chip-pass" transform="translate(350, 238)" filter="url(#cardShadow)">
-          <rect x="0" y="0" width="104" height="30" rx="15" fill="#26644C" />
-          <text x="52" y="19" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="600" fill="#FCFBF8">
+          <rect x="0" y="0" width="104" height="30" rx="15" fill="#059669" />
+          <text x="52" y="19" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="600" fill="#FFFFFF">
             结论 · {sample.fmeaStatus}
           </text>
         </g>
 
         <g id="chip-date" transform="translate(350, 276)" filter="url(#cardShadow)">
-          <rect x="0" y="0" width="126" height="30" rx="15" fill="#141413" />
-          <text x="63" y="19" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="600" fill="#FCFBF8">
+          <rect x="0" y="0" width="126" height="30" rx="15" fill="#09090B" />
+          <text x="63" y="19" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="600" fill="#FFFFFF">
             {sample.date}
           </text>
         </g>
 
         {/* DEST 01: ESO Deliverable Assembly */}
         <g transform="translate(684, 48)" filter="url(#cardShadow)">
-          <rect x="0" y="0" width="398" height="122" rx="10" fill="#FCFBF8" stroke="rgba(20,20,19,0.14)" />
-          <rect x="0" y="0" width="398" height="32" rx="10" fill="#F4F2EC" />
-          <rect x="0" y="18" width="398" height="14" fill="#F4F2EC" />
+          <rect x="0" y="0" width="398" height="122" rx="10" fill="#FFFFFF" stroke="rgba(20,20,19,0.14)" />
+          <rect x="0" y="0" width="398" height="32" rx="10" fill="#F4F4F6" />
+          <rect x="0" y="18" width="398" height="14" fill="#F4F4F6" />
           <line x1="0" y1="32" x2="398" y2="32" stroke="rgba(20,20,19,0.08)" />
-          <text x="16" y="20" fontFamily="Inter, sans-serif" fontSize="11" fontWeight="600" fill="#141413">
+          <text x="16" y="20" fontFamily="Inter, sans-serif" fontSize="11" fontWeight="600" fill="#09090B">
             ESO 交付文件自动组装
           </text>
-          <text x="382" y="20" textAnchor="end" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fill="#1B3698">
+          <text x="382" y="20" textAnchor="end" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fill="#2563EB">
             WORKBOOK · PDF
           </text>
 
-          <rect x="16" y="44" width="276" height="64" rx="5" fill="#FCFBF8" stroke="#E4E0D7" />
-          <rect id="eso-row-hl" x="17" y="66" width="274" height="20" fill="#E9EDF7" />
+          <rect x="16" y="44" width="276" height="64" rx="5" fill="#FFFFFF" stroke="#E4E0D7" />
+          <rect id="eso-row-hl" x="17" y="66" width="274" height="20" fill="#EFF6FF" />
           <line x1="16" y1="66" x2="292" y2="66" stroke="#E4E0D7" />
           <line x1="16" y1="86" x2="292" y2="86" stroke="#E4E0D7" />
           <line x1="112" y1="44" x2="112" y2="108" stroke="#E4E0D7" />
@@ -444,13 +444,13 @@ export function ReportDispatchStage({ paused, stepSignal }: Props) {
             判定结论
           </text>
 
-          <text x="26" y="80" fontFamily="Inter, sans-serif" fontSize="10" fontWeight="600" fill="#141413">
+          <text x="26" y="80" fontFamily="Inter, sans-serif" fontSize="10" fontWeight="600" fill="#09090B">
             {sample.l4}
           </text>
-          <text id="eso-val-1" x="122" y="80" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700" fill="#1B3698">
+          <text id="eso-val-1" x="122" y="80" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700" fill="#2563EB">
             {sample.reportNo}
           </text>
-          <text id="eso-val-2" x="224" y="80" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700" fill="#26644C">
+          <text id="eso-val-2" x="224" y="80" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700" fill="#059669">
             {sample.fmeaStatus} ✓
           </text>
 
@@ -459,12 +459,12 @@ export function ReportDispatchStage({ paused, stepSignal }: Props) {
           <rect x="224" y="95" width="44" height="4.5" rx="2" fill="#E2DED5" />
 
           <g id="eso-stamp" transform="translate(345, 76)">
-            <circle cx="0" cy="0" r="26" fill="#E6F1EC" stroke="#26644C" strokeWidth="1.8" strokeDasharray="4 2" />
-            <circle cx="0" cy="0" r="20" stroke="#26644C" strokeWidth="0.9" />
-            <text x="0" y="-2" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.5" fontWeight="700" fill="#26644C">
+            <circle cx="0" cy="0" r="26" fill="#ECFDF5" stroke="#059669" strokeWidth="1.8" strokeDasharray="4 2" />
+            <circle cx="0" cy="0" r="20" stroke="#059669" strokeWidth="0.9" />
+            <text x="0" y="-2" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.5" fontWeight="700" fill="#059669">
               SIGNED
             </text>
-            <text x="0" y="10" textAnchor="middle" fontFamily="Noto Serif SC, serif" fontSize="8.5" fontWeight="700" fill="#26644C">
+            <text x="0" y="10" textAnchor="middle" fontFamily="Noto Serif SC, serif" fontSize="8.5" fontWeight="700" fill="#059669">
               已核验
             </text>
           </g>
@@ -472,36 +472,36 @@ export function ReportDispatchStage({ paused, stepSignal }: Props) {
 
         {/* DEST 02: FMEA Portal + Playwright Live Typing */}
         <g transform="translate(684, 188)" filter="url(#cardShadow)">
-          <rect x="0" y="0" width="398" height="148" rx="10" fill="#FCFBF8" stroke="rgba(20,20,19,0.14)" />
-          <rect x="0" y="0" width="398" height="34" rx="10" fill="#F4F2EC" />
-          <rect x="0" y="20" width="398" height="14" fill="#F4F2EC" />
+          <rect x="0" y="0" width="398" height="148" rx="10" fill="#FFFFFF" stroke="rgba(20,20,19,0.14)" />
+          <rect x="0" y="0" width="398" height="34" rx="10" fill="#F4F4F6" />
+          <rect x="0" y="20" width="398" height="14" fill="#F4F4F6" />
           <line x1="0" y1="34" x2="398" y2="34" stroke="rgba(20,20,19,0.08)" />
           <circle cx="18" cy="17" r="3.8" fill="#D5D0C6" />
           <circle cx="30" cy="17" r="3.8" fill="#D5D0C6" />
           <circle cx="42" cy="17" r="3.8" fill="#D5D0C6" />
-          <rect x="58" y="8" width="214" height="18" rx="9" fill="#FCFBF8" stroke="rgba(20,20,19,0.08)" />
+          <rect x="58" y="8" width="214" height="18" rx="9" fill="#FFFFFF" stroke="rgba(20,20,19,0.08)" />
           <text x="70" y="20" fontFamily="JetBrains Mono, monospace" fontSize="9" fill="#8A867C">
             客户 FMEA 系统 · 自动网页填报
           </text>
-          <rect x="302" y="8" width="82" height="18" rx="9" fill="#141413" />
-          <text x="343" y="20" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.5" fontWeight="600" fill="#FCFBF8">
+          <rect x="302" y="8" width="82" height="18" rx="9" fill="#09090B" />
+          <text x="343" y="20" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.5" fontWeight="600" fill="#FFFFFF">
             PLAYWRIGHT
           </text>
 
           <text x="18" y="54" fontFamily="Inter, sans-serif" fontSize="9.5" fill="#8A867C">
             试验起始日期
           </text>
-          <rect id="fmea-input-1" x="18" y="61" width="166" height="30" rx="5" fill="#FCFBF8" stroke="#D4D0C7" strokeWidth="1.3" />
-          <text x="28" y="80" fontFamily="JetBrains Mono, monospace" fontSize="11" fontWeight="600" fill="#141413">
+          <rect id="fmea-input-1" x="18" y="61" width="166" height="30" rx="5" fill="#FFFFFF" stroke="#D4D0C7" strokeWidth="1.3" />
+          <text x="28" y="80" fontFamily="JetBrains Mono, monospace" fontSize="11" fontWeight="600" fill="#09090B">
             {typedDate}
           </text>
-          <rect id="fmea-caret" x={30 + typedDate.length * 6.8} y="68" width="1.5" height="15" fill="#1B3698" />
+          <rect id="fmea-caret" x={30 + typedDate.length * 6.8} y="68" width="1.5" height="15" fill="#2563EB" />
 
           <text x="200" y="54" fontFamily="Inter, sans-serif" fontSize="9.5" fill="#8A867C">
             试验结论
           </text>
-          <rect id="fmea-input-2" x="200" y="61" width="180" height="30" rx="5" fill="#FCFBF8" stroke="#D4D0C7" strokeWidth="1.3" />
-          <text id="fmea-val-pass" x="212" y="80" fontFamily="JetBrains Mono, monospace" fontSize="11" fontWeight="700" fill="#26644C">
+          <rect id="fmea-input-2" x="200" y="61" width="180" height="30" rx="5" fill="#FFFFFF" stroke="#D4D0C7" strokeWidth="1.3" />
+          <text id="fmea-val-pass" x="212" y="80" fontFamily="JetBrains Mono, monospace" fontSize="11" fontWeight="700" fill="#059669">
             {sample.fmeaStatus} · 已校验
           </text>
 
@@ -509,36 +509,36 @@ export function ReportDispatchStage({ paused, stepSignal }: Props) {
             BROWSER AUTOMATION · HUMAN GATE
           </text>
           <g transform="translate(268, 102)">
-            <rect id="fmea-submit-bg" x="0" y="0" width="112" height="30" rx="15" fill="#141413" />
-            <text id="fmea-submit-txt" x="56" y="19" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="10.5" fontWeight="600" fill="#FCFBF8">
+            <rect id="fmea-submit-bg" x="0" y="0" width="112" height="30" rx="15" fill="#09090B" />
+            <text id="fmea-submit-txt" x="56" y="19" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="10.5" fontWeight="600" fill="#FFFFFF">
               自动提交表单
             </text>
-            <text id="fmea-submit-ok" x="56" y="19" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="10.5" fontWeight="700" fill="#FCFBF8">
+            <text id="fmea-submit-ok" x="56" y="19" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="10.5" fontWeight="700" fill="#FFFFFF">
               填报已提交 ✓
             </text>
           </g>
 
-          <circle id="pw-ripple" cx="324" cy="117" r="14" fill="none" stroke="#26644C" strokeWidth="2.5" />
+          <circle id="pw-ripple" cx="324" cy="117" r="14" fill="none" stroke="#059669" strokeWidth="2.5" />
 
           <g id="pw-cursor" transform="translate(68, 66)">
-            <path d="M0 0 L0 18 L5 14 L9 22 L12 20.5 L8 12.5 L14 12.5 Z" fill="#141413" stroke="#FCFBF8" strokeWidth="1.4" />
+            <path d="M0 0 L0 18 L5 14 L9 22 L12 20.5 L8 12.5 L14 12.5 Z" fill="#09090B" stroke="#FFFFFF" strokeWidth="1.4" />
           </g>
         </g>
 
         {/* DEST 03: 4-Level Auto Folder Archive */}
         <g transform="translate(684, 354)" filter="url(#cardShadow)">
-          <rect x="0" y="0" width="398" height="134" rx="10" fill="#FCFBF8" stroke="rgba(20,20,19,0.14)" />
-          <text x="18" y="24" fontFamily="Inter, sans-serif" fontSize="11" fontWeight="600" fill="#141413">
+          <rect x="0" y="0" width="398" height="134" rx="10" fill="#FFFFFF" stroke="rgba(20,20,19,0.14)" />
+          <text x="18" y="24" fontFamily="Inter, sans-serif" fontSize="11" fontWeight="600" fill="#09090B">
             多级目录自动分类归档
           </text>
-          <text x="380" y="24" textAnchor="end" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fill="#26644C">
+          <text x="380" y="24" textAnchor="end" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fill="#059669">
             已归档 {sample.count.toLocaleString()} 份
           </text>
           <line x1="18" y1="35" x2="380" y2="35" stroke="rgba(20,20,19,0.08)" />
 
           <g id="folder-l1" transform="translate(18, 48)">
-            <rect x="0" y="0" width="62" height="24" rx="4" fill="#F4F2EC" stroke="rgba(20,20,19,0.1)" />
-            <text x="31" y="16" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="10" fontWeight="600" fill="#141413">
+            <rect x="0" y="0" width="62" height="24" rx="4" fill="#F4F4F6" stroke="rgba(20,20,19,0.1)" />
+            <text x="31" y="16" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="10" fontWeight="600" fill="#09090B">
               {sample.l1}
             </text>
           </g>
@@ -546,8 +546,8 @@ export function ReportDispatchStage({ paused, stepSignal }: Props) {
             /
           </text>
           <g id="folder-l2" transform="translate(97, 48)">
-            <rect x="0" y="0" width="76" height="24" rx="4" fill="#F4F2EC" stroke="rgba(20,20,19,0.1)" />
-            <text x="38" y="16" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="10" fontWeight="600" fill="#141413">
+            <rect x="0" y="0" width="76" height="24" rx="4" fill="#F4F4F6" stroke="rgba(20,20,19,0.1)" />
+            <text x="38" y="16" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="10" fontWeight="600" fill="#09090B">
               {sample.l2}
             </text>
           </g>
@@ -555,16 +555,16 @@ export function ReportDispatchStage({ paused, stepSignal }: Props) {
             /
           </text>
           <g id="folder-l3" transform="translate(190, 48)">
-            <rect x="0" y="0" width="84" height="24" rx="4" fill="#F4F2EC" stroke="rgba(20,20,19,0.1)" />
-            <text x="42" y="16" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="10" fontWeight="600" fill="#141413">
+            <rect x="0" y="0" width="84" height="24" rx="4" fill="#F4F4F6" stroke="rgba(20,20,19,0.1)" />
+            <text x="42" y="16" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="10" fontWeight="600" fill="#09090B">
               {sample.l3}
             </text>
           </g>
 
           <g id="folder-l4" transform="translate(294, 42)">
             <path d="M 0 12 C 0 8, 3 6, 7 6 L 32 6 L 40 14 L 80 14 C 84 14, 86 17, 86 21 L 86 68 C 86 72, 84 74, 80 74 L 6 74 C 2 74, 0 72, 0 68 Z" fill="#D5DDF0" />
-            <rect id="folder-flap" x="0" y="20" width="86" height="54" rx="6" fill="#E9EDF7" stroke="#1B3698" strokeWidth="1.4" />
-            <text x="43" y="45" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700" fill="#141413">
+            <rect id="folder-flap" x="0" y="20" width="86" height="54" rx="6" fill="#EFF6FF" stroke="#2563EB" strokeWidth="1.4" />
+            <text x="43" y="45" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700" fill="#09090B">
               {sample.l4}
             </text>
             <text x="43" y="60" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.5" fill="#57544D">
@@ -572,8 +572,8 @@ export function ReportDispatchStage({ paused, stepSignal }: Props) {
             </text>
 
             <g id="folder-badge" transform="translate(68, 4)">
-              <rect x="-18" y="-10" width="44" height="20" rx="10" fill="#26644C" />
-              <text x="4" y="3.5" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fontWeight="700" fill="#FCFBF8">
+              <rect x="-18" y="-10" width="44" height="20" rx="10" fill="#059669" />
+              <text x="4" y="3.5" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fontWeight="700" fill="#FFFFFF">
                 +1 ✓
               </text>
             </g>

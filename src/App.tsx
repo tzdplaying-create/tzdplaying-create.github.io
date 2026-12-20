@@ -2,11 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
-import { ArtCursor } from './components/ArtCursor'
 import { IntroCurtain } from './components/IntroCurtain'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
-import { EditorialMarquee } from './components/EditorialMarquee'
+import { BentoCapabilities } from './components/BentoCapabilities'
 import { WorkflowShowcase } from './components/WorkflowShowcase'
 import { BuiltTools } from './components/BuiltTools'
 import { ThinkingSection } from './components/ThinkingSection'
@@ -24,26 +23,21 @@ export function App() {
     setHeroReady(true)
   }, [])
 
-  // Liquid gallery smooth scrolling (Lenis synced to GSAP ticker)
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     })
 
     lenis.on('scroll', ScrollTrigger.update)
-
-    const update = (time: number) => {
-      lenis.raf(time * 1000)
-    }
+    const update = (time: number) => lenis.raf(time * 1000)
 
     gsap.ticker.add(update)
     gsap.ticker.lagSmoothing(0)
 
-    // Smooth anchor links through Lenis
     const onClickAnchor = (e: MouseEvent) => {
       const target = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href^="#"]')
       if (!target) return
@@ -52,7 +46,7 @@ export function App() {
       const el = document.querySelector<HTMLElement>(href)
       if (!el) return
       e.preventDefault()
-      lenis.scrollTo(el, { offset: -20 })
+      lenis.scrollTo(el, { offset: -16 })
     }
 
     document.addEventListener('click', onClickAnchor)
@@ -64,7 +58,6 @@ export function App() {
     }
   }, [])
 
-  // Scroll progress hairline
   useEffect(() => {
     const onScroll = () => {
       const fill = progressRef.current
@@ -80,7 +73,6 @@ export function App() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Editorial scroll choreography
   useEffect(() => {
     if (!heroReady) return
     const root = mainRef.current
@@ -92,16 +84,16 @@ export function App() {
       targets.forEach((el) => {
         gsap.fromTo(
           el,
-          { y: 32, opacity: 0 },
+          { y: 22, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.92,
-            ease: 'expo.out',
+            duration: 0.72,
+            ease: 'power3.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: el,
-              start: 'top 88%',
+              start: 'top 90%',
               once: true,
             },
           },
@@ -114,9 +106,6 @@ export function App() {
 
   return (
     <>
-      <div className="paper-grain" aria-hidden="true" />
-      <ArtCursor />
-
       <div className="scroll-progress" aria-hidden="true">
         <div className="scroll-progress__fill" ref={progressRef} />
       </div>
@@ -126,7 +115,7 @@ export function App() {
 
       <main ref={mainRef}>
         <Hero ready={heroReady} />
-        <EditorialMarquee />
+        <BentoCapabilities />
         <WorkflowShowcase />
         <BuiltTools />
         <ThinkingSection />

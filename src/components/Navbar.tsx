@@ -2,11 +2,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { X } from 'lucide-react'
 import { PROFILE } from '../data/content'
-import { Magnetic } from './Magnetic'
 
 const NAV_ITEMS = [
-  { id: 'workflows', label: '运作方式', href: '#workflows' },
-  { id: 'tools', label: '独立作品', href: '#tools' },
+  { id: 'capabilities', label: '核心能力', href: '#capabilities' },
+  { id: 'workflows', label: '全链路演示', href: '#workflows' },
+  { id: 'tools', label: '工程软件', href: '#tools' },
   { id: 'thinking', label: '四个判断', href: '#thinking' },
   { id: 'services', label: '合作方式', href: '#services' },
   { id: 'contact', label: '联系', href: '#contact' },
@@ -25,8 +25,8 @@ export function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 24)
-      const scrollPos = window.scrollY + 200
+      setScrolled(window.scrollY > 20)
+      const scrollPos = window.scrollY + 180
       let current = ''
       for (const item of NAV_ITEMS) {
         const el = document.getElementById(item.id)
@@ -57,7 +57,7 @@ export function Navbar() {
 
     const ctx = gsap.context(() => {
       gsap.set([panel, ...layers], { xPercent: 100 })
-      gsap.set(panel.querySelectorAll('.stagger-drawer__label'), { yPercent: 120, rotate: 3 })
+      gsap.set(panel.querySelectorAll('.stagger-drawer__label'), { yPercent: 120 })
       gsap.set(panel.querySelectorAll('.stagger-drawer__num'), { opacity: 0 })
     }, root)
 
@@ -80,27 +80,27 @@ export function Navbar() {
     if (reduced) {
       gsap.set([panel, ...layers], { xPercent: menuOpen ? 0 : 100 })
       gsap.set(backdrop, { opacity: menuOpen ? 1 : 0 })
-      gsap.set(labels, { yPercent: menuOpen ? 0 : 120, rotate: 0 })
+      gsap.set(labels, { yPercent: menuOpen ? 0 : 120 })
       gsap.set(nums, { opacity: menuOpen ? 1 : 0 })
       return
     }
 
     if (menuOpen) {
-      gsap.set(labels, { yPercent: 120, rotate: 3 })
+      gsap.set(labels, { yPercent: 120 })
       gsap.set(nums, { opacity: 0 })
       tlRef.current = gsap
         .timeline()
-        .to(backdrop, { opacity: 1, duration: 0.3, ease: 'power2.out' }, 0)
-        .to(layers, { xPercent: 0, duration: 0.56, ease: 'power4.out', stagger: 0.06 }, 0)
-        .to(panel, { xPercent: 0, duration: 0.66, ease: 'power4.out' }, 0.1)
-        .to(labels, { yPercent: 0, rotate: 0, duration: 0.74, ease: 'power4.out', stagger: 0.06 }, 0.28)
-        .to(nums, { opacity: 1, duration: 0.35, stagger: 0.06 }, 0.42)
+        .to(backdrop, { opacity: 1, duration: 0.24, ease: 'power2.out' }, 0)
+        .to(layers, { xPercent: 0, duration: 0.48, ease: 'power4.out', stagger: 0.05 }, 0)
+        .to(panel, { xPercent: 0, duration: 0.56, ease: 'power4.out' }, 0.08)
+        .to(labels, { yPercent: 0, duration: 0.62, ease: 'power4.out', stagger: 0.045 }, 0.22)
+        .to(nums, { opacity: 1, duration: 0.3, stagger: 0.045 }, 0.34)
     } else {
       tlRef.current = gsap
         .timeline()
-        .to([panel, ...layers], { xPercent: 100, duration: 0.4, ease: 'power3.in', stagger: 0.02 }, 0)
-        .to(backdrop, { opacity: 0, duration: 0.24, ease: 'power2.in' }, 0.12)
-        .set(labels, { yPercent: 120, rotate: 3 })
+        .to([panel, ...layers], { xPercent: 100, duration: 0.34, ease: 'power3.in', stagger: 0.02 }, 0)
+        .to(backdrop, { opacity: 0, duration: 0.2, ease: 'power2.in' }, 0.1)
+        .set(labels, { yPercent: 120 })
         .set(nums, { opacity: 0 })
     }
 
@@ -114,12 +114,12 @@ export function Navbar() {
       <header className={`site-nav${scrolled ? ' is-scrolled' : ''}`}>
         <div className="container site-nav__inner">
           <a href="#top" className="brand-mark" aria-label="TANG Theo 返回顶部">
-            <span className="brand-mark__name">{PROFILE.name}</span>
-            <span className="brand-mark__year">/ 26</span>
+            <span className="brand-mark__badge">{PROFILE.monogram}</span>
+            <span>{PROFILE.name}</span>
           </a>
 
           <nav className="nav-links" aria-label="主导航">
-            {NAV_ITEMS.map((item) => (
+            {NAV_ITEMS.slice(0, 5).map((item) => (
               <a
                 key={item.id}
                 href={item.href}
@@ -130,7 +130,11 @@ export function Navbar() {
             ))}
           </nav>
 
-          <Magnetic strength={0.22}>
+          <div className="nav-right">
+            <a href="#contact" className="nav-pill-cta">
+              联系合作
+            </a>
+
             <button
               type="button"
               className="menu-trigger"
@@ -138,10 +142,10 @@ export function Navbar() {
               aria-controls="stagger-nav-panel"
               onClick={() => setMenuOpen((v) => !v)}
             >
-              <span>INDEX</span>
+              <span>MENU</span>
               <span className="menu-trigger__plus" aria-hidden="true" />
             </button>
-          </Magnetic>
+          </div>
         </div>
       </header>
 
@@ -156,8 +160,8 @@ export function Navbar() {
         />
 
         <div className="stagger-drawer__prelayers" ref={layersRef} aria-hidden="true">
-          <div className="stagger-drawer__prelayer" style={{ backgroundColor: '#141413' }} />
-          <div className="stagger-drawer__prelayer" style={{ backgroundColor: '#EBE7DD' }} />
+          <div className="stagger-drawer__prelayer" style={{ backgroundColor: '#09090B' }} />
+          <div className="stagger-drawer__prelayer" style={{ backgroundColor: '#EFF6FF' }} />
         </div>
 
         <aside
@@ -168,7 +172,7 @@ export function Navbar() {
         >
           <div>
             <div className="stagger-drawer__head">
-              <div className="stagger-drawer__meta">INDEX · {PROFILE.name}</div>
+              <div className="stagger-drawer__meta">NAVIGATION · {PROFILE.name}</div>
               <button
                 type="button"
                 className="stagger-drawer__close"
@@ -177,7 +181,7 @@ export function Navbar() {
                 onClick={() => setMenuOpen(false)}
               >
                 <span>CLOSE</span>
-                <X size={13} strokeWidth={1.8} />
+                <X size={13} strokeWidth={2} />
               </button>
             </div>
 

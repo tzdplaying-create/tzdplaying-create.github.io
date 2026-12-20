@@ -134,23 +134,23 @@ export function ContextOrbitStage({ paused, stepSignal }: Props) {
       aria-label="业务意图进入中央 Agent 核心，按需磁吸左侧稳定 Skill 与右侧动态 Knowledge，剔除冗余上下文并输出最终交付物"
     >
       {/* Zone Headers */}
-      <text x="58" y="36" fontFamily="JetBrains Mono, monospace" fontSize="11" letterSpacing="1.6" fill="#1B3698" fontWeight="600">
+      <text x="58" y="36" fontFamily="JetBrains Mono, monospace" fontSize="11" letterSpacing="1.6" fill="#2563EB" fontWeight="600">
         SKILLS / 稳定工具层
       </text>
       <text x="560" y="36" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="11" letterSpacing="1.6" fill="#767F8D">
         INTENT → AGENT HARNESS
       </text>
-      <text x="1062" y="36" textAnchor="end" fontFamily="JetBrains Mono, monospace" fontSize="11" letterSpacing="1.6" fill="#26644C" fontWeight="600">
+      <text x="1062" y="36" textAnchor="end" fontFamily="JetBrains Mono, monospace" fontSize="11" letterSpacing="1.6" fill="#059669" fontWeight="600">
         KNOWLEDGE / 行业知识树
       </text>
 
       {/* Top Intent Capsule */}
       <g id="intent-pill">
-        <rect x="380" y="54" width="360" height="44" rx="22" fill="#FCFBF8" stroke="#1B3698" strokeWidth="1.5" />
-        <text x="560" y="81" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="14" fontWeight="700" fill="#141413">
+        <rect x="380" y="54" width="360" height="44" rx="22" fill="#FFFFFF" stroke="#2563EB" strokeWidth="1.5" />
+        <text x="560" y="81" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="14" fontWeight="700" fill="#09090B">
           {current.intent}
         </text>
-        <line x1="560" y1="98" x2="560" y2="146" stroke="#1B3698" strokeWidth="1.6" strokeDasharray="3 4" />
+        <line x1="560" y1="98" x2="560" y2="146" stroke="#2563EB" strokeWidth="1.6" strokeDasharray="3 4" />
       </g>
 
       {/* Magnetic Beams Left & Right */}
@@ -162,7 +162,7 @@ export function ContextOrbitStage({ paused, stepSignal }: Props) {
             <path
               id={`skill-beam-${i}`}
               d={`M 262 ${y} C 360 ${y}, 395 236, 476 236`}
-              stroke="#1B3698"
+              stroke="#2563EB"
               strokeWidth="2.4"
               strokeDasharray="320"
             />
@@ -178,7 +178,7 @@ export function ContextOrbitStage({ paused, stepSignal }: Props) {
             <path
               id={`know-beam-${i}`}
               d={`M 858 ${y} C 760 ${y}, 725 236, 644 236`}
-              stroke="#26644C"
+              stroke="#059669"
               strokeWidth="2.4"
               strokeDasharray="320"
             />
@@ -198,12 +198,12 @@ export function ContextOrbitStage({ paused, stepSignal }: Props) {
               width="200"
               height="52"
               rx="12"
-              fill={lit ? '#E9EDF7' : '#FCFBF8'}
-              stroke={lit ? '#1B3698' : 'rgba(14,17,22,0.14)'}
+              fill={lit ? '#EFF6FF' : '#FFFFFF'}
+              stroke={lit ? '#2563EB' : 'rgba(14,17,22,0.14)'}
               strokeWidth={lit ? '1.8' : '1'}
             />
-            <circle cx="84" cy={y + 26} r="9" fill={lit ? '#1B3698' : '#E2E6EE'} />
-            <text x="104" y={y + 31} fontFamily="Inter, sans-serif" fontSize="13.5" fontWeight="700" fill="#141413">
+            <circle cx="84" cy={y + 26} r="9" fill={lit ? '#2563EB' : '#E2E6EE'} />
+            <text x="104" y={y + 31} fontFamily="Inter, sans-serif" fontSize="13.5" fontWeight="700" fill="#09090B">
               {label}
             </text>
           </g>
@@ -222,12 +222,12 @@ export function ContextOrbitStage({ paused, stepSignal }: Props) {
               width="200"
               height="52"
               rx="12"
-              fill={lit ? '#E6F1EC' : '#FCFBF8'}
-              stroke={lit ? '#26644C' : 'rgba(14,17,22,0.14)'}
+              fill={lit ? '#ECFDF5' : '#FFFFFF'}
+              stroke={lit ? '#059669' : 'rgba(14,17,22,0.14)'}
               strokeWidth={lit ? '1.8' : '1'}
             />
-            <rect x="880" y={y + 18} width="16" height="16" rx="4" fill={lit ? '#26644C' : '#E2E6EE'} />
-            <text x="908" y={y + 31} fontFamily="Inter, sans-serif" fontSize="13.5" fontWeight="700" fill="#141413">
+            <rect x="880" y={y + 18} width="16" height="16" rx="4" fill={lit ? '#059669' : '#E2E6EE'} />
+            <text x="908" y={y + 31} fontFamily="Inter, sans-serif" fontSize="13.5" fontWeight="700" fill="#09090B">
               {label}
             </text>
           </g>
@@ -236,30 +236,30 @@ export function ContextOrbitStage({ paused, stepSignal }: Props) {
 
       {/* Center Agent Harness Core */}
       <g>
-        <circle id="core-ring-spin" cx="560" cy="236" r="88" stroke="#1B3698" strokeOpacity="0.28" strokeWidth="1.5" strokeDasharray="8 8" />
-        <circle cx="560" cy="236" r="72" fill="#141413" />
+        <circle id="core-ring-spin" cx="560" cy="236" r="88" stroke="#2563EB" strokeOpacity="0.28" strokeWidth="1.5" strokeDasharray="8 8" />
+        <circle cx="560" cy="236" r="72" fill="#09090B" />
         <text x="560" y="226" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" letterSpacing="1.6" fill="#8EA5FF">
           CONTEXT CORE
         </text>
-        <text x="560" y="248" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="16" fontWeight="700" fill="#FCFBF8">
+        <text x="560" y="248" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="16" fontWeight="700" fill="#FFFFFF">
           按需最小装配
         </text>
         <g id="token-tag">
-          <rect x="506" y="280" width="108" height="24" rx="12" fill="#1B3698" />
-          <text x="560" y="296" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="700" fill="#FCFBF8">
+          <rect x="506" y="280" width="108" height="24" rx="12" fill="#2563EB" />
+          <text x="560" y="296" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="700" fill="#FFFFFF">
             {current.saved}
           </text>
         </g>
       </g>
 
       {/* Bottom Deliverable Artifact */}
-      <line x1="560" y1="308" x2="560" y2="378" stroke="#26644C" strokeWidth="1.8" strokeDasharray="3 4" />
+      <line x1="560" y1="308" x2="560" y2="378" stroke="#059669" strokeWidth="1.8" strokeDasharray="3 4" />
       <g id="out-artifact">
-        <rect x="424" y="382" width="272" height="52" rx="14" fill="#E6F1EC" stroke="#26644C" strokeWidth="1.6" />
-        <text x="560" y="405" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fontWeight="700" fill="#26644C">
+        <rect x="424" y="382" width="272" height="52" rx="14" fill="#ECFDF5" stroke="#059669" strokeWidth="1.6" />
+        <text x="560" y="405" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fontWeight="700" fill="#059669">
           DELIVERABLE OUTPUT ✓
         </text>
-        <text x="560" y="423" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="14" fontWeight="700" fill="#141413">
+        <text x="560" y="423" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="14" fontWeight="700" fill="#09090B">
           {current.deliverable}
         </text>
       </g>

@@ -1,12 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 import { METRICS, PROFILE } from '../data/content'
-import { Magnetic } from './Magnetic'
-import { SilkFieldCanvas } from './SilkFieldCanvas'
-
-gsap.registerPlugin(ScrollTrigger)
 
 interface HeroProps {
   ready: boolean
@@ -34,9 +29,6 @@ function useShanghaiClock() {
 
 export function Hero({ ready }: HeroProps) {
   const heroRef = useRef<HTMLElement>(null)
-  const frameRef = useRef<HTMLDivElement>(null)
-  const imgRef = useRef<HTMLImageElement>(null)
-  const plateRef = useRef<HTMLElement>(null)
   const clock = useShanghaiClock()
 
   useLayoutEffect(() => {
@@ -48,16 +40,16 @@ export function Hero({ ready }: HeroProps) {
     const ctx = gsap.context(() => {
       const lines = root.querySelectorAll('.hero__line-inner')
       const reveals = root.querySelectorAll('[data-hero-fade]')
-      const metrics = root.querySelectorAll('[data-hero-metric]')
+      const plate = root.querySelector('[data-hero-plate]')
       const counters = root.querySelectorAll<HTMLElement>('[data-count-target]')
 
       gsap.fromTo(
         lines,
-        { yPercent: 112 },
+        { yPercent: 108 },
         {
           yPercent: 0,
-          duration: 1.08,
-          stagger: 0.11,
+          duration: 0.85,
+          stagger: 0.08,
           ease: 'expo.out',
           clearProps: 'transform',
         },
@@ -65,69 +57,34 @@ export function Hero({ ready }: HeroProps) {
 
       gsap.fromTo(
         reveals,
-        { y: 20, opacity: 0 },
+        { y: 16, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.85,
-          stagger: 0.08,
-          delay: 0.16,
+          duration: 0.68,
+          stagger: 0.06,
+          delay: 0.12,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
         },
       )
 
-      if (frameRef.current && imgRef.current) {
+      if (plate) {
         gsap.fromTo(
-          frameRef.current,
-          { clipPath: 'inset(14% 0% 0% 0%)', opacity: 0 },
+          plate,
+          { y: 18, scale: 0.98, opacity: 0 },
           {
-            clipPath: 'inset(0% 0% 0% 0%)',
-            opacity: 1,
-            duration: 1.15,
-            delay: 0.1,
-            ease: 'expo.out',
-            clearProps: 'clipPath,opacity',
-          },
-        )
-        gsap.fromTo(
-          imgRef.current,
-          { scale: 1.12 },
-          {
+            y: 0,
             scale: 1,
-            duration: 1.4,
+            opacity: 1,
+            duration: 0.8,
             delay: 0.1,
-            ease: 'expo.out',
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
           },
         )
-
-        gsap.to(imgRef.current, {
-          yPercent: 8,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: root,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.6,
-          },
-        })
       }
 
-      gsap.fromTo(
-        metrics,
-        { y: 18, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.72,
-          stagger: 0.07,
-          delay: 0.34,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        },
-      )
-
-      // Mechanical dial count-up for metrics
       counters.forEach((el) => {
         const raw = el.dataset.countTarget ?? ''
         const match = raw.match(/^([\d,.]+)(.*)$/)
@@ -140,8 +97,8 @@ export function Hero({ ready }: HeroProps) {
 
         gsap.to(obj, {
           val: numeric,
-          duration: 1.5,
-          delay: 0.4,
+          duration: 1.25,
+          delay: 0.25,
           ease: 'expo.out',
           onUpdate: () => {
             const formatted = hasDecimal
@@ -158,37 +115,15 @@ export function Hero({ ready }: HeroProps) {
     return () => ctx.revert()
   }, [ready])
 
-  // Gentle 3D museum print tilt on portrait hover
-  const onPortraitMove = (e: React.MouseEvent<HTMLElement>) => {
-    const el = plateRef.current
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const rect = el.getBoundingClientRect()
-    const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -5
-    const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 6
-    gsap.to(el, {
-      rotateX: rx,
-      rotateY: ry,
-      transformPerspective: 900,
-      duration: 0.5,
-      ease: 'power2.out',
-    })
-  }
-
-  const onPortraitLeave = () => {
-    const el = plateRef.current
-    if (!el) return
-    gsap.to(el, { rotateX: 0, rotateY: 0, duration: 0.8, ease: 'expo.out' })
-  }
-
   return (
     <section className="hero" id="top" ref={heroRef}>
-      <SilkFieldCanvas />
+      <div className="hero__grid-bg" aria-hidden="true" />
 
       <div className="container hero__content">
         <div className="hero__grid">
           <div className="hero__copy">
-            <div className="eyebrow" data-hero-fade>
-              <span className="eyebrow__bar" aria-hidden="true" />
+            <div className="hero__badge" data-hero-fade>
+              <i aria-hidden="true" />
               <span>{PROFILE.hero.eyebrow}</span>
             </div>
 
@@ -209,20 +144,18 @@ export function Hero({ ready }: HeroProps) {
             </p>
 
             <div className="hero__cta-row" data-hero-fade>
-              <Magnetic strength={0.2}>
-                <a href="#workflows" className="btn-ink" data-cursor="PLAY">
-                  <span>{PROFILE.hero.primaryCta}</span>
-                  <ArrowDownRight size={16} strokeWidth={1.8} />
-                </a>
-              </Magnetic>
-              <a href="#contact" className="link-editorial">
+              <a href="#capabilities" className="btn-primary">
+                <span>探索动态能力</span>
+                <ArrowDownRight size={15} strokeWidth={2} />
+              </a>
+              <a href="#contact" className="btn-secondary">
                 <span>{PROFILE.hero.secondaryCta}</span>
-                <ArrowUpRight size={15} strokeWidth={1.6} />
+                <ArrowUpRight size={15} strokeWidth={1.8} />
               </a>
             </div>
 
-            <div className="hero__epigraph" data-hero-fade>
-              <p className="hero__epigraph-quote">“{PROFILE.bioQuote}”</p>
+            <div className="hero__meta-line" data-hero-fade>
+              <p className="hero__quote">“{PROFILE.bioQuote}”</p>
               <div className="hero__coordinates mono">
                 <span>31.23° N · 121.47° E</span>
                 <span>SHANGHAI {clock ? `· ${clock} CST` : ''}</span>
@@ -230,32 +163,25 @@ export function Hero({ ready }: HeroProps) {
             </div>
           </div>
 
-          <figure
-            className="portrait-figure"
-            ref={plateRef}
-            data-cursor="THEO"
-            onMouseMove={onPortraitMove}
-            onMouseLeave={onPortraitLeave}
-          >
-            <div className="portrait-figure__frame" ref={frameRef}>
+          <figure className="portrait-card" data-hero-plate>
+            <div className="portrait-card__frame">
               <img
-                ref={imgRef}
-                className="portrait-figure__img"
+                className="portrait-card__img"
                 src="/assets/portrait.jpg"
                 alt="TANG Theo"
                 loading="eager"
               />
             </div>
-            <figcaption className="portrait-figure__caption">
-              <span className="portrait-figure__fig">Fig. 01 — {PROFILE.name}</span>
-              <span className="portrait-figure__meta">EDITION · 2026</span>
+            <figcaption className="portrait-card__foot">
+              <span className="portrait-card__name">{PROFILE.name}</span>
+              <span className="portrait-card__role">AI WORKFLOW ARCHITECT</span>
             </figcaption>
           </figure>
         </div>
 
-        <div className="metrics-ledger" aria-label="核心量化结果">
+        <div className="metrics-strip" aria-label="核心量化结果" data-hero-fade>
           {METRICS.map((item) => (
-            <div className="metric-cell" key={item.label} data-hero-metric>
+            <div className="metric-cell" key={item.label}>
               <div className="metric-cell__val">
                 <span data-count-target={item.value}>{item.value}</span>
                 {item.unit && <span className="metric-cell__unit">{item.unit}</span>}
