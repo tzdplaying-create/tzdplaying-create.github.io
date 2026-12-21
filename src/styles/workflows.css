@@ -13,104 +13,13 @@
   min-width: 0;
 }
 
-.motion-stage__bar {
-  padding: 2px 6px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.motion-stage__meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-2);
-}
-
-.motion-stage__pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 13px;
-  border-radius: 999px;
-  background: var(--bg-subtle);
-  color: var(--ink);
-  font-size: 12.5px;
-  font-weight: 600;
-  transition: background-color 200ms ease, color 200ms ease;
-}
-
-.motion-stage__pill--hover {
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-.motion-stage__counter {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.motion-stage__hint {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--muted);
-  margin-left: 4px;
-}
-
-.wf-live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--emerald);
-  display: inline-block;
-}
-
-.wf-live-dot.is-paused {
-  background: var(--dim);
-}
-
-.wf-live-dot.is-hover {
-  background: var(--accent);
-}
-
-.wf-ctrl-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 15px;
-  border-radius: 999px;
-  background: var(--bg-subtle);
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink);
-  transition: background-color 180ms ease, color 180ms ease;
-}
-
-.wf-ctrl-btn:hover {
-  background: var(--ink);
-  color: #ffffff;
-}
-
 .motion-canvas {
   position: relative;
   width: 100%;
   background-color: var(--bg-subtle);
   border-radius: 20px;
-  padding: clamp(10px, 1.5vw, 18px);
+  padding: clamp(12px, 1.6vw, 20px);
   overflow: hidden;
-  cursor: default;
 }
 
 .motion-svg {
@@ -118,29 +27,6 @@
   height: auto;
   display: block;
   user-select: none;
-}
-
-.motion-stage__foot {
-  padding: 14px 6px 2px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.motion-stage__caption {
-  font-size: 13.5px;
-  color: var(--ink-2);
-  max-width: 600px;
-  line-height: 1.55;
-}
-
-.motion-stage__specs {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
 }
 
 /* Smooth Pill-Segmented 5-Stage Phase Rail */
@@ -208,15 +94,13 @@
     flex: 1 1 auto;
     padding: 8px 12px;
   }
-
-  .motion-stage__hint {
-    display: none;
-  }
 }
 
-/* Mobile: keep the 4-stage journey animation legible — scroll horizontally instead of shrinking */
+/* Mobile: keep the 4-stage journey animation legible via horizontal swipe */
 .motion-scroll-hint {
   display: none;
+  margin-top: 10px;
+  text-align: center;
   font-size: 12px;
   font-weight: 600;
   color: var(--muted);
@@ -235,6 +119,6 @@
   }
 
   .motion-scroll-hint {
-    display: inline;
+    display: block;
   }
 }
