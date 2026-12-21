@@ -80,9 +80,9 @@ export const MOTION_SCENES: MotionSceneMeta[] = [
     id: 'report-dispatch',
     index: '01',
     code: 'REPORT → ESO · FMEA · ARCHIVE',
-    title: '试验报告解析、组装、填报与归档',
-    caption: '一次扫描，三路并行：ESO 签章、FMEA 自动填报、四级目录归档。',
-    specs: ['PyMuPDF + PyMuPDF4LLM + MinerU', 'Playwright 自动填报', '四级目录自动分类', '100% 本地离线'],
+    title: '试验报告解析、入库、交付与归档',
+    caption: '一次 AI 扫描写入结构化数据中枢，同步驱动 ESO 文档队列装配、FMEA 网页填报附原件与千份级四级目录归档。',
+    specs: ['AI 光学五字段抽取', '结构化数据中枢', 'ESO 队列 + Playwright FMEA', '1,500+ 四级目录归档'],
   },
   {
     id: 'context-orbit',
