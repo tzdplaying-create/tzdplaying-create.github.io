@@ -81,7 +81,7 @@ export const MOTION_SCENES: MotionSceneMeta[] = [
     index: '01',
     code: 'REPORT → ESO · FMEA · ARCHIVE',
     title: '试验报告解析、组装、填报与归档',
-    caption: 'AI 光学扫描提取关键字段，同步装配 ESO 交付件、驱动 Playwright 自动填报 FMEA 网页，并将原件归入四级目录。',
+    caption: '一次扫描，三路并行：ESO 签章、FMEA 自动填报、四级目录归档。',
     specs: ['PyMuPDF + PyMuPDF4LLM + MinerU', 'Playwright 自动填报', '四级目录自动分类', '100% 本地离线'],
   },
   {

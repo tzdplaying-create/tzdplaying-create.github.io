@@ -30,7 +30,7 @@ export function ThinkingSection() {
             </div>
             <h2 className="section-head__title">四个判断。</h2>
           </div>
-          <p className="section-head__desc">一线实战沉淀的方法论，点击任意条目展开全文。</p>
+          <p className="section-head__desc">点击展开全文。</p>
         </div>
 
         <div className="essay-list" data-reveal>

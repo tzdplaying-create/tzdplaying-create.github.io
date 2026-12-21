@@ -1394,3 +1394,10 @@ blockquote {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Desktop already shows the full nav — the MENU drawer is only needed on small screens */
+@media (min-width: 781px) {
+  .menu-trigger {
+    display: none;
+  }
+}

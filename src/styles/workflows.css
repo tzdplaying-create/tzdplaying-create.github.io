@@ -208,3 +208,28 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Mobile: keep the journey animation legible — scroll horizontally instead of shrinking to ~30% */
+.motion-scroll-hint {
+  display: none;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .motion-svg-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    padding-bottom: 6px;
+  }
+
+  .motion-svg-scroll .motion-svg {
+    min-width: 760px;
+  }
+
+  .motion-scroll-hint {
+    display: inline;
+  }
+}

@@ -100,7 +100,6 @@ export function ContactSection() {
 
         <footer className="site-footer">
           <div className="mono">© 2026 {PROFILE.name}</div>
-          <div>{PROFILE.bioQuote}</div>
           <a href="#top" className="site-footer__top">
             <span>TOP</span>
             <ArrowUp size={13} />

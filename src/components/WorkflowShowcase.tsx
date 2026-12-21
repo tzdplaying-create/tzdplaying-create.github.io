@@ -1,16 +1,14 @@
 import { useState } from 'react'
 import { Pause, Play, SkipForward } from 'lucide-react'
-import { MOTION_SCENES, type MotionSceneMeta } from '../data/content'
+import { MOTION_SCENES } from '../data/content'
+import { useInView } from '../hooks/useInView'
 import { ReportDispatchStage } from './workflows/ReportDispatchStage'
-import { ContextOrbitStage } from './workflows/ContextOrbitStage'
-import { AuditGateStage } from './workflows/AuditGateStage'
 
 export function WorkflowShowcase() {
-  const [activeId, setActiveId] = useState<MotionSceneMeta['id']>('report-dispatch')
   const [paused, setPaused] = useState(false)
   const [stepSignal, setStepSignal] = useState(0)
-
-  const current = MOTION_SCENES.find((s) => s.id === activeId) ?? MOTION_SCENES[0]
+  const [stageRef, inView] = useInView<HTMLDivElement>()
+  const scene = MOTION_SCENES[0]
 
   return (
     <section className="section section--bordered section--subtle" id="workflows">
@@ -19,40 +17,14 @@ export function WorkflowShowcase() {
           <div>
             <div className="eyebrow">
               <span className="eyebrow__dot" aria-hidden="true" />
-              <span>02 / END-TO-END WORKFLOW</span>
+              <span>02 / END-TO-END</span>
             </div>
-            <h2 className="section-head__title">完整闭环如何协同运转。</h2>
+            <h2 className="section-head__title">一份报告的完整旅程。</h2>
           </div>
-          <p className="section-head__desc">
-            从原始报告入台、AI 光学抽取、ESO 签章、Playwright 自动填报到四级归档。
-          </p>
+          <p className="section-head__desc">读取、抽取、装配、填报、归档，一次完成。</p>
         </div>
 
-        <div className="motion-tabs" role="tablist" aria-label="切换全链路演示">
-          {MOTION_SCENES.map((scene) => {
-            const isActive = scene.id === activeId
-            return (
-              <button
-                key={scene.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`motion-tab${isActive ? ' is-active' : ''}`}
-                onClick={() => {
-                  setActiveId(scene.id)
-                  setPaused(false)
-                }}
-              >
-                <span className="motion-tab__idx">
-                  {scene.index} / {scene.code}
-                </span>
-                <span className="motion-tab__title">{scene.title}</span>
-              </button>
-            )
-          })}
-        </div>
-
-        <div className="motion-stage" role="tabpanel">
+        <div className="motion-stage" ref={stageRef}>
           <div className="motion-stage__bar">
             <div className="motion-stage__meta">
               <span>
@@ -60,23 +32,15 @@ export function WorkflowShowcase() {
                 {paused ? 'PAUSED' : 'LIVE LOOP'}
               </span>
               <span>/</span>
-              <span>{current.title}</span>
+              <span>{scene.code}</span>
             </div>
 
             <div style={{ display: 'flex', gap: 8 }}>
-              <button
-                type="button"
-                className="wf-ctrl-btn"
-                onClick={() => setStepSignal((s) => s + 1)}
-              >
+              <button type="button" className="wf-ctrl-btn" onClick={() => setStepSignal((s) => s + 1)}>
                 <SkipForward size={12} />
                 <span>NEXT</span>
               </button>
-              <button
-                type="button"
-                className="wf-ctrl-btn"
-                onClick={() => setPaused((p) => !p)}
-              >
+              <button type="button" className="wf-ctrl-btn" onClick={() => setPaused((p) => !p)}>
                 {paused ? <Play size={12} /> : <Pause size={12} />}
                 <span>{paused ? 'PLAY' : 'PAUSE'}</span>
               </button>
@@ -84,21 +48,14 @@ export function WorkflowShowcase() {
           </div>
 
           <div className="motion-canvas">
-            {activeId === 'report-dispatch' && (
-              <ReportDispatchStage paused={paused} stepSignal={stepSignal} />
-            )}
-            {activeId === 'context-orbit' && (
-              <ContextOrbitStage paused={paused} stepSignal={stepSignal} />
-            )}
-            {activeId === 'audit-gate' && (
-              <AuditGateStage paused={paused} stepSignal={stepSignal} />
-            )}
+            <ReportDispatchStage paused={paused || !inView} stepSignal={stepSignal} />
           </div>
 
           <div className="motion-stage__foot">
-            <p className="motion-stage__caption">{current.caption}</p>
+            <p className="motion-stage__caption">{scene.caption}</p>
+            <span className="motion-scroll-hint mono">← 左右滑动查看完整流程 →</span>
             <div className="motion-stage__specs">
-              {current.specs.map((spec) => (
+              {scene.specs.map((spec) => (
                 <span className="tag-chip" key={spec}>
                   {spec}
                 </span>

@@ -12,7 +12,7 @@ export function ServicesSection() {
             </div>
             <h2 className="section-head__title">合作方式。</h2>
           </div>
-          <p className="section-head__desc">AI 能力是引擎，行业经验是导航。只交付团队用得起来的系统。</p>
+          <p className="section-head__desc">AI 是引擎，行业经验是导航。</p>
         </div>
 
         <div className="services-grid">

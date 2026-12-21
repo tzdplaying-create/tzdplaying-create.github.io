@@ -2,11 +2,12 @@ import { useEffect, useState, type MouseEvent } from 'react'
 
 interface CardProps {
   onSpotlight: (e: MouseEvent<HTMLElement>) => void
+  active?: boolean
 }
 
 const FILES = ['RPT-0418.pdf', 'RPT-0419.pdf', 'RPT-0421.pdf']
 
-export function LiveTerminalCard({ onSpotlight }: CardProps) {
+export function LiveTerminalCard({ onSpotlight, active = true }: CardProps) {
   // phase: 0 = 读取, 1 = 识别, 2 = 校验通过 ✓
   const [phase, setPhase] = useState(0)
   const [fileIdx, setFileIdx] = useState(0)
@@ -17,6 +18,7 @@ export function LiveTerminalCard({ onSpotlight }: CardProps) {
       setPhase(2)
       return
     }
+    if (!active) return
     const interval = hovered ? 820 : 1380
     const id = window.setInterval(() => {
       setPhase((prev) => {
@@ -27,7 +29,7 @@ export function LiveTerminalCard({ onSpotlight }: CardProps) {
     }, interval)
 
     return () => window.clearInterval(id)
-  }, [hovered])
+  }, [hovered, active])
 
   const file = FILES[fileIdx]
 

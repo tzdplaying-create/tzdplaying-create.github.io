@@ -530,3 +530,10 @@
     padding: 14px;
   }
 }
+
+/* Pause every Bento micro-animation while the grid is offscreen (saves CPU / battery) */
+.bento-grid.is-offscreen *,
+.bento-grid.is-offscreen *::before,
+.bento-grid.is-offscreen *::after {
+  animation-play-state: paused !important;
+}

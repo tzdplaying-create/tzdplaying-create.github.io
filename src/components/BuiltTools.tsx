@@ -180,7 +180,7 @@ export function BuiltTools() {
             </div>
             <h2 className="section-head__title">本地优先的工程软件。</h2>
           </div>
-          <p className="section-head__desc">可直接点击卡片内交互，体验克制透明的本地工具设计。</p>
+          <p className="section-head__desc">卡片可直接点击试用。</p>
         </div>
 
         <div className="tools-grid">
