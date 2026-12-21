@@ -1,10 +1,10 @@
 /* =========================================
-   LINEAR / VERCEL / STRIPE BENTO GRID
+   SMOOTH ARCHITECTURAL BENTO GRID
 ========================================= */
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 18px;
+  gap: 20px;
 }
 
 .bento-card {
@@ -13,13 +13,14 @@
   --my: 0%;
   position: relative;
   background: var(--surface);
-  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
+  padding: 12px;
+  box-shadow: var(--shadow-soft);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  transition: border-color 240ms ease, box-shadow 280ms ease, transform 300ms var(--ease-expo);
+  transition: box-shadow 280ms ease, transform 300ms var(--ease-expo);
 }
 
 .bento-card::before {
@@ -27,8 +28,8 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    420px circle at var(--mx) var(--my),
-    rgba(37, 99, 235, 0.055),
+    460px circle at var(--mx) var(--my),
+    rgba(37, 99, 235, 0.045),
     transparent 65%
   );
   opacity: 0;
@@ -38,9 +39,8 @@
 }
 
 .bento-card:hover {
-  border-color: rgba(37, 99, 235, 0.34);
-  box-shadow: 0 22px 48px -34px rgba(9, 9, 11, 0.2), 0 0 0 1px rgba(37, 99, 235, 0.08);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-3px);
 }
 
 .bento-card:hover::before {
@@ -55,15 +55,13 @@
   grid-column: span 5;
 }
 
-/* Upper Visual Micro-Animation Stage */
+/* Inset Smooth Matte Stage (No Dot Matrix, No Hard Hairline Divider) */
 .bento-card__stage {
   position: relative;
-  height: 272px;
+  height: 274px;
   padding: 20px;
+  border-radius: 16px;
   background-color: var(--bg-subtle);
-  background-image: radial-gradient(circle at 1px 1px, rgba(9, 9, 11, 0.06) 1px, transparent 0);
-  background-size: 20px 20px;
-  border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -73,13 +71,13 @@
 .bento-svg {
   width: 100%;
   height: 100%;
-  max-height: 232px;
+  max-height: 234px;
   display: block;
 }
 
 /* Lower Crisp Copy Footer */
 .bento-card__copy {
-  padding: 20px 24px 22px;
+  padding: 20px 14px 12px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -95,21 +93,14 @@
 }
 
 .bento-card__title {
-  font-size: 16.5px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
 
-.bento-card__code {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-}
-
 .bento-card__desc {
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.65;
   color: var(--ink-2);
 }
@@ -158,10 +149,10 @@
 @keyframes nodePulseCore {
   0%, 34%, 66%, 100% {
     transform: scale(1);
-    opacity: 0.25;
+    opacity: 0.2;
   }
   50% {
-    transform: scale(1.12);
+    transform: scale(1.09);
     opacity: 0.85;
   }
 }
@@ -169,7 +160,7 @@
 @keyframes rowEmerge {
   0%, 42% {
     transform: translateY(8px);
-    opacity: 0.18;
+    opacity: 0.22;
   }
   56%, 86% {
     transform: translateY(0);
@@ -177,7 +168,7 @@
   }
   100% {
     transform: translateY(-4px);
-    opacity: 0.18;
+    opacity: 0.22;
   }
 }
 
@@ -306,26 +297,26 @@
     opacity: 0;
   }
   76% {
-    transform: scale(1.16);
-    opacity: 0.7;
+    transform: scale(1.1);
+    opacity: 0.65;
   }
   92% {
-    transform: scale(1.24);
+    transform: scale(1.18);
     opacity: 0;
   }
 }
 
-@keyframes targetBorderGlow {
+@keyframes targetFillLift {
   0%, 60%, 100% {
-    stroke: rgba(9, 9, 11, 0.12);
+    fill: #ffffff;
   }
   76% {
-    stroke: #2563eb;
+    fill: #eaf1fe;
   }
 }
 
 .pipe-particle {
-  stroke-dasharray: 22 258;
+  stroke-dasharray: 28 252;
   animation: particleFlow 2.6s linear infinite;
 }
 
@@ -360,7 +351,7 @@
 }
 
 .pipe-node-box {
-  animation: targetBorderGlow 2.6s ease-out infinite;
+  animation: targetFillLift 2.6s ease-out infinite;
 }
 
 .pipe-node-box--d1 {
@@ -382,49 +373,21 @@
 }
 
 /* =========================================
-   MICRO-ANIMATION 04: LIVE MINI TERMINAL
+   MICRO-ANIMATION 04: CLEAN LIVE STATUS CARD
 ========================================= */
 .mini-term {
   width: 100%;
-  max-width: 390px;
+  max-width: 396px;
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 12px 28px -18px rgba(9, 9, 11, 0.14);
-}
-
-.mini-term__bar {
-  height: 30px;
-  padding: 0 12px;
-  background: #fafafa;
-  border-bottom: 1px solid var(--line-faint);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--muted);
-}
-
-.mini-term__dots {
-  display: flex;
-  gap: 5px;
-}
-
-.mini-term__dots span {
-  width: 6.5px;
-  height: 6.5px;
-  border-radius: 50%;
-  background: #d4d4d8;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 10px 26px -18px rgba(15, 23, 42, 0.16);
 }
 
 .mini-term__body {
-  padding: 14px 15px 12px;
   display: grid;
   gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12.5px;
 }
 
 .term-line {
@@ -432,73 +395,86 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 8px;
-  border-radius: 6px;
-  border: 1px solid transparent;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--bg);
   color: var(--muted);
-  transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, transform 240ms var(--ease-expo);
+  transition: background-color 240ms ease, color 240ms ease, transform 240ms var(--ease-expo);
 }
 
 .term-line.is-active {
   background: var(--accent-soft);
-  border-color: var(--accent-border);
   color: var(--ink);
+  font-weight: 600;
 }
 
 .term-line.is-verified {
   background: var(--emerald-soft);
-  border-color: var(--emerald-border);
   color: var(--emerald);
+  font-weight: 600;
 }
 
 .term-line__left {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.term-line__tag {
-  font-size: 9.5px;
+.term-line__pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  opacity: 0.85;
+}
+
+.term-line.is-active .term-line__pill {
+  background: rgba(37, 99, 235, 0.14);
+  color: var(--accent);
+}
+
+.term-line.is-verified .term-line__pill {
+  background: rgba(5, 150, 105, 0.14);
+  color: var(--emerald);
 }
 
 .term-status-bar {
-  padding: 9px 15px;
-  border-top: 1px solid var(--line-faint);
-  background: #fafafa;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
 }
 
 .term-steps {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .term-step {
-  color: var(--dim);
+  color: var(--muted);
+  font-weight: 500;
   transition: color 220ms ease;
 }
 
 .term-step.is-on {
   color: var(--accent);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .term-step.is-ok {
   color: var(--emerald);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 @keyframes blinkCaret {
@@ -510,9 +486,10 @@
   display: inline-block;
   width: 6px;
   height: 11px;
-  background: var(--accent);
+  border-radius: 3px;
+  background: var(--emerald);
   vertical-align: -1px;
-  margin-left: 4px;
+  margin-left: 5px;
   animation: blinkCaret 0.9s steps(1) infinite;
 }
 
@@ -526,7 +503,7 @@
 
 @media (max-width: 560px) {
   .bento-card__stage {
-    height: 236px;
+    height: 242px;
     padding: 14px;
   }
 }

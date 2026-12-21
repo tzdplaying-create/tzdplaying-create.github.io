@@ -5,20 +5,20 @@ import { BUILT_TOOLS } from '../data/content'
 const CANDIDATE_EVIDENCE = [
   {
     key: '结构经验',
-    page: 'P.02',
-    score: 'MATCH 92%',
+    page: '第 2 页',
+    score: '匹配 92%',
     quote: '“主导 3 个量产平台结构开发，独立完成 DVP 试验闭环。”',
   },
   {
     key: '量产交付',
-    page: 'P.03',
-    score: 'MATCH 96%',
+    page: '第 3 页',
+    score: '匹配 96%',
     quote: '“负责 12 家核心供应商 ESO 样件审核，实现零超期交付。”',
   },
   {
     key: '语言与协作',
-    page: 'P.01',
-    score: 'MATCH 89%',
+    page: '第 1 页',
+    score: '匹配 89%',
     quote: '“可作为工作语言使用英语主持跨国技术评审与问题收敛。”',
   },
 ]
@@ -29,16 +29,12 @@ function RecruitmentMiniPreview() {
 
   return (
     <div className="mini-ui">
-      <div className="mini-ui__bar">
-        <div className="mini-ui__dots">
-          <span />
-          <span />
-          <span />
-        </div>
-        <span>RECRUITMENT · LOCAL-FIRST</span>
-        <span style={{ color: 'var(--emerald)', fontWeight: 600 }}>{active.score}</span>
+      <div className="mini-ui__head">
+        <span className="mini-ui__title">简历证据核验</span>
+        <span className="mini-ui__badge">{active.score}</span>
       </div>
-      <div className="mini-ui__content" style={{ display: 'grid', gap: 10 }}>
+
+      <div style={{ display: 'grid', gap: 12 }}>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
           {CANDIDATE_EVIDENCE.map((ev, i) => (
             <button
@@ -46,12 +42,11 @@ function RecruitmentMiniPreview() {
               type="button"
               onClick={() => setTab(i)}
               style={{
-                padding: '3px 10px',
-                borderRadius: 6,
-                fontSize: 11,
-                fontWeight: 500,
-                border: `1px solid ${i === tab ? 'var(--ink)' : 'var(--line)'}`,
-                background: i === tab ? 'var(--ink)' : 'var(--bg)',
+                padding: '5px 12px',
+                borderRadius: 999,
+                fontSize: 12,
+                fontWeight: 600,
+                background: i === tab ? 'var(--ink)' : 'var(--bg-subtle)',
                 color: i === tab ? '#ffffff' : 'var(--ink-2)',
                 transition: 'all 180ms ease',
               }}
@@ -61,22 +56,19 @@ function RecruitmentMiniPreview() {
           ))}
         </div>
 
-        <div style={{ padding: '10px 12px', background: 'var(--bg)', borderRadius: 7, border: '1px solid var(--line-faint)' }}>
-          <div className="mono" style={{ fontSize: 9.5, color: 'var(--accent)', letterSpacing: '0.08em' }}>
-            EVIDENCE ANCHOR · {active.page}
+        <div style={{ padding: '12px 14px', background: 'var(--bg)', borderRadius: 12 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent)' }}>
+            原文锚点 · {active.page}
           </div>
-          <div style={{ fontSize: 12, color: 'var(--ink)', marginTop: 4, lineHeight: 1.55 }}>
+          <div style={{ fontSize: 12.5, color: 'var(--ink)', marginTop: 4, lineHeight: 1.6 }}>
             {active.quote}
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 11, color: 'var(--emerald)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 11.5, fontWeight: 600, color: 'var(--emerald)' }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-            <ShieldCheck size={13} />
+            <ShieldCheck size={14} strokeWidth={2.2} />
             每条结论可溯源 · 纯本地运行
-          </span>
-          <span className="mono" style={{ color: 'var(--muted)', fontSize: 10 }}>
-            VERIFIED
           </span>
         </div>
       </div>
@@ -102,22 +94,18 @@ function AutomationMiniPreview() {
 
   return (
     <div className="mini-ui">
-      <div className="mini-ui__bar">
-        <div className="mini-ui__dots">
-          <span />
-          <span />
-          <span />
-        </div>
-        <span>DOCUMENT ENGINE · V1.0</span>
-        <span style={{ color: 'var(--accent)', fontWeight: 600 }}>OFFICE / WPS</span>
+      <div className="mini-ui__head">
+        <span className="mini-ui__title">模板批量导出</span>
+        <span className="mini-ui__badge mini-ui__badge--accent">Office / WPS</span>
       </div>
-      <div className="mini-ui__content" style={{ display: 'grid', gap: 11 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+
+      <div style={{ display: 'grid', gap: 14 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
           <div>
-            <div style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--ink)' }}>
-              Word / Excel 模板批量导出
+            <div style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--ink)' }}>
+              Word / Excel 驱动输出
             </div>
-            <div className="mono" style={{ fontSize: 10, color: 'var(--muted)', marginTop: 2 }}>
+            <div className="mono" style={{ fontSize: 11, color: 'var(--muted)', marginTop: 3 }}>
               {`{供应商}-{材料名称}-{牌号}.pdf`}
             </div>
           </div>
@@ -128,38 +116,40 @@ function AutomationMiniPreview() {
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 5,
-              height: 28,
-              padding: '0 11px',
-              borderRadius: 7,
+              gap: 6,
+              height: 34,
+              padding: '0 14px',
+              borderRadius: 999,
               background: running ? 'var(--bg-subtle)' : 'var(--ink)',
               color: running ? 'var(--ink)' : '#ffffff',
-              fontSize: 10.5,
-              fontFamily: 'var(--font-mono)',
+              fontSize: 12,
+              fontWeight: 600,
+              flexShrink: 0,
             }}
           >
-            <Play size={10} />
-            <span>{running ? 'RUNNING' : '运行模拟'}</span>
+            <Play size={11} strokeWidth={2.4} />
+            <span>{running ? '生成中' : '运行模拟'}</span>
           </button>
         </div>
 
-        <div style={{ height: 5, borderRadius: 99, background: 'var(--bg-subtle)', overflow: 'hidden' }}>
+        <div style={{ height: 8, borderRadius: 999, background: 'var(--bg-subtle)', overflow: 'hidden' }}>
           <div
             style={{
               width: `${progress}%`,
               height: '100%',
+              borderRadius: 999,
               background: progress === 100 ? 'var(--emerald)' : 'var(--accent)',
               transition: 'width 240ms var(--ease-expo)',
             }}
           />
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 11 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, color: progress === 100 ? 'var(--emerald)' : 'var(--accent)' }}>
-            <CheckCircle2 size={12} />
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 12, fontWeight: 600 }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: progress === 100 ? 'var(--emerald)' : 'var(--accent)' }}>
+            <CheckCircle2 size={14} strokeWidth={2.2} />
             {progress === 100 ? '48 份交付文档已打包为 ZIP' : `正在本地生成交付文档 (${progress}%)...`}
           </span>
-          <span className="mono" style={{ color: 'var(--muted)', fontSize: 10.5 }}>
+          <span className="mono" style={{ color: 'var(--muted)', fontSize: 11.5 }}>
             {progress}%
           </span>
         </div>
@@ -170,17 +160,13 @@ function AutomationMiniPreview() {
 
 export function BuiltTools() {
   return (
-    <section className="section section--bordered" id="tools">
+    <section className="section" id="tools">
       <div className="container">
         <div className="section-head" data-reveal>
-          <div>
-            <div className="eyebrow">
-              <span className="eyebrow__dot" aria-hidden="true" />
-              <span>03 / BUILT TOOLS</span>
-            </div>
-            <h2 className="section-head__title">本地优先的工程软件。</h2>
-          </div>
-          <p className="section-head__desc">卡片可直接点击试用。</p>
+          <h2 className="section-head__title">
+            本地优先的<span className="section-head__accent">工程软件</span>。
+          </h2>
+          <p className="section-head__desc">卡片可直接点击体验。</p>
         </div>
 
         <div className="tools-grid">
@@ -191,10 +177,6 @@ export function BuiltTools() {
               </div>
 
               <div className="tool-plate__body">
-                <div className="tool-plate__meta">
-                  <span>{tool.index}</span>
-                  <span>{tool.code}</span>
-                </div>
                 <h3 className="tool-plate__name">{tool.name}</h3>
                 <p className="tool-plate__quote">{tool.statement}</p>
                 <div className="tool-plate__tags">

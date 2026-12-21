@@ -25,35 +25,32 @@ export function ContactSection() {
   }
 
   return (
-    <section className="section section--bordered section--subtle" id="contact" style={{ paddingBottom: 0 }}>
+    <section className="section" id="contact" style={{ paddingBottom: 0 }}>
       <div className="container">
         <div className="contact-card-shell" data-reveal>
-          <div className="eyebrow">
-            <span className="eyebrow__dot" aria-hidden="true" />
-            <span>06 / CONNECT</span>
-          </div>
-
-          <h2 className="contact-head__title">{PROFILE.missionCn}</h2>
+          <h2 className="contact-head__title">
+            把时间，还给<span className="section-head__accent">真正重要的事</span>。
+          </h2>
           <p className="contact-head__sub">{PROFILE.missionEn}</p>
 
           <div className="contact-rows">
             <div className="contact-item">
               <div className="contact-item__label">
-                <span>GOOGLE MAIL</span>
-                <Mail size={14} />
+                <span>邮箱</span>
+                <Mail size={16} strokeWidth={2.2} />
               </div>
               <div className="contact-item__val">{PROFILE.contact.email}</div>
               <div className="contact-item__actions">
                 <a href={`mailto:${PROFILE.contact.email}`} className="chip-btn">
                   <span>发邮件</span>
-                  <ArrowUpRight size={13} />
+                  <ArrowUpRight size={14} strokeWidth={2.2} />
                 </a>
                 <button
                   type="button"
                   className={`chip-btn${copiedKey === 'email' ? ' is-copied' : ''}`}
                   onClick={() => copyText('email', PROFILE.contact.email)}
                 >
-                  {copiedKey === 'email' ? <Check size={13} /> : <Copy size={13} />}
+                  {copiedKey === 'email' ? <Check size={14} strokeWidth={2.2} /> : <Copy size={14} strokeWidth={2.2} />}
                   <span>{copiedKey === 'email' ? '已复制' : '复制'}</span>
                 </button>
               </div>
@@ -61,8 +58,8 @@ export function ContactSection() {
 
             <div className="contact-item">
               <div className="contact-item__label">
-                <span>WECHAT</span>
-                <MessageSquare size={14} />
+                <span>微信</span>
+                <MessageSquare size={16} strokeWidth={2.2} />
               </div>
               <div className="contact-item__val">{PROFILE.contact.wechat}</div>
               <div className="contact-item__actions">
@@ -71,7 +68,7 @@ export function ContactSection() {
                   className={`chip-btn${copiedKey === 'wechat' ? ' is-copied' : ''}`}
                   onClick={() => copyText('wechat', PROFILE.contact.wechat)}
                 >
-                  {copiedKey === 'wechat' ? <Check size={13} /> : <Copy size={13} />}
+                  {copiedKey === 'wechat' ? <Check size={14} strokeWidth={2.2} /> : <Copy size={14} strokeWidth={2.2} />}
                   <span>{copiedKey === 'wechat' ? '已复制微信号' : '复制微信号'}</span>
                 </button>
               </div>
@@ -79,8 +76,8 @@ export function ContactSection() {
 
             <div className="contact-item">
               <div className="contact-item__label">
-                <span>GITHUB</span>
-                <Github size={14} />
+                <span>GitHub</span>
+                <Github size={16} strokeWidth={2.2} />
               </div>
               <div className="contact-item__val">@{PROFILE.contact.githubHandle}</div>
               <div className="contact-item__actions">
@@ -91,7 +88,7 @@ export function ContactSection() {
                   className="chip-btn"
                 >
                   <span>访问主页</span>
-                  <ArrowUpRight size={13} />
+                  <ArrowUpRight size={14} strokeWidth={2.2} />
                 </a>
               </div>
             </div>
@@ -99,10 +96,10 @@ export function ContactSection() {
         </div>
 
         <footer className="site-footer">
-          <div className="mono">© 2026 {PROFILE.name}</div>
+          <div>© 2026 {PROFILE.name}</div>
           <a href="#top" className="site-footer__top">
-            <span>TOP</span>
-            <ArrowUp size={13} />
+            <span>回到顶部</span>
+            <ArrowUp size={14} strokeWidth={2.2} />
           </a>
         </footer>
       </div>

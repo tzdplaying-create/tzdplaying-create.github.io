@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
-import { IntroCurtain } from './components/IntroCurtain'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
 import { BentoCapabilities } from './components/BentoCapabilities'
@@ -15,19 +14,14 @@ import { ContactSection } from './components/ContactSection'
 gsap.registerPlugin(ScrollTrigger)
 
 export function App() {
-  const [heroReady, setHeroReady] = useState(false)
   const progressRef = useRef<HTMLDivElement>(null)
   const mainRef = useRef<HTMLElement>(null)
-
-  const handleRevealStart = useCallback(() => {
-    setHeroReady(true)
-  }, [])
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     })
@@ -46,7 +40,7 @@ export function App() {
       const el = document.querySelector<HTMLElement>(href)
       if (!el) return
       e.preventDefault()
-      lenis.scrollTo(el, { offset: -16 })
+      lenis.scrollTo(el, { offset: -20 })
     }
 
     document.addEventListener('click', onClickAnchor)
@@ -74,7 +68,6 @@ export function App() {
   }, [])
 
   useEffect(() => {
-    if (!heroReady) return
     const root = mainRef.current
     if (!root) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -84,11 +77,11 @@ export function App() {
       targets.forEach((el) => {
         gsap.fromTo(
           el,
-          { y: 22, opacity: 0 },
+          { y: 20, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.72,
+            duration: 0.7,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
@@ -102,7 +95,7 @@ export function App() {
     }, root)
 
     return () => ctx.revert()
-  }, [heroReady])
+  }, [])
 
   return (
     <>
@@ -110,11 +103,10 @@ export function App() {
         <div className="scroll-progress__fill" ref={progressRef} />
       </div>
 
-      <IntroCurtain onRevealStart={handleRevealStart} />
       <Navbar />
 
       <main ref={mainRef}>
-        <Hero ready={heroReady} />
+        <Hero ready />
         <BentoCapabilities />
         <WorkflowShowcase />
         <BuiltTools />

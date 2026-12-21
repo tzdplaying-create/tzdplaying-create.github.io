@@ -20,17 +20,13 @@ export function ThinkingSection() {
   }, [activeEssay])
 
   return (
-    <section className="section section--bordered section--subtle" id="thinking">
+    <section className="section" id="thinking">
       <div className="container">
         <div className="section-head" data-reveal>
-          <div>
-            <div className="eyebrow">
-              <span className="eyebrow__dot" aria-hidden="true" />
-              <span>04 / PERSPECTIVES</span>
-            </div>
-            <h2 className="section-head__title">四个判断。</h2>
-          </div>
-          <p className="section-head__desc">点击展开全文。</p>
+          <h2 className="section-head__title">
+            四个<span className="section-head__accent">判断</span>。
+          </h2>
+          <p className="section-head__desc">点击任意一条展开完整思考。</p>
         </div>
 
         <div className="essay-list" data-reveal>
@@ -43,9 +39,8 @@ export function ThinkingSection() {
             >
               <span className="essay-row__idx">{essay.index}</span>
               <h3 className="essay-row__title">{essay.title}</h3>
-              <span className="essay-row__cat">{essay.category}</span>
               <span className="essay-row__arrow" aria-hidden="true">
-                <ArrowUpRight size={15} strokeWidth={1.8} />
+                <ArrowUpRight size={17} strokeWidth={2.2} />
               </span>
             </button>
           ))}
@@ -64,8 +59,8 @@ export function ThinkingSection() {
         >
           <article className="essay-drawer">
             <div className="essay-drawer__top">
-              <div className="mono" style={{ fontSize: 10.5, letterSpacing: '0.14em', color: 'var(--muted)' }}>
-                {activeEssay.index} / {activeEssay.category} · {activeEssay.readTime}
+              <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent)' }}>
+                观点 {activeEssay.index}
               </div>
               <button
                 type="button"
@@ -73,7 +68,7 @@ export function ThinkingSection() {
                 aria-label="关闭阅读抽屉"
                 onClick={() => setActiveEssay(null)}
               >
-                <X size={16} strokeWidth={2} />
+                <X size={17} strokeWidth={2.2} />
               </button>
             </div>
 
@@ -93,7 +88,7 @@ export function ThinkingSection() {
             </div>
 
             <div className="essay-drawer__takeaway">
-              <div className="essay-drawer__takeaway-label">TAKEAWAY</div>
+              <div className="essay-drawer__takeaway-label">核心结论</div>
               <p>{activeEssay.takeaway}</p>
             </div>
           </article>

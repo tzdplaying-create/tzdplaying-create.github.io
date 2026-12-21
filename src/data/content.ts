@@ -72,7 +72,7 @@ export const METRICS: MetricItem[] = [
   { value: '9,033', unit: '页', label: '本地批量文档解析验证' },
   { value: '71.7%', unit: '提速', label: '混合解析 9.2h → 2.6h' },
   { value: '5+', unit: '条链路', label: '核心业务 AI 自动化落地' },
-  { value: '100%', unit: 'Local', label: '离线运行 · 数据零外传' },
+  { value: '100%', unit: '本地', label: '离线运行 · 数据零外传' },
 ]
 
 export const MOTION_SCENES: MotionSceneMeta[] = [

@@ -42,45 +42,33 @@ export function LiveTerminalCard({ onSpotlight, active = true }: CardProps) {
       data-reveal
     >
       <div className="bento-card__stage">
-        <div className="mini-term" aria-label="实时读取与校验状态终端">
-          <div className="mini-term__bar">
-            <div className="mini-term__dots">
-              <span />
-              <span />
-              <span />
-            </div>
-            <span>local-engine — zsh</span>
-            <span style={{ color: phase === 2 ? 'var(--emerald)' : 'var(--accent)' }}>
-              {phase === 2 ? 'OK' : 'LIVE'}
-            </span>
-          </div>
-
+        <div className="mini-term" aria-label="实时读取与校验状态">
           <div className="mini-term__body">
             <div className={`term-line${phase === 0 ? ' is-active' : ''}`}>
               <span className="term-line__left">
-                <span className="term-line__tag">[01]</span>
+                <span className="term-line__pill">01</span>
                 <span>读取 {file}</span>
               </span>
-              <span className="term-line__tag">{phase === 0 ? '2.5ms' : 'DONE'}</span>
+              <span className="term-line__pill">{phase === 0 ? '2.5ms' : '完成'}</span>
             </div>
 
             <div className={`term-line${phase === 1 ? ' is-active' : ''}`}>
               <span className="term-line__left">
-                <span className="term-line__tag">[02]</span>
+                <span className="term-line__pill">02</span>
                 <span>识别 报告号 · 日期 · 结论</span>
               </span>
-              <span className="term-line__tag">{phase === 1 ? 'SCAN' : phase > 1 ? 'DONE' : 'WAIT'}</span>
+              <span className="term-line__pill">{phase === 1 ? '扫描中' : phase > 1 ? '完成' : '等待'}</span>
             </div>
 
             <div className={`term-line${phase === 2 ? ' is-verified' : ''}`}>
               <span className="term-line__left">
-                <span className="term-line__tag">[03]</span>
+                <span className="term-line__pill">03</span>
                 <span>
                   校验通过 ✓ · 已归档
                   {phase === 2 && <span className="term-caret" aria-hidden="true" />}
                 </span>
               </span>
-              <span className="term-line__tag">{phase === 2 ? 'PASS' : 'WAIT'}</span>
+              <span className="term-line__pill">{phase === 2 ? '通过' : '等待'}</span>
             </div>
           </div>
 
@@ -92,7 +80,7 @@ export function LiveTerminalCard({ onSpotlight, active = true }: CardProps) {
               <span style={{ color: 'var(--dim)' }}>→</span>
               <span className={`term-step${phase === 2 ? ' is-ok' : ''}`}>校验通过 ✓</span>
             </div>
-            <span style={{ color: 'var(--muted)', fontSize: 9.5 }}>LOCAL</span>
+            <span style={{ color: 'var(--muted)', fontSize: 11, fontWeight: 600 }}>纯本地</span>
           </div>
         </div>
       </div>
@@ -100,7 +88,6 @@ export function LiveTerminalCard({ onSpotlight, active = true }: CardProps) {
       <div className="bento-card__copy">
         <div className="bento-card__head">
           <h3 className="bento-card__title">实时读取与核验状态</h3>
-          <span className="bento-card__code">04 / VERIFY</span>
         </div>
         <p className="bento-card__desc">
           每一步读取、识别与断言核验透明可见，缺失或冲突项绝不静默放行。

@@ -5,11 +5,11 @@ import { PROFILE } from '../data/content'
 
 const NAV_ITEMS = [
   { id: 'capabilities', label: '核心能力', href: '#capabilities' },
-  { id: 'workflows', label: '全链路演示', href: '#workflows' },
+  { id: 'workflows', label: '全链路', href: '#workflows' },
   { id: 'tools', label: '工程软件', href: '#tools' },
   { id: 'thinking', label: '四个判断', href: '#thinking' },
   { id: 'services', label: '合作方式', href: '#services' },
-  { id: 'contact', label: '联系', href: '#contact' },
+  { id: 'contact', label: '联系合作', href: '#contact' },
 ]
 
 export function Navbar() {
@@ -25,7 +25,7 @@ export function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 20)
+      setScrolled(window.scrollY > 18)
       const scrollPos = window.scrollY + 180
       let current = ''
       for (const item of NAV_ITEMS) {
@@ -57,7 +57,7 @@ export function Navbar() {
 
     const ctx = gsap.context(() => {
       gsap.set([panel, ...layers], { xPercent: 100 })
-      gsap.set(panel.querySelectorAll('.stagger-drawer__label'), { yPercent: 120 })
+      gsap.set(panel.querySelectorAll('.stagger-drawer__label'), { yPercent: 115 })
       gsap.set(panel.querySelectorAll('.stagger-drawer__num'), { opacity: 0 })
     }, root)
 
@@ -80,27 +80,27 @@ export function Navbar() {
     if (reduced) {
       gsap.set([panel, ...layers], { xPercent: menuOpen ? 0 : 100 })
       gsap.set(backdrop, { opacity: menuOpen ? 1 : 0 })
-      gsap.set(labels, { yPercent: menuOpen ? 0 : 120 })
+      gsap.set(labels, { yPercent: menuOpen ? 0 : 115 })
       gsap.set(nums, { opacity: menuOpen ? 1 : 0 })
       return
     }
 
     if (menuOpen) {
-      gsap.set(labels, { yPercent: 120 })
+      gsap.set(labels, { yPercent: 115 })
       gsap.set(nums, { opacity: 0 })
       tlRef.current = gsap
         .timeline()
         .to(backdrop, { opacity: 1, duration: 0.24, ease: 'power2.out' }, 0)
-        .to(layers, { xPercent: 0, duration: 0.48, ease: 'power4.out', stagger: 0.05 }, 0)
-        .to(panel, { xPercent: 0, duration: 0.56, ease: 'power4.out' }, 0.08)
-        .to(labels, { yPercent: 0, duration: 0.62, ease: 'power4.out', stagger: 0.045 }, 0.22)
-        .to(nums, { opacity: 1, duration: 0.3, stagger: 0.045 }, 0.34)
+        .to(layers, { xPercent: 0, duration: 0.46, ease: 'power4.out', stagger: 0.05 }, 0)
+        .to(panel, { xPercent: 0, duration: 0.54, ease: 'power4.out' }, 0.07)
+        .to(labels, { yPercent: 0, duration: 0.56, ease: 'power4.out', stagger: 0.04 }, 0.2)
+        .to(nums, { opacity: 1, duration: 0.28, stagger: 0.04 }, 0.3)
     } else {
       tlRef.current = gsap
         .timeline()
-        .to([panel, ...layers], { xPercent: 100, duration: 0.34, ease: 'power3.in', stagger: 0.02 }, 0)
-        .to(backdrop, { opacity: 0, duration: 0.2, ease: 'power2.in' }, 0.1)
-        .set(labels, { yPercent: 120 })
+        .to([panel, ...layers], { xPercent: 100, duration: 0.32, ease: 'power3.in', stagger: 0.02 }, 0)
+        .to(backdrop, { opacity: 0, duration: 0.2, ease: 'power2.in' }, 0.08)
+        .set(labels, { yPercent: 115 })
         .set(nums, { opacity: 0 })
     }
 
@@ -114,7 +114,7 @@ export function Navbar() {
       <header className={`site-nav${scrolled ? ' is-scrolled' : ''}`}>
         <div className="container site-nav__inner">
           <a href="#top" className="brand-mark" aria-label="TANG Theo 返回顶部">
-            <span className="brand-mark__badge">{PROFILE.monogram}</span>
+            <span className="brand-mark__dot" aria-hidden="true" />
             <span>{PROFILE.name}</span>
           </a>
 
@@ -142,7 +142,7 @@ export function Navbar() {
               aria-controls="stagger-nav-panel"
               onClick={() => setMenuOpen((v) => !v)}
             >
-              <span>MENU</span>
+              <span>导航</span>
               <span className="menu-trigger__plus" aria-hidden="true" />
             </button>
           </div>
@@ -160,8 +160,8 @@ export function Navbar() {
         />
 
         <div className="stagger-drawer__prelayers" ref={layersRef} aria-hidden="true">
-          <div className="stagger-drawer__prelayer" style={{ backgroundColor: '#09090B' }} />
-          <div className="stagger-drawer__prelayer" style={{ backgroundColor: '#EFF6FF' }} />
+          <div className="stagger-drawer__prelayer" style={{ backgroundColor: '#0F172A' }} />
+          <div className="stagger-drawer__prelayer" style={{ backgroundColor: '#E6EEF9' }} />
         </div>
 
         <aside
@@ -172,7 +172,7 @@ export function Navbar() {
         >
           <div>
             <div className="stagger-drawer__head">
-              <div className="stagger-drawer__meta">NAVIGATION · {PROFILE.name}</div>
+              <div className="stagger-drawer__meta">{PROFILE.name}</div>
               <button
                 type="button"
                 className="stagger-drawer__close"
@@ -180,8 +180,7 @@ export function Navbar() {
                 tabIndex={menuOpen ? 0 : -1}
                 onClick={() => setMenuOpen(false)}
               >
-                <span>CLOSE</span>
-                <X size={13} strokeWidth={2} />
+                <X size={16} strokeWidth={2.2} />
               </button>
             </div>
 
@@ -206,7 +205,6 @@ export function Navbar() {
 
           <div className="stagger-drawer__footer">
             <p className="stagger-drawer__quote">“{PROFILE.bioQuote}”</p>
-            <div className="stagger-drawer__sig">CONTEXT ENGINEER · LOCAL-FIRST</div>
           </div>
         </aside>
       </div>

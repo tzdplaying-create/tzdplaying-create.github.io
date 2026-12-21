@@ -16,17 +16,13 @@ export function BentoCapabilities() {
   }, [])
 
   return (
-    <section className="section section--bordered" id="capabilities">
+    <section className="section" id="capabilities">
       <div className="container">
         <div className="section-head" data-reveal>
-          <div>
-            <div className="eyebrow">
-              <span className="eyebrow__dot" aria-hidden="true" />
-              <span>01 / CAPABILITIES</span>
-            </div>
-            <h2 className="section-head__title">把复杂工程，拆成可运转的模块。</h2>
-          </div>
-          <p className="section-head__desc">悬停卡片，数据流会加速。</p>
+          <h2 className="section-head__title">
+            把复杂工程，拆成<span className="section-head__accent">可运转的模块</span>。
+          </h2>
+          <p className="section-head__desc">悬停卡片，数据流将自动加速。</p>
         </div>
 
         <div ref={gridRef} className={`bento-grid${inView ? '' : ' is-offscreen'}`}>

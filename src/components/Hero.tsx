@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 import { METRICS, PROFILE } from '../data/content'
@@ -7,29 +7,8 @@ interface HeroProps {
   ready: boolean
 }
 
-function useShanghaiClock() {
-  const [clock, setClock] = useState('')
-
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Shanghai',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false,
-    })
-    const update = () => setClock(fmt.format(new Date()))
-    update()
-    const id = window.setInterval(update, 1000)
-    return () => window.clearInterval(id)
-  }, [])
-
-  return clock
-}
-
 export function Hero({ ready }: HeroProps) {
   const heroRef = useRef<HTMLElement>(null)
-  const clock = useShanghaiClock()
 
   useLayoutEffect(() => {
     if (!ready) return
@@ -48,7 +27,7 @@ export function Hero({ ready }: HeroProps) {
         { yPercent: 108 },
         {
           yPercent: 0,
-          duration: 0.85,
+          duration: 0.82,
           stagger: 0.08,
           ease: 'expo.out',
           clearProps: 'transform',
@@ -61,9 +40,9 @@ export function Hero({ ready }: HeroProps) {
         {
           y: 0,
           opacity: 1,
-          duration: 0.68,
+          duration: 0.66,
           stagger: 0.06,
-          delay: 0.12,
+          delay: 0.1,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
         },
@@ -77,8 +56,8 @@ export function Hero({ ready }: HeroProps) {
             y: 0,
             scale: 1,
             opacity: 1,
-            duration: 0.8,
-            delay: 0.1,
+            duration: 0.78,
+            delay: 0.08,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
           },
@@ -97,8 +76,8 @@ export function Hero({ ready }: HeroProps) {
 
         gsap.to(obj, {
           val: numeric,
-          duration: 1.25,
-          delay: 0.25,
+          duration: 1.2,
+          delay: 0.2,
           ease: 'expo.out',
           onUpdate: () => {
             const formatted = hasDecimal
@@ -117,16 +96,9 @@ export function Hero({ ready }: HeroProps) {
 
   return (
     <section className="hero" id="top" ref={heroRef}>
-      <div className="hero__grid-bg" aria-hidden="true" />
-
       <div className="container hero__content">
         <div className="hero__grid">
           <div className="hero__copy">
-            <div className="hero__badge" data-hero-fade>
-              <i aria-hidden="true" />
-              <span>{PROFILE.hero.eyebrow}</span>
-            </div>
-
             <h1 className="hero__title">
               <span className="hero__line-mask">
                 <span className="hero__line-inner">{PROFILE.hero.headlineLine1}</span>
@@ -146,21 +118,17 @@ export function Hero({ ready }: HeroProps) {
             <div className="hero__cta-row" data-hero-fade>
               <a href="#capabilities" className="btn-primary">
                 <span>探索动态能力</span>
-                <ArrowDownRight size={15} strokeWidth={2} />
+                <ArrowDownRight size={16} strokeWidth={2.2} />
               </a>
               <a href="#contact" className="btn-secondary">
                 <span>{PROFILE.hero.secondaryCta}</span>
-                <ArrowUpRight size={15} strokeWidth={1.8} />
+                <ArrowUpRight size={16} strokeWidth={2.2} />
               </a>
             </div>
 
-            <div className="hero__meta-line" data-hero-fade>
-              <p className="hero__quote">“{PROFILE.bioQuote}”</p>
-              <div className="hero__coordinates mono">
-                <span>31.23° N · 121.47° E</span>
-                <span>SHANGHAI {clock ? `· ${clock} CST` : ''}</span>
-              </div>
-            </div>
+            <p className="hero__quote-line" data-hero-fade>
+              “{PROFILE.bioQuote}”
+            </p>
           </div>
 
           <figure className="portrait-card" data-hero-plate>
@@ -172,10 +140,6 @@ export function Hero({ ready }: HeroProps) {
                 loading="eager"
               />
             </div>
-            <figcaption className="portrait-card__foot">
-              <span className="portrait-card__name">{PROFILE.name}</span>
-              <span className="portrait-card__role">AI WORKFLOW ARCHITECT</span>
-            </figcaption>
           </figure>
         </div>
 

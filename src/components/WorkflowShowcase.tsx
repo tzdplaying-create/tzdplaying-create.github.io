@@ -11,38 +11,32 @@ export function WorkflowShowcase() {
   const scene = MOTION_SCENES[0]
 
   return (
-    <section className="section section--bordered section--subtle" id="workflows">
+    <section className="section" id="workflows">
       <div className="container">
         <div className="section-head" data-reveal>
-          <div>
-            <div className="eyebrow">
-              <span className="eyebrow__dot" aria-hidden="true" />
-              <span>02 / END-TO-END</span>
-            </div>
-            <h2 className="section-head__title">一份报告的完整旅程。</h2>
-          </div>
+          <h2 className="section-head__title">
+            一份报告的<span className="section-head__accent">完整旅程</span>。
+          </h2>
           <p className="section-head__desc">读取、抽取、装配、填报、归档，一次完成。</p>
         </div>
 
         <div className="motion-stage" ref={stageRef}>
           <div className="motion-stage__bar">
             <div className="motion-stage__meta">
-              <span>
+              <span className="motion-stage__pill">
                 <i className={`wf-live-dot${paused ? ' is-paused' : ''}`} aria-hidden="true" />
-                {paused ? 'PAUSED' : 'LIVE LOOP'}
+                {paused ? '已暂停' : '实时演示'}
               </span>
-              <span>/</span>
-              <span>{scene.code}</span>
             </div>
 
             <div style={{ display: 'flex', gap: 8 }}>
               <button type="button" className="wf-ctrl-btn" onClick={() => setStepSignal((s) => s + 1)}>
-                <SkipForward size={12} />
-                <span>NEXT</span>
+                <SkipForward size={13} strokeWidth={2.2} />
+                <span>下一份</span>
               </button>
               <button type="button" className="wf-ctrl-btn" onClick={() => setPaused((p) => !p)}>
-                {paused ? <Play size={12} /> : <Pause size={12} />}
-                <span>{paused ? 'PLAY' : 'PAUSE'}</span>
+                {paused ? <Play size={13} strokeWidth={2.2} /> : <Pause size={13} strokeWidth={2.2} />}
+                <span>{paused ? '继续' : '暂停'}</span>
               </button>
             </div>
           </div>
@@ -53,7 +47,7 @@ export function WorkflowShowcase() {
 
           <div className="motion-stage__foot">
             <p className="motion-stage__caption">{scene.caption}</p>
-            <span className="motion-scroll-hint mono">← 左右滑动查看完整流程 →</span>
+            <span className="motion-scroll-hint">← 左右滑动查看完整流程 →</span>
             <div className="motion-stage__specs">
               {scene.specs.map((spec) => (
                 <span className="tag-chip" key={spec}>
