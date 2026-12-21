@@ -29,7 +29,7 @@
   user-select: none;
 }
 
-/* Smooth Metronome 5-Stage Phase Rail */
+/* Clean Equal-Tempo 5-Stage Phase Rail (No Bottom Line) */
 .phase-rail {
   margin-top: 12px;
   display: grid;
@@ -38,16 +38,14 @@
 }
 
 .phase-rail__step {
-  position: relative;
-  overflow: hidden;
-  padding: 10px 12px 12px;
+  padding: 10px 12px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.58);
+  background: rgba(255, 255, 255, 0.56);
   display: flex;
   align-items: center;
   gap: 6px;
   opacity: 0.62;
-  transition: background-color 260ms var(--ease-expo), opacity 220ms ease, box-shadow 220ms ease;
+  transition: background-color 360ms var(--ease-expo), opacity 320ms ease, box-shadow 320ms ease;
 }
 
 .phase-rail__step.is-done {
@@ -66,6 +64,7 @@
   font-weight: 700;
   color: var(--muted);
   flex-shrink: 0;
+  transition: color 300ms ease;
 }
 
 .phase-rail__step.is-done .phase-rail__num {
@@ -85,30 +84,6 @@
   text-overflow: ellipsis;
 }
 
-.phase-rail__bar {
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 4px;
-  height: 2.5px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.06);
-  overflow: hidden;
-}
-
-.phase-rail__fill {
-  width: 100%;
-  height: 100%;
-  border-radius: 999px;
-  background: var(--accent);
-  transform-origin: left center;
-  transform: scaleX(0);
-}
-
-.phase-rail__step.is-done .phase-rail__fill {
-  background: var(--emerald);
-}
-
 @media (max-width: 1024px) {
   .phase-rail {
     display: flex;
@@ -118,7 +93,7 @@
 
   .phase-rail__step {
     flex: 1 1 auto;
-    padding: 9px 12px 11px;
+    padding: 9px 12px;
   }
 }
 
