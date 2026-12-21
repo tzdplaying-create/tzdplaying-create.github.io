@@ -29,7 +29,7 @@
   user-select: none;
 }
 
-/* Smooth Pill-Segmented 5-Stage Phase Rail */
+/* Smooth Metronome 5-Stage Phase Rail */
 .phase-rail {
   margin-top: 12px;
   display: grid;
@@ -38,19 +38,21 @@
 }
 
 .phase-rail__step {
-  padding: 9px 11px;
+  position: relative;
+  overflow: hidden;
+  padding: 10px 12px 12px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.56);
+  background: rgba(255, 255, 255, 0.58);
   display: flex;
   align-items: center;
   gap: 6px;
-  opacity: 0.6;
+  opacity: 0.62;
   transition: background-color 260ms var(--ease-expo), opacity 220ms ease, box-shadow 220ms ease;
 }
 
 .phase-rail__step.is-done {
   background: var(--emerald-soft);
-  opacity: 0.92;
+  opacity: 0.94;
 }
 
 .phase-rail__step.is-current {
@@ -83,6 +85,30 @@
   text-overflow: ellipsis;
 }
 
+.phase-rail__bar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 4px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.phase-rail__fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.phase-rail__step.is-done .phase-rail__fill {
+  background: var(--emerald);
+}
+
 @media (max-width: 1024px) {
   .phase-rail {
     display: flex;
@@ -92,7 +118,7 @@
 
   .phase-rail__step {
     flex: 1 1 auto;
-    padding: 8px 12px;
+    padding: 9px 12px 11px;
   }
 }
 

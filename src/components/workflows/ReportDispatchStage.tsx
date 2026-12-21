@@ -27,10 +27,10 @@ interface ReportSample {
   boxes: [ScanBox, ScanBox, ScanBox, ScanBox, ScanBox]
 }
 
-const TONE_STYLE: Record<HighlightTone, { fill: string; stroke: string; chipBg: string }> = {
-  blue: { fill: '#2563EB', stroke: '#2563EB', chipBg: '#2563EB' },
-  orange: { fill: '#EA580C', stroke: '#EA580C', chipBg: '#EA580C' },
-  emerald: { fill: '#059669', stroke: '#059669', chipBg: '#059669' },
+const TONE_STYLE: Record<HighlightTone, { fill: string; stroke: string }> = {
+  blue: { fill: '#2563EB', stroke: '#2563EB' },
+  orange: { fill: '#EA580C', stroke: '#EA580C' },
+  emerald: { fill: '#059669', stroke: '#059669' },
 }
 
 const SAMPLES: ReportSample[] = [
@@ -133,7 +133,10 @@ function FolderIcon({
 }) {
   return (
     <g>
-      <path d="M 0 4 C 0 1.8, 1.8 0, 4 0 L 8.5 0 L 11 3 L 18 3 C 20 3, 21 4.2, 21 6 L 21 15 C 21 16.6, 19.6 18, 18 18 L 3 18 C 1.4 18, 0 16.6, 0 15 Z" fill={tabFill} />
+      <path
+        d="M 0 4 C 0 1.8, 1.8 0, 4 0 L 8.5 0 L 11 3 L 18 3 C 20 3, 21 4.2, 21 6 L 21 15 C 21 16.6, 19.6 18, 18 18 L 3 18 C 1.4 18, 0 16.6, 0 15 Z"
+        fill={tabFill}
+      />
       <rect x="0" y="5" width="21" height="13" rx="3.2" fill={fill} />
     </g>
   )
@@ -144,13 +147,17 @@ interface Props {
 }
 
 export function ReportDispatchStage({ paused }: Props) {
+  const rootRef = useRef<HTMLDivElement>(null)
   const svgRef = useRef<SVGSVGElement>(null)
   const tlRef = useRef<gsap.core.Timeline | null>(null)
   const pausedRef = useRef(paused)
   pausedRef.current = paused
 
-  const [cycleIdx, setCycleIdx] = useState(0)
-  // Folder tree stays permanently lit; initially displays the previous sample and updates seamlessly as each new report lands
+  const [cycleCount, setCycleCount] = useState(0)
+  const cycleIdx = cycleCount % SAMPLES.length
+  const hasPrevious = cycleCount > 0
+
+  // Permanently lit folder tree holds previous report's folder until Master Ledger dispatches the new directory path!
   const [archiveDisplayIdx, setArchiveDisplayIdx] = useState(SAMPLES.length - 1)
   const [archivedCount, setArchivedCount] = useState(1248)
   const [activePhase, setActivePhase] = useState(0)
@@ -160,9 +167,9 @@ export function ReportDispatchStage({ paused }: Props) {
   const [uploadDone, setUploadDone] = useState(false)
 
   const sample = SAMPLES[cycleIdx]
+  const prevSample = SAMPLES[(cycleIdx + SAMPLES.length - 1) % SAMPLES.length]
   const nextSample = SAMPLES[(cycleIdx + 1) % SAMPLES.length]
   const afterNextSample = SAMPLES[(cycleIdx + 2) % SAMPLES.length]
-  const fourthSample = SAMPLES[(cycleIdx + 3) % SAMPLES.length]
   const archiveSample = SAMPLES[archiveDisplayIdx]
 
   const historyRows = [
@@ -171,7 +178,6 @@ export function ReportDispatchStage({ paused }: Props) {
     SAMPLES[(cycleIdx + 1) % SAMPLES.length],
   ]
 
-  // Preload all 4 scanned report images once for zero-flicker seamless transitions
   useEffect(() => {
     SAMPLES.forEach((s) => {
       const img = new Image()
@@ -186,8 +192,9 @@ export function ReportDispatchStage({ paused }: Props) {
   }, [paused])
 
   useLayoutEffect(() => {
+    const root = rootRef.current
     const svg = svgRef.current
-    if (!svg) return
+    if (!root || !svg) return
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     setActivePhase(0)
@@ -196,8 +203,6 @@ export function ReportDispatchStage({ paused }: Props) {
     setLedgerWritten(false)
     setUploadDone(false)
 
-    // Compute per-report magnifier center targets directly from this report's 5 real box coordinates
-    // Outer magnifier wrapper sits at (0, 0), glass center is (38, 38)
     const lensTargets = sample.boxes.map((b) => ({
       x: b.x + b.w / 2 - 38,
       y: b.y + b.h / 2 - 38,
@@ -222,16 +227,37 @@ export function ReportDispatchStage({ paused }: Props) {
         }
       }
 
-      // =====================================================
-      // SEAMLESS INITIAL STATE (Matches exact end-of-previous-cycle pose!)
-      // =====================================================
-      // Left report conveyor: active-doc ALREADY sits cleanly at (0,0), ready for scanning
-      gsap.set('#active-doc', { x: 0, y: 0, scale: 1, opacity: 1, transformOrigin: 'center center' })
-      gsap.set('#stack-mid', { x: 0, y: 0, opacity: 0.8 })
-      gsap.set('#stack-back', { x: 0, y: 0, opacity: 0.52 })
-      gsap.set('#stack-incoming', { x: -6, y: 6, opacity: 0 })
+      // Reset metronome progress fills on all 5 bottom cells
+      gsap.set('.phase-rail__fill', { scaleX: 0 })
 
-      // AI Magnifier spawns right near Box 1 of THIS report
+      // =====================================================
+      // SEAMLESS CONVEYOR START STATE (Matches previous cycle end pose!)
+      // =====================================================
+      if (hasPrevious) {
+        // Old completed report sits at exact (0,0) and exits smoothly during Beat 1 (01 报告入台)
+        gsap.set('#prev-doc', { x: 0, y: 0, scale: 1, opacity: 1, transformOrigin: 'center center' })
+        // New active report starts at stack-mid pose (-6, +6, opacity 0.82) and glides forward into (0,0)!
+        gsap.set('#active-doc', { x: -6, y: 6, scale: 1, opacity: 0.82, transformOrigin: 'center center' })
+        gsap.set('#stack-mid', { x: -6, y: 6, opacity: 0.54 })
+        gsap.set('#stack-back', { x: -6, y: 6, opacity: 0 })
+
+        // ESO completed previous card sits at (0,0) and slides off while new blank ESO glides forward from (8,8) -> (0,0)
+        gsap.set('#eso-prev-card', { x: 0, y: 0, scale: 1, opacity: 1, transformOrigin: 'center center' })
+        gsap.set('#eso-active-card', { x: 8, y: 8, scale: 0.985, opacity: 0.92, transformOrigin: 'center center' })
+        gsap.set('#eso-next-card', { x: 14, y: 14, scale: 0.97, opacity: 0, transformOrigin: 'center center' })
+      } else {
+        // Very first load: glide Report 1 smoothly onto the desk cleanly
+        gsap.set('#prev-doc', { opacity: 0 })
+        gsap.set('#active-doc', { x: -34, y: 14, scale: 0.95, opacity: 0, transformOrigin: 'center center' })
+        gsap.set('#stack-mid', { x: -6, y: 6, opacity: 0.6 })
+        gsap.set('#stack-back', { x: -6, y: 6, opacity: 0.35 })
+
+        gsap.set('#eso-prev-card', { opacity: 0 })
+        gsap.set('#eso-active-card', { x: 0, y: 0, scale: 1, opacity: 1, transformOrigin: 'center center' })
+        gsap.set('#eso-next-card', { x: 8, y: 8, scale: 0.985, opacity: 0.92, transformOrigin: 'center center' })
+      }
+
+      // AI Optical Magnifier
       gsap.set('#ai-lens', {
         x: lensTargets[0].x - 16,
         y: lensTargets[0].y - 14,
@@ -249,7 +275,7 @@ export function ReportDispatchStage({ paused }: Props) {
         transformOrigin: 'left center',
       })
 
-      // 5 Extracted Chips start hidden at their corresponding scan box vertical level
+      // 5 Extracted Chips
       gsap.set('#chip-1, #chip-2, #chip-3, #chip-4, #chip-5', {
         x: -14,
         y: 0,
@@ -261,25 +287,23 @@ export function ReportDispatchStage({ paused }: Props) {
       // Conduits & Pulses
       gsap.set('#trail-in', { strokeDashoffset: 120, opacity: 0 })
       gsap.set('#trail-eso, #trail-fmea', { strokeDashoffset: 220, opacity: 0 })
-      gsap.set('#trail-archive, #trail-ledger-archive', { strokeDashoffset: 680, opacity: 0 })
-      gsap.set('#pulse-eso, #pulse-fmea', { opacity: 0, scale: 0.7, transformOrigin: 'center center' })
+      gsap.set('#trail-ledger-archive', { strokeDashoffset: 420, opacity: 0 })
+      gsap.set('#trail-archive', { strokeDashoffset: 680, opacity: 0 })
+      gsap.set('#pulse-eso, #pulse-fmea, #pulse-archive', { opacity: 0, scale: 0.7, transformOrigin: 'center center' })
 
-      // Zone 2: Master Ledger (historyRows starts cleanly at y=0, seamlessly matching previous cycle's settled row!)
+      // Zone 2: Master Ledger
       gsap.set('#ledger-slot-1, #ledger-slot-2, #ledger-slot-3, #ledger-slot-4, #ledger-slot-5', { fill: '#E2E8F0' })
       gsap.set('#ledger-slot-t1, #ledger-slot-t2, #ledger-slot-t3, #ledger-slot-t4, #ledger-slot-t5', { fill: '#64748B' })
       gsap.set('#ledger-new-row', { y: -26, opacity: 0 })
       gsap.set('#ledger-hist-rows', { y: 0 })
       gsap.set('#ledger-card-glow', { opacity: 0 })
 
-      // Zone 3A: ESO资料 Queue (active-card ALREADY seated cleanly at 0,0!)
-      gsap.set('#eso-active-card', { x: 0, y: 0, scale: 1, opacity: 1, transformOrigin: 'center center' })
-      gsap.set('#eso-next-card', { x: 8, y: 8, scale: 0.985, opacity: 0.92, transformOrigin: 'center center' })
-      gsap.set('#eso-third-card', { x: 14, y: 14, scale: 0.97, opacity: 0, transformOrigin: 'center center' })
+      // Zone 3A: ESO Active Card internals
       gsap.set('#eso-f1, #eso-f2, #eso-f3, #eso-f4', { opacity: 0 })
       gsap.set('#eso-fill-hl', { opacity: 0 })
       gsap.set('#eso-stamp', { scale: 1.85, opacity: 0, rotate: -18, transformOrigin: 'center center' })
 
-      // Zone 3B: 客户FMEA系统 (Clean blank form ready for typing)
+      // Zone 3B: 客户FMEA系统
       gsap.set('#pw-cursor', { x: 34, y: 54, opacity: 0 })
       gsap.set('#pw-ripple', { scale: 0.2, opacity: 0, transformOrigin: 'center center' })
       gsap.set('#fmea-in-1, #fmea-in-2, #fmea-in-3', { stroke: '#E2E8F0' })
@@ -295,7 +319,7 @@ export function ReportDispatchStage({ paused }: Props) {
       gsap.set('#fmea-toast', { y: 8, opacity: 0 })
 
       // Zone 4: 试验报告整理 — PERMANENTLY LIT (常亮) 4-Level Folder Tree!
-      gsap.set('#tree-row-1, #tree-row-2, #tree-row-3, #tree-row-4', { opacity: 1 })
+      gsap.set('#tree-row-1, #tree-row-2, #tree-row-3, #tree-row-4', { opacity: 1, x: 0 })
       gsap.set('#dir-l4-group', { scale: 1, transformOrigin: '140px 15px' })
       gsap.set('#folder-badge', { scale: 0.6, opacity: 0, transformOrigin: 'center center' })
       gsap.set('#archive-count-pill', { scale: 1, transformOrigin: 'center center' })
@@ -308,6 +332,10 @@ export function ReportDispatchStage({ paused }: Props) {
         setLedgerWritten(true)
         setUploadDone(true)
         setArchiveDisplayIdx(cycleIdx)
+        gsap.set('.phase-rail__fill', { scaleX: 1 })
+        gsap.set('#prev-doc, #eso-prev-card', { opacity: 0 })
+        gsap.set('#active-doc', { x: 0, y: 0, scale: 1, opacity: 1 })
+        gsap.set('#eso-active-card', { x: 0, y: 0, scale: 1, opacity: 1 })
         gsap.set('#ai-lens', { x: lensTargets[2].x, y: lensTargets[2].y, scale: 1, opacity: 1 })
         gsap.set('#doc-hl-1, #doc-hl-2, #doc-hl-3, #doc-hl-4, #doc-hl-5', { opacity: 1, scaleX: 1 })
         gsap.set('#ledger-new-row', { y: 0, opacity: 1 })
@@ -330,10 +358,12 @@ export function ReportDispatchStage({ paused }: Props) {
       const typeDateObj = { len: 0 }
       const esoPulseObj = { p: 0 }
       const fmeaPulseObj = { p: 0 }
+      const archivePulseObj = { p: 0 }
       const archiveFlightObj = { p: 0 }
 
       const updateEsoPulse = attachPathMotion('#trail-eso', '#pulse-eso', esoPulseObj)
       const updateFmeaPulse = attachPathMotion('#trail-fmea', '#pulse-fmea', fmeaPulseObj)
+      const updateArchivePulse = attachPathMotion('#trail-ledger-archive', '#pulse-archive', archivePulseObj)
       const updateArchivePdf = attachPathMotion('#archive-flight-path', '#archive-pdf', archiveFlightObj, (p) =>
         0.9 - p * 0.42,
       )
@@ -341,230 +371,250 @@ export function ReportDispatchStage({ paused }: Props) {
       const tl = gsap.timeline({
         paused: pausedRef.current,
         onComplete: () => {
-          setCycleIdx((i) => (i + 1) % SAMPLES.length)
+          setCycleCount((c) => c + 1)
         },
       })
 
       // =====================================================
-      // PHASE 1 & 2 (0.00s – 2.25s): 报告就位 & AI 放大镜按本份报告实际位置扫光
+      // METRONOME 5-CELL PROGRESS BARS (EXACT 1.50s EACH = 7.50s TOTAL!)
       // =====================================================
-      tl.call(() => setActivePhase(0), [], 0.02)
-        .call(() => setActivePhase(1), [], 0.28)
-        .to('#ai-lens', {
-          x: lensTargets[0].x,
-          y: lensTargets[0].y,
-          scale: 1,
-          opacity: 1,
-          duration: 0.34,
-          ease: 'back.out(1.4)',
-        }, 0.22)
-        .to('#lens-aura', { scale: 1.12, opacity: 0.72, duration: 0.48, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 0.28)
-        .to('#lens-ring-spin', { rotate: 240, duration: 1.9, ease: 'none' }, 0.24)
-        .to('#lens-beam', { opacity: 0.78, scaleY: 1, duration: 0.2 }, 0.36)
+      tl.call(() => setActivePhase(0), [], 0.0)
+        .to('#phase-fill-0', { scaleX: 1, duration: 1.5, ease: 'none' }, 0.0)
+        .call(() => setActivePhase(1), [], 1.5)
+        .to('#phase-fill-1', { scaleX: 1, duration: 1.5, ease: 'none' }, 1.5)
+        .call(() => setActivePhase(2), [], 3.0)
+        .to('#phase-fill-2', { scaleX: 1, duration: 1.5, ease: 'none' }, 3.0)
+        .call(() => setActivePhase(3), [], 4.5)
+        .to('#phase-fill-3', { scaleX: 1, duration: 1.5, ease: 'none' }, 4.5)
+        .call(() => setActivePhase(4), [], 6.0)
+        .to('#phase-fill-4', { scaleX: 1, duration: 1.5, ease: 'none' }, 6.0)
+
+      // =====================================================
+      // BEAT 1 (0.00s – 1.50s): 01 报告入台（无缝队列前移 & 上轮收尾归位）
+      // =====================================================
+      if (hasPrevious) {
+        tl.to('#prev-doc', { x: -46, y: -20, scale: 0.92, opacity: 0, duration: 0.62, ease: 'power3.inOut' }, 0.06)
+          .to('#active-doc', { x: 0, y: 0, opacity: 1, duration: 0.66, ease: 'power3.out' }, 0.14)
+          .to('#stack-mid', { x: 0, y: 0, opacity: 0.82, duration: 0.62, ease: 'power3.out' }, 0.2)
+          .to('#stack-back', { x: 0, y: 0, opacity: 0.54, duration: 0.56, ease: 'power2.out' }, 0.26)
+          .to('#eso-prev-card', { x: -24, y: -18, scale: 0.92, opacity: 0, duration: 0.58, ease: 'power3.inOut' }, 0.08)
+          .to('#eso-active-card', { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: 'power3.out' }, 0.16)
+          .to('#eso-next-card', { x: 8, y: 8, scale: 0.985, opacity: 0.92, duration: 0.52, ease: 'power2.out' }, 0.24)
+      } else {
+        tl.to('#active-doc', { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.72, ease: 'power3.out' }, 0.1)
+          .to('#stack-mid', { x: 0, y: 0, opacity: 0.82, duration: 0.56, ease: 'power2.out' }, 0.24)
+          .to('#stack-back', { x: 0, y: 0, opacity: 0.54, duration: 0.52, ease: 'power2.out' }, 0.3)
+      }
+
+      // Magnifier smoothly glides into ready position at end of Beat 1
+      tl.to('#ai-lens', {
+        x: lensTargets[0].x,
+        y: lensTargets[0].y,
+        scale: 1,
+        opacity: 1,
+        duration: 0.42,
+        ease: 'back.out(1.3)',
+      }, 1.02)
+
+      // =====================================================
+      // BEAT 2 (1.50s – 3.00s): 02 AI 识别抽取（蓝/橘/绿三色按报告排版逐一抽离）
+      // =====================================================
+      tl.to('#lens-aura', { scale: 1.12, opacity: 0.72, duration: 0.38, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 1.5)
+        .to('#lens-ring-spin', { rotate: 240, duration: 1.45, ease: 'none' }, 1.5)
+        .to('#lens-beam', { opacity: 0.78, scaleY: 1, duration: 0.16 }, 1.52)
         .to('#lens-spark-1, #lens-spark-2, #lens-spark-3', {
           opacity: 1,
           scale: 1,
-          duration: 0.24,
-          stagger: 0.14,
+          duration: 0.2,
+          stagger: 0.1,
           yoyo: true,
           repeat: 3,
-        }, 0.38)
+        }, 1.54)
 
-        // Field 1 (blue): 报告编号
-        .to('#doc-hl-1', { opacity: 1, scaleX: 1, duration: 0.18, ease: 'power2.out' }, 0.46)
-        .to('#chip-1', { x: 24, y: 0, opacity: 1, scale: 1, duration: 0.26, ease: 'back.out(1.5)' }, 0.54)
+        // 1: 报告编号 (blue)
+        .to('#doc-hl-1', { opacity: 1, scaleX: 1, duration: 0.15, ease: 'power2.out' }, 1.56)
+        .to('#chip-1', { x: 24, y: 0, opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(1.5)' }, 1.62)
 
-        // Field 2 (blue): 材料牌号
-        .to('#ai-lens', { x: lensTargets[1].x, y: lensTargets[1].y, duration: 0.28, ease: 'power2.inOut' }, 0.68)
-        .to('#doc-hl-2', { opacity: 1, scaleX: 1, duration: 0.18, ease: 'power2.out' }, 0.84)
-        .to('#chip-2', { x: 28, y: 0, opacity: 1, scale: 1, duration: 0.26, ease: 'back.out(1.5)' }, 0.9)
+        // 2: 材料牌号 (blue)
+        .to('#ai-lens', { x: lensTargets[1].x, y: lensTargets[1].y, duration: 0.24, ease: 'power2.inOut' }, 1.76)
+        .to('#doc-hl-2', { opacity: 1, scaleX: 1, duration: 0.15, ease: 'power2.out' }, 1.9)
+        .to('#chip-2', { x: 28, y: 0, opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(1.5)' }, 1.94)
 
-        // Field 3 (orange): 试验条目
-        .to('#ai-lens', { x: lensTargets[2].x, y: lensTargets[2].y, duration: 0.28, ease: 'power2.inOut' }, 1.04)
-        .to('#doc-hl-3', { opacity: 1, scaleX: 1, duration: 0.18, ease: 'power2.out' }, 1.2)
-        .to('#chip-3', { x: 24, y: 0, opacity: 1, scale: 1, duration: 0.26, ease: 'back.out(1.5)' }, 1.26)
+        // 3: 试验条目 (orange)
+        .to('#ai-lens', { x: lensTargets[2].x, y: lensTargets[2].y, duration: 0.24, ease: 'power2.inOut' }, 2.04)
+        .to('#doc-hl-3', { opacity: 1, scaleX: 1, duration: 0.15, ease: 'power2.out' }, 2.18)
+        .to('#chip-3', { x: 24, y: 0, opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(1.5)' }, 2.22)
 
-        // Field 4 (orange): 试验日期
-        .to('#ai-lens', { x: lensTargets[3].x, y: lensTargets[3].y, duration: 0.28, ease: 'power2.inOut' }, 1.4)
-        .to('#doc-hl-4', { opacity: 1, scaleX: 1, duration: 0.18, ease: 'power2.out' }, 1.56)
-        .to('#chip-4', { x: 28, y: 0, opacity: 1, scale: 1, duration: 0.26, ease: 'back.out(1.5)' }, 1.62)
+        // 4: 试验日期 (orange)
+        .to('#ai-lens', { x: lensTargets[3].x, y: lensTargets[3].y, duration: 0.24, ease: 'power2.inOut' }, 2.32)
+        .to('#doc-hl-4', { opacity: 1, scaleX: 1, duration: 0.15, ease: 'power2.out' }, 2.46)
+        .to('#chip-4', { x: 28, y: 0, opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(1.5)' }, 2.5)
 
-        // Field 5 (emerald): 试验结论 PASS
-        .to('#ai-lens', { x: lensTargets[4].x, y: lensTargets[4].y, duration: 0.32, ease: 'power2.inOut' }, 1.76)
-        .to('#doc-hl-5', { opacity: 1, scaleX: 1, duration: 0.18, ease: 'power2.out' }, 1.96)
-        .to('#chip-5', { x: 24, y: 0, opacity: 1, scale: 1, duration: 0.26, ease: 'back.out(1.5)' }, 2.02)
+        // 5: 试验结论 PASS (emerald)
+        .to('#ai-lens', { x: lensTargets[4].x, y: lensTargets[4].y, duration: 0.26, ease: 'power2.inOut' }, 2.6)
+        .to('#doc-hl-5', { opacity: 1, scaleX: 1, duration: 0.15, ease: 'power2.out' }, 2.76)
+        .to('#chip-5', { x: 24, y: 0, opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(1.5)' }, 2.8)
 
-        .to('#lens-beam', { opacity: 0, duration: 0.14 }, 2.16)
-        .to('#ai-lens', { scale: 0.72, opacity: 0, duration: 0.26, ease: 'power2.in' }, 2.2)
-
-      // =====================================================
-      // PHASE 3 (2.25s – 3.35s): 写入结构化数据中枢
-      // =====================================================
-        .call(() => setActivePhase(2), [], 2.24)
-        .to('#trail-in', { opacity: 1, strokeDashoffset: 0, duration: 0.42, ease: 'power2.inOut' }, 2.26)
-
-        .to('#chip-1', { x: 168, y: 58, scale: 0.62, duration: 0.46, ease: 'power3.inOut' }, 2.28)
-        .to('#chip-2', { x: 176, y: 20, scale: 0.62, duration: 0.46, ease: 'power3.inOut' }, 2.34)
-        .to('#chip-3', { x: 184, y: -18, scale: 0.62, duration: 0.46, ease: 'power3.inOut' }, 2.4)
-        .to('#chip-4', { x: 192, y: -56, scale: 0.62, duration: 0.46, ease: 'power3.inOut' }, 2.46)
-        .to('#chip-5', { x: 200, y: -96, scale: 0.62, duration: 0.46, ease: 'power3.inOut' }, 2.52)
-        .to('#chip-1, #chip-2, #chip-3, #chip-4, #chip-5', { opacity: 0, duration: 0.16, stagger: 0.05 }, 2.66)
-
-        .to('#ledger-slot-1, #ledger-slot-2', { fill: '#EAF1FE', duration: 0.16, stagger: 0.05 }, 2.68)
-        .to('#ledger-slot-t1, #ledger-slot-t2', { fill: '#2563EB', duration: 0.16, stagger: 0.05 }, 2.68)
-        .to('#ledger-slot-3, #ledger-slot-4', { fill: '#FFF7ED', duration: 0.16, stagger: 0.05 }, 2.78)
-        .to('#ledger-slot-t3, #ledger-slot-t4', { fill: '#EA580C', duration: 0.16, stagger: 0.05 }, 2.78)
-        .to('#ledger-slot-5', { fill: '#E6F7F0', duration: 0.18 }, 2.88)
-        .to('#ledger-slot-t5', { fill: '#059669', duration: 0.18 }, 2.88)
-
-        .call(() => setLedgerWritten(true), [], 2.92)
-        .to('#ledger-card-glow', { opacity: 1, duration: 0.2 }, 2.9)
-        .to('#ledger-card-glow', { opacity: 0, duration: 0.42 }, 3.18)
-        .to('#ledger-hist-rows', { y: 28, duration: 0.36, ease: 'power3.out' }, 2.92)
-        .to('#ledger-new-row', { y: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, 2.94)
+        .to('#lens-beam', { opacity: 0, duration: 0.12 }, 2.9)
+        .to('#ai-lens', { scale: 0.72, opacity: 0, duration: 0.24, ease: 'power2.in' }, 2.94)
 
       // =====================================================
-      // PHASE 4 (3.35s – 6.15s): ESO资料队列自动切换 + 客户FMEA系统自动填报
+      // BEAT 3 (3.00s – 4.50s): 03 写入数据中枢
       // =====================================================
-        .call(() => setActivePhase(3), [], 3.34)
-        .to('#trail-eso, #trail-fmea', { opacity: 1, strokeDashoffset: 0, duration: 0.48, ease: 'power2.inOut' }, 3.36)
+      tl.to('#trail-in', { opacity: 1, strokeDashoffset: 0, duration: 0.42, ease: 'power2.inOut' }, 3.04)
 
-        .to('#pulse-eso, #pulse-fmea', { opacity: 1, scale: 1, duration: 0.14 }, 3.4)
-        .to(esoPulseObj, { p: 1, duration: 0.48, ease: 'power2.inOut', onUpdate: updateEsoPulse }, 3.4)
-        .to(fmeaPulseObj, { p: 1, duration: 0.52, ease: 'power2.inOut', onUpdate: updateFmeaPulse }, 3.44)
-        .to('#pulse-eso', { opacity: 0, scale: 0.5, duration: 0.14 }, 3.86)
-        .to('#pulse-fmea', { opacity: 0, scale: 0.5, duration: 0.14 }, 3.94)
+        .to('#chip-1', { x: 168, y: 58, scale: 0.62, duration: 0.46, ease: 'power3.inOut' }, 3.08)
+        .to('#chip-2', { x: 176, y: 20, scale: 0.62, duration: 0.46, ease: 'power3.inOut' }, 3.14)
+        .to('#chip-3', { x: 184, y: -18, scale: 0.62, duration: 0.46, ease: 'power3.inOut' }, 3.2)
+        .to('#chip-4', { x: 192, y: -56, scale: 0.62, duration: 0.46, ease: 'power3.inOut' }, 3.26)
+        .to('#chip-5', { x: 200, y: -96, scale: 0.62, duration: 0.46, ease: 'power3.inOut' }, 3.32)
+        .to('#chip-1, #chip-2, #chip-3, #chip-4, #chip-5', { opacity: 0, duration: 0.16, stagger: 0.05 }, 3.46)
 
-        // --- ESO资料: Populate + Green Stamp + Seamless Conveyor Slide-Out ---
-        .to('#eso-fill-hl', { opacity: 1, duration: 0.18 }, 3.84)
-        .to(['#eso-f1', '#eso-f2', '#eso-f3', '#eso-f4'], { opacity: 1, duration: 0.18, stagger: 0.08 }, 3.88)
-        .to('#eso-stamp', { scale: 1, opacity: 1, rotate: -7, duration: 0.38, ease: 'back.out(2.2)' }, 4.32)
+        .to('#ledger-slot-1, #ledger-slot-2', { fill: '#EAF1FE', duration: 0.16, stagger: 0.05 }, 3.48)
+        .to('#ledger-slot-t1, #ledger-slot-t2', { fill: '#2563EB', duration: 0.16, stagger: 0.05 }, 3.48)
+        .to('#ledger-slot-3, #ledger-slot-4', { fill: '#FFF7ED', duration: 0.16, stagger: 0.05 }, 3.58)
+        .to('#ledger-slot-t3, #ledger-slot-t4', { fill: '#EA580C', duration: 0.16, stagger: 0.05 }, 3.58)
+        .to('#ledger-slot-5', { fill: '#E6F7F0', duration: 0.18 }, 3.68)
+        .to('#ledger-slot-t5', { fill: '#059669', duration: 0.18 }, 3.68)
 
-        // --- 客户FMEA系统: Auto Type 3 Fields + Upload Report Thumbnail + Submit ---
-        .to('#pw-cursor', { opacity: 1, x: 76, y: 74, duration: 0.24, ease: 'power2.out' }, 3.78)
-        .to('#fmea-in-1', { stroke: '#2563EB', duration: 0.12 }, 3.98)
-        .to('#fmea-caret-1', { opacity: 1, duration: 0.08 }, 3.99)
+        .call(() => setLedgerWritten(true), [], 3.74)
+        .to('#ledger-card-glow', { opacity: 1, duration: 0.22 }, 3.72)
+        .to('#ledger-card-glow', { opacity: 0, duration: 0.42 }, 4.0)
+        .to('#ledger-hist-rows', { y: 28, duration: 0.36, ease: 'power3.out' }, 3.74)
+        .to('#ledger-new-row', { y: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, 3.76)
+
+      // =====================================================
+      // BEAT 4 (4.50s – 6.00s): 04 ESO / FMEA 自动交付
+      // =====================================================
+      tl.to('#trail-eso, #trail-fmea', { opacity: 1, strokeDashoffset: 0, duration: 0.44, ease: 'power2.inOut' }, 4.5)
+        .to('#pulse-eso, #pulse-fmea', { opacity: 1, scale: 1, duration: 0.12 }, 4.52)
+        .to(esoPulseObj, { p: 1, duration: 0.42, ease: 'power2.inOut', onUpdate: updateEsoPulse }, 4.52)
+        .to(fmeaPulseObj, { p: 1, duration: 0.44, ease: 'power2.inOut', onUpdate: updateFmeaPulse }, 4.54)
+        .to('#pulse-eso', { opacity: 0, scale: 0.5, duration: 0.12 }, 4.92)
+        .to('#pulse-fmea', { opacity: 0, scale: 0.5, duration: 0.12 }, 4.96)
+
+        // ESO资料 fill + stamp
+        .to('#eso-fill-hl', { opacity: 1, duration: 0.16 }, 4.9)
+        .to(['#eso-f1', '#eso-f2', '#eso-f3', '#eso-f4'], { opacity: 1, duration: 0.16, stagger: 0.07 }, 4.94)
+        .to('#eso-stamp', { scale: 1, opacity: 1, rotate: -7, duration: 0.36, ease: 'back.out(2.2)' }, 5.32)
+
+        // 客户FMEA系统 auto-type + real report thumbnail upload + submit
+        .to('#pw-cursor', { opacity: 1, x: 76, y: 74, duration: 0.18, ease: 'power2.out' }, 4.76)
+        .to('#fmea-in-1', { stroke: '#2563EB', duration: 0.1 }, 4.9)
+        .to('#fmea-caret-1', { opacity: 1, duration: 0.06 }, 4.9)
         .to(
           typeReportObj,
           {
             len: sample.reportNo.length,
-            duration: 0.32,
+            duration: 0.22,
             ease: 'none',
             onUpdate: () => setTypedReportNo(sample.reportNo.slice(0, Math.round(typeReportObj.len))),
           },
-          4.0,
+          4.92,
         )
-        .to('#fmea-caret-1', { opacity: 0, duration: 0.08 }, 4.33)
+        .to('#fmea-caret-1', { opacity: 0, duration: 0.06 }, 5.14)
 
-        .to('#pw-cursor', { x: 216, y: 74, duration: 0.22, ease: 'power2.inOut' }, 4.34)
-        .to('#fmea-in-2', { stroke: '#EA580C', duration: 0.12 }, 4.5)
-        .to('#fmea-caret-2', { opacity: 1, duration: 0.08 }, 4.51)
+        .to('#pw-cursor', { x: 216, y: 74, duration: 0.14, ease: 'power2.inOut' }, 5.14)
+        .to('#fmea-in-2', { stroke: '#EA580C', duration: 0.1 }, 5.24)
+        .to('#fmea-caret-2', { opacity: 1, duration: 0.06 }, 5.24)
         .to(
           typeDateObj,
           {
             len: sample.date.length,
-            duration: 0.3,
+            duration: 0.2,
             ease: 'none',
             onUpdate: () => setTypedDate(sample.date.slice(0, Math.round(typeDateObj.len))),
           },
-          4.52,
+          5.26,
         )
-        .to('#fmea-caret-2', { opacity: 0, duration: 0.08 }, 4.83)
+        .to('#fmea-caret-2', { opacity: 0, duration: 0.06 }, 5.46)
 
-        .to('#pw-cursor', { x: 352, y: 74, duration: 0.18, ease: 'power2.inOut' }, 4.84)
-        .to('#fmea-in-3', { stroke: '#059669', duration: 0.12 }, 4.98)
-        .to('#fmea-val-pass', { opacity: 1, duration: 0.16 }, 5.0)
+        .to('#pw-cursor', { x: 352, y: 74, duration: 0.12, ease: 'power2.inOut' }, 5.46)
+        .to('#fmea-in-3', { stroke: '#059669', duration: 0.1 }, 5.54)
+        .to('#fmea-val-pass', { opacity: 1, duration: 0.12 }, 5.56)
 
-        .to('#pw-cursor', { x: 46, y: 132, duration: 0.22, ease: 'power2.inOut' }, 5.04)
-        .to('#fmea-upload-pdf', { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(1.6)' }, 5.08)
-        .to('#fmea-upload-zone', { stroke: '#2563EB', fill: '#EAF1FE', duration: 0.16 }, 5.22)
-        .to('#fmea-upload-bar', { scaleX: 1, duration: 0.34, ease: 'power2.out' }, 5.24)
-        .to('#fmea-upload-bar', { fill: '#059669', duration: 0.14 }, 5.56)
-        .to('#fmea-upload-zone', { stroke: '#059669', fill: '#E6F7F0', duration: 0.16 }, 5.56)
-        .call(() => setUploadDone(true), [], 5.56)
+        .to('#pw-cursor', { x: 46, y: 132, duration: 0.14, ease: 'power2.inOut' }, 5.58)
+        .to('#fmea-upload-pdf', { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.2, ease: 'back.out(1.6)' }, 5.62)
+        .to('#fmea-upload-zone', { stroke: '#2563EB', fill: '#EAF1FE', duration: 0.12 }, 5.68)
+        .to('#fmea-upload-bar', { scaleX: 1, duration: 0.2, ease: 'power2.out' }, 5.7)
+        .to('#fmea-upload-bar', { fill: '#059669', duration: 0.1 }, 5.88)
+        .to('#fmea-upload-zone', { stroke: '#059669', fill: '#E6F7F0', duration: 0.12 }, 5.88)
+        .call(() => setUploadDone(true), [], 5.88)
 
-        .to('#pw-cursor', { x: 357, y: 142, duration: 0.22, ease: 'power2.inOut' }, 5.56)
-        .to('#pw-ripple', { scale: 1.75, opacity: 0.7, duration: 0.22, ease: 'power2.out' }, 5.78)
-        .to('#pw-ripple', { opacity: 0, duration: 0.18 }, 5.96)
-        .to('#fmea-submit-bg', { fill: '#059669', duration: 0.16 }, 5.8)
-        .to('#fmea-submit-txt', { opacity: 0, duration: 0.08 }, 5.78)
-        .to('#fmea-submit-ok', { opacity: 1, duration: 0.18 }, 5.84)
-        .to('#fmea-toast', { y: 0, opacity: 1, duration: 0.24, ease: 'back.out(1.6)' }, 5.88)
+        .to('#pw-cursor', { x: 357, y: 142, duration: 0.14, ease: 'power2.inOut' }, 5.86)
+        .to('#pw-ripple', { scale: 1.75, opacity: 0.7, duration: 0.18, ease: 'power2.out' }, 5.98)
+        .to('#pw-ripple', { opacity: 0, duration: 0.16 }, 6.14)
+        .to('#fmea-submit-bg', { fill: '#059669', duration: 0.14 }, 6.0)
+        .to('#fmea-submit-txt', { opacity: 0, duration: 0.08 }, 5.98)
+        .to('#fmea-submit-ok', { opacity: 1, duration: 0.14 }, 6.04)
+        .to('#fmea-toast', { y: 0, opacity: 1, duration: 0.2, ease: 'back.out(1.6)' }, 6.06)
 
       // =====================================================
-      // PHASE 5 (4.70s – 6.20s): 试验报告整理 — 常亮四级目录切换更新 +1 ✓
+      // BEAT 5 (6.00s – 7.50s): 05 四级目录归档（严格 3 步因果！）
+      //   Step 1: 结构化数据中枢先发脉冲指令到「试验报告整理」
+      //   Step 2: 四个常亮目录立即切换更新为新报告的 4 级路径
+      //   Step 3: 此时左侧报告原件缩略图再飞入已定位好的 4 级目录 (+1 ✓)
       // =====================================================
-        .call(() => setActivePhase(4), [], 5.15)
-        .to('#trail-archive, #trail-ledger-archive', { opacity: 1, strokeDashoffset: 0, duration: 0.68, ease: 'power2.inOut' }, 4.65)
-        .to('#archive-pdf', { opacity: 1, duration: 0.14 }, 4.74)
-        .to(archiveFlightObj, { p: 1, duration: 1.0, ease: 'power2.inOut', onUpdate: updateArchivePdf }, 4.78)
+      // Step 1 (6.00s -> 6.40s): Master Ledger dispatches classification pulse to 试验报告整理
+      tl.to('#trail-ledger-archive', { opacity: 1, strokeDashoffset: 0, duration: 0.36, ease: 'power2.inOut' }, 6.0)
+        .to('#pulse-archive', { opacity: 1, scale: 1, duration: 0.1 }, 6.02)
+        .to(archivePulseObj, { p: 1, duration: 0.36, ease: 'power2.inOut', onUpdate: updateArchivePulse }, 6.02)
+        .to('#pulse-archive', { opacity: 0, scale: 0.5, duration: 0.1 }, 6.36)
 
-        // When mini PDF reaches the permanently lit 4-level folder tree, smoothly swap content to this report!
-        .to('#archive-pdf', { opacity: 0, scale: 0.24, duration: 0.16, ease: 'power2.in' }, 5.7)
-        .call(() => {
-          setArchiveDisplayIdx(cycleIdx)
-          setArchivedCount((c) => c + 1)
-        }, [], 5.74)
+        // Step 2 (6.38s -> 6.66s): All 4 always-lit directories cascade-switch to NEW report's 4-level names!
+        .call(() => setArchiveDisplayIdx(cycleIdx), [], 6.38)
         .fromTo(
-          '#tree-row-1, #tree-row-2, #tree-row-3',
-          { opacity: 0.55 },
-          { opacity: 1, duration: 0.24, stagger: 0.06, ease: 'power2.out' },
-          5.74,
+          '#tree-row-1, #tree-row-2, #tree-row-3, #tree-row-4',
+          { x: -8, opacity: 0.62 },
+          { x: 0, opacity: 1, duration: 0.2, stagger: 0.055, ease: 'power2.out' },
+          6.38,
         )
-        .to('#dir-l4-group', { scale: 1.045, duration: 0.14, yoyo: true, repeat: 1, ease: 'power2.out' }, 5.78)
-        .to('#folder-badge', { scale: 1, opacity: 1, duration: 0.28, ease: 'back.out(2.2)' }, 5.82)
-        .to('#archive-count-pill', { scale: 1.08, duration: 0.14, yoyo: true, repeat: 1, ease: 'power2.out' }, 5.82)
 
-      // =====================================================
-      // SEAMLESS CONVEYOR HANDOFF (6.35s – 7.10s): Old exits -> Next glides into exact position (ZERO STUTTER!)
-      // =====================================================
-        // Left report stack smoothly shifts forward so nextSample sits at exact (0,0) before React swaps cycleIdx!
-        .to('#active-doc', { x: -46, y: -20, scale: 0.92, opacity: 0, duration: 0.54, ease: 'power3.inOut' }, 6.42)
-        .to('#stack-mid', { x: 6, y: -6, opacity: 1, duration: 0.54, ease: 'power3.out' }, 6.48)
-        .to('#stack-back', { x: 6, y: -6, opacity: 0.8, duration: 0.54, ease: 'power3.out' }, 6.52)
-        .to('#stack-incoming', { x: 0, y: 0, opacity: 0.52, duration: 0.46, ease: 'power2.out' }, 6.58)
+        // Step 3 (6.64s -> 7.36s): ONLY AFTER directories switched, report PDF glides in & drops into L4!
+        .to('#trail-archive', { opacity: 1, strokeDashoffset: 0, duration: 0.44, ease: 'power2.inOut' }, 6.62)
+        .to('#archive-pdf', { opacity: 1, duration: 0.1 }, 6.66)
+        .to(archiveFlightObj, { p: 1, duration: 0.54, ease: 'power2.inOut', onUpdate: updateArchivePdf }, 6.68)
+        .to('#archive-pdf', { opacity: 0, scale: 0.24, duration: 0.12, ease: 'power2.in' }, 7.18)
+        .to('#dir-l4-group', { scale: 1.05, duration: 0.12, yoyo: true, repeat: 1, ease: 'power2.out' }, 7.22)
+        .to('#folder-badge', { scale: 1, opacity: 1, duration: 0.22, ease: 'back.out(2.2)' }, 7.22)
+        .call(() => setArchivedCount((c) => c + 1), [], 7.22)
+        .to('#archive-count-pill', { scale: 1.08, duration: 0.12, yoyo: true, repeat: 1, ease: 'power2.out' }, 7.22)
 
-        // ESO queue smoothly glides completed card away & advances next blank ESO to exact (0,0)!
-        .to('#eso-active-card', { x: -24, y: -18, scale: 0.92, opacity: 0, duration: 0.52, ease: 'power3.inOut' }, 6.42)
-        .to('#eso-next-card', { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.52, ease: 'power3.out' }, 6.48)
-        .to('#eso-next-card > rect', { fill: '#FFFFFF', duration: 0.4 }, 6.52)
-        .to('#eso-third-card', { x: 8, y: 8, scale: 0.985, opacity: 0.92, duration: 0.46, ease: 'power2.out' }, 6.56)
-
-        // Softly fade active pulses, FMEA form values & +1 badge so next cycle starts effortlessly with zero jump
+        // Smooth cleanup of trails & FMEA values right before next Beat 1 seamless conveyor shift
         .to(['#trail-in', '#trail-eso', '#trail-fmea', '#trail-archive', '#trail-ledger-archive', '#pw-cursor'], {
           opacity: 0,
-          duration: 0.36,
-        }, 6.5)
-        .to('#fmea-vals-wrap, #fmea-upload-pdf, #fmea-toast', { opacity: 0, duration: 0.32 }, 6.62)
-        .to('#fmea-upload-bar', { scaleX: 0, duration: 0.28 }, 6.66)
-        .to('#fmea-upload-zone', { stroke: '#CBD5E1', fill: '#F1F5F9', duration: 0.28 }, 6.66)
-        .to('#fmea-in-1, #fmea-in-2, #fmea-in-3', { stroke: '#E2E8F0', duration: 0.28 }, 6.66)
-        .to('#fmea-submit-bg', { fill: '#0F172A', duration: 0.26 }, 6.72)
-        .to('#fmea-submit-ok', { opacity: 0, duration: 0.14 }, 6.7)
-        .to('#fmea-submit-txt', { opacity: 1, duration: 0.2 }, 6.76)
-        .to('#folder-badge', { opacity: 0, scale: 0.6, duration: 0.26 }, 6.72)
-        .to('#ledger-new-row rect', { fill: '#FFFFFF', stroke: 'none', duration: 0.35 }, 6.62)
+          duration: 0.24,
+        }, 7.24)
+        .to('#fmea-vals-wrap, #fmea-upload-pdf, #fmea-toast', { opacity: 0, duration: 0.22 }, 7.26)
+        .to('#fmea-upload-bar', { scaleX: 0, duration: 0.2 }, 7.28)
+        .to('#fmea-upload-zone', { stroke: '#CBD5E1', fill: '#F1F5F9', duration: 0.2 }, 7.28)
+        .to('#fmea-in-1, #fmea-in-2, #fmea-in-3', { stroke: '#E2E8F0', duration: 0.2 }, 7.28)
+        .to('#fmea-submit-bg', { fill: '#0F172A', duration: 0.2 }, 7.28)
+        .to('#fmea-submit-ok', { opacity: 0, duration: 0.1 }, 7.28)
+        .to('#fmea-submit-txt', { opacity: 1, duration: 0.16 }, 7.32)
+        .to('#ledger-new-row rect', { fill: '#FFFFFF', stroke: 'none', duration: 0.24 }, 7.24)
         .to('#ledger-slot-1, #ledger-slot-2, #ledger-slot-3, #ledger-slot-4, #ledger-slot-5', {
           fill: '#E2E8F0',
-          duration: 0.3,
-        }, 6.65)
+          duration: 0.22,
+        }, 7.26)
         .to('#ledger-slot-t1, #ledger-slot-t2, #ledger-slot-t3, #ledger-slot-t4, #ledger-slot-t5', {
           fill: '#64748B',
-          duration: 0.3,
-        }, 6.65)
-        .to({}, { duration: 0.08 }, 7.06)
+          duration: 0.22,
+        }, 7.26)
+        .to('#folder-badge', { opacity: 0, scale: 0.6, duration: 0.18 }, 7.36)
+        .to({}, { duration: 0.04 }, 7.46)
 
       tlRef.current = tl
-    }, svg)
+    }, root)
 
     return () => {
       tlRef.current?.kill()
       ctx.revert()
     }
-  }, [cycleIdx, sample])
+  }, [cycleCount, cycleIdx, hasPrevious, sample])
 
   return (
-    <div>
+    <div ref={rootRef}>
       <div className="motion-svg-scroll">
         <svg
           ref={svgRef}
@@ -593,9 +643,6 @@ export function ReportDispatchStage({ paused }: Props) {
             <clipPath id="reportBackClip">
               <rect x="28" y="48" width="222" height="296" rx="12" />
             </clipPath>
-            <clipPath id="reportInClip">
-              <rect x="22" y="54" width="222" height="296" rx="12" />
-            </clipPath>
             <clipPath id="miniUploadClip">
               <rect x="1" y="1" width="26" height="34" rx="5" />
             </clipPath>
@@ -618,8 +665,8 @@ export function ReportDispatchStage({ paused }: Props) {
           {/* =========================================================
               SMOOTH ROUNDED BEZIER CONDUITS
              ========================================================= */}
-          <path d="M 284 202 L 344 202" stroke="#CBD5E1" strokeWidth="3.5" strokeLinecap="round" />
-          <path id="trail-in" d="M 284 202 L 344 202" stroke="#2563EB" strokeWidth="4" strokeLinecap="round" strokeDasharray="120" />
+          <path d="M 284 196 L 344 196" stroke="#CBD5E1" strokeWidth="3.5" strokeLinecap="round" />
+          <path id="trail-in" d="M 284 196 L 344 196" stroke="#2563EB" strokeWidth="4" strokeLinecap="round" strokeDasharray="120" />
 
           {/* Zone 2 -> ESO资料 */}
           <path d="M 646 150 C 678 150, 676 88, 708 88" stroke="#CBD5E1" strokeWidth="3.5" strokeLinecap="round" />
@@ -629,33 +676,18 @@ export function ReportDispatchStage({ paused }: Props) {
           <path d="M 646 236 C 678 236, 676 264, 708 264" stroke="#CBD5E1" strokeWidth="3.5" strokeLinecap="round" />
           <path id="trail-fmea" d="M 646 236 C 678 236, 676 264, 708 264" stroke="#0F172A" strokeWidth="4" strokeLinecap="round" strokeDasharray="220" />
 
-          {/* Parallel Archive Branch -> 试验报告整理 */}
-          <path d="M 192 390 C 234 486, 488 478, 708 478" stroke="#CBD5E1" strokeWidth="3.5" strokeLinecap="round" />
-          <path d="M 495 360 C 495 458, 578 478, 708 478" stroke="#CBD5E1" strokeWidth="3.2" strokeLinecap="round" />
-          <path id="trail-archive" d="M 192 390 C 234 486, 488 478, 708 478" stroke="#059669" strokeWidth="4" strokeLinecap="round" strokeDasharray="680" />
-          <path id="trail-ledger-archive" d="M 495 360 C 495 458, 578 478, 708 478" stroke="#34D399" strokeWidth="3.5" strokeLinecap="round" strokeDasharray="680" />
+          {/* Step 1 Conduit: Master Ledger -> 试验报告整理 (Directory Classification Command) */}
+          <path d="M 495 330 C 495 452, 578 468, 708 468" stroke="#CBD5E1" strokeWidth="3.4" strokeLinecap="round" />
+          <path id="trail-ledger-archive" d="M 495 330 C 495 452, 578 468, 708 468" stroke="#2563EB" strokeWidth="4" strokeLinecap="round" strokeDasharray="420" />
+
+          {/* Step 3 Conduit: Report PDF -> 试验报告整理 (Physical Report File Delivery) */}
+          <path d="M 192 354 C 228 486, 488 484, 708 484" stroke="#CBD5E1" strokeWidth="3.5" strokeLinecap="round" />
+          <path id="trail-archive" d="M 192 354 C 228 486, 488 484, 708 484" stroke="#059669" strokeWidth="4" strokeLinecap="round" strokeDasharray="680" />
 
           {/* =========================================================
               ZONE 1: SEAMLESS CONVEYOR REAL LAB TEST REPORTS & AI MAGNIFIER
              ========================================================= */}
-          <rect x="18" y="14" width="266" height="376" rx="24" fill="#E3ECF8" />
-          <text x="151" y="372" textAnchor="middle" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="10.5" fontWeight="600" fill="#475569">
-            真实格式试验报告 · 本地离线解析
-          </text>
-
-          {/* 4th Incoming Report Peeking In Smoothly During Handoff */}
-          <g id="stack-incoming">
-            <rect x="22" y="54" width="222" height="296" rx="12" fill="#FFFFFF" />
-            <image
-              href={fourthSample.image}
-              x="22"
-              y="54"
-              width="222"
-              height="296"
-              preserveAspectRatio="xMidYMid slice"
-              clipPath="url(#reportInClip)"
-            />
-          </g>
+          <rect x="18" y="14" width="266" height="340" rx="24" fill="#E3ECF8" />
 
           {/* 3rd Report in Queue */}
           <g id="stack-back">
@@ -672,7 +704,7 @@ export function ReportDispatchStage({ paused }: Props) {
             <rect x="28" y="48" width="222" height="296" rx="12" fill="none" stroke="rgba(15,23,42,0.06)" strokeWidth="1" />
           </g>
 
-          {/* 2nd Report (Glides seamlessly into active position at end of cycle!) */}
+          {/* 2nd Report in Queue */}
           <g id="stack-mid">
             <rect x="34" y="42" width="222" height="296" rx="12" fill="#FFFFFF" />
             <image
@@ -726,7 +758,26 @@ export function ReportDispatchStage({ paused }: Props) {
             })}
           </g>
 
-          {/* AI Optical Magnifier (Animates directly across THIS report's custom 5 box centers) */}
+          {/* Previous Completed Report Exiting Smoothly During Beat 1 (Zero-Stutter Handoff!) */}
+          <g id="prev-doc">
+            <rect x="40" y="36" width="222" height="296" rx="12" fill="#FFFFFF" />
+            <image
+              href={prevSample.image}
+              x="40"
+              y="36"
+              width="222"
+              height="296"
+              preserveAspectRatio="xMidYMid slice"
+              clipPath="url(#reportPaperClip)"
+            />
+            <rect x="40" y="36" width="222" height="296" rx="12" fill="none" stroke="rgba(15,23,42,0.1)" strokeWidth="1.2" />
+            <rect x="48" y="43" width="34" height="16" rx="8" fill="#0F172A" />
+            <text x="65" y="54" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8" fontWeight="700" fill="#FFFFFF">
+              PDF
+            </text>
+          </g>
+
+          {/* AI Optical Magnifier */}
           <g id="ai-lens">
             <polygon id="lens-beam" points="16,38 60,38 86,94 -10,94" fill="url(#beamGrad)" />
             <circle id="lens-aura" cx="38" cy="38" r="46" fill="none" stroke="#60A5FA" strokeWidth="2.5" strokeOpacity="0.55" />
@@ -747,11 +798,11 @@ export function ReportDispatchStage({ paused }: Props) {
           </g>
 
           {/* =========================================================
-              ZONE 2: MASTER LEDGER (结构化数据中枢 · 自动入库)
+              ZONE 2: MASTER LEDGER (结构化数据中枢 · 干净精简底边)
              ========================================================= */}
           <g transform="translate(344, 74)">
-            <rect id="ledger-card-glow" x="-4" y="-4" width="310" height="292" rx="24" fill="none" stroke="#2563EB" strokeWidth="2.8" />
-            <rect x="0" y="0" width="302" height="286" rx="20" fill="#FFFFFF" />
+            <rect id="ledger-card-glow" x="-4" y="-4" width="310" height="264" rx="24" fill="none" stroke="#2563EB" strokeWidth="2.8" />
+            <rect x="0" y="0" width="302" height="256" rx="20" fill="#FFFFFF" />
 
             <rect x="14" y="12" width="28" height="28" rx="9" fill="#0F172A" />
             <rect x="21" y="19" width="14" height="3.2" rx="1.6" fill="#60A5FA" />
@@ -778,7 +829,7 @@ export function ReportDispatchStage({ paused }: Props) {
               {ledgerWritten ? '已入库 +1' : '自动同步中'}
             </text>
 
-            {/* 5-Field Structured Intake Dock (Blue / Orange / Emerald) */}
+            {/* 5-Field Intake Dock */}
             <rect x="14" y="52" width="274" height="40" rx="12" fill="#F8FAFC" />
             <g transform="translate(20, 60)">
               <rect id="ledger-slot-1" x="0" y="0" width="48" height="24" rx="8" fill="#E2E8F0" />
@@ -862,34 +913,13 @@ export function ReportDispatchStage({ paused }: Props) {
                 })}
               </g>
             </g>
-
-            <rect x="14" y="250" width="274" height="24" rx="12" fill="#EEF2F7" />
-            <text x="151" y="265.5" textAnchor="middle" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="9.5" fontWeight="600" fill="#475569">
-              中枢同步分发 → ESO资料 · 客户FMEA系统 · 试验报告整理
-            </text>
           </g>
 
           {/* =========================================================
-              ZONE 3A (TOP RIGHT): ESO资料（零件号-零件名称.xlsm 连续队列）
+              ZONE 3A (TOP RIGHT): ESO资料（零件号-零件名称.xlsm 无缝队列）
              ========================================================= */}
           <g transform="translate(708, 14)">
-            {/* 3rd Card Fading Into Queue During Seamless Handoff */}
-            <g id="eso-third-card">
-              <rect x="0" y="0" width="424" height="148" rx="18" fill="#E6EEF9" />
-              <text x="18" y="27" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="13.5" fontWeight="800" fill="#0F172A">
-                ESO资料
-              </text>
-              <rect x="82" y="12" width="42" height="22" rx="11" fill="#059669" />
-              <text x="103" y="26.5" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.2" fontWeight="700" fill="#FFFFFF">
-                XLSM
-              </text>
-              <text x="131" y="26.5" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="10.2" fontWeight="600" fill="#475569">
-                {afterNextSample.esoPartFile}
-              </text>
-              <rect x="16" y="46" width="392" height="86" rx="12" fill="#F8FAFC" />
-            </g>
-
-            {/* 2nd Queued Blank ESO Card (Glides to 0,0 seamlessly at end of cycle!) */}
+            {/* Next Blank Queued ESO Card */}
             <g id="eso-next-card">
               <rect x="0" y="0" width="424" height="148" rx="18" fill="#F8FAFC" stroke="rgba(15,23,42,0.07)" strokeWidth="1" />
               <text x="18" y="27" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="13.5" fontWeight="800" fill="#0F172A">
@@ -902,19 +932,7 @@ export function ReportDispatchStage({ paused }: Props) {
               <text x="131" y="26.5" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="10.2" fontWeight="600" fill="#475569">
                 {nextSample.esoPartFile}
               </text>
-              <rect x="16" y="46" width="318" height="88" rx="12" fill="#F8FAFC" />
-              <text x="28" y="63" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="8.5" fontWeight="600" fill="#64748B">
-                材料牌号
-              </text>
-              <text x="176" y="63" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="8.5" fontWeight="600" fill="#64748B">
-                正式报告号
-              </text>
-              <text x="28" y="103" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="8.5" fontWeight="600" fill="#64748B">
-                试验条目
-              </text>
-              <text x="176" y="103" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="8.5" fontWeight="600" fill="#64748B">
-                判定结论
-              </text>
+              <rect x="16" y="46" width="318" height="88" rx="12" fill="#FFFFFF" />
             </g>
 
             {/* Active Front ESO Card */}
@@ -975,10 +993,61 @@ export function ReportDispatchStage({ paused }: Props) {
                 </g>
               </g>
             </g>
+
+            {/* Previous Completed ESO Card Gliding Away Smoothly During Beat 1 */}
+            <g id="eso-prev-card">
+              <rect x="0" y="0" width="424" height="148" rx="18" fill="#FFFFFF" stroke="rgba(15,23,42,0.06)" strokeWidth="1" />
+              <text x="18" y="27" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="13.5" fontWeight="800" fill="#0F172A">
+                ESO资料
+              </text>
+              <rect x="82" y="12" width="42" height="22" rx="11" fill="#059669" />
+              <text x="103" y="26.5" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.2" fontWeight="700" fill="#FFFFFF">
+                XLSM
+              </text>
+              <text x="131" y="26.5" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="10.2" fontWeight="600" fill="#475569">
+                {prevSample.esoPartFile}
+              </text>
+
+              <rect x="16" y="46" width="318" height="88" rx="12" fill="#EAF1FE" fillOpacity="0.55" />
+              <text x="28" y="63" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="8.5" fontWeight="600" fill="#64748B">
+                材料牌号
+              </text>
+              <text x="28" y="79" fontFamily="JetBrains Mono, monospace" fontSize="11" fontWeight="700" fill="#0F172A">
+                {prevSample.grade}
+              </text>
+              <text x="176" y="63" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="8.5" fontWeight="600" fill="#64748B">
+                正式报告号
+              </text>
+              <text x="176" y="79" fontFamily="JetBrains Mono, monospace" fontSize="11" fontWeight="700" fill="#2563EB">
+                {prevSample.reportNo}
+              </text>
+              <text x="28" y="103" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="8.5" fontWeight="600" fill="#64748B">
+                试验条目
+              </text>
+              <text x="28" y="120" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="10.2" fontWeight="700" fill="#0F172A">
+                {prevSample.testItem}
+              </text>
+              <text x="176" y="103" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="8.5" fontWeight="600" fill="#64748B">
+                判定结论
+              </text>
+              <text x="176" y="120" fontFamily="JetBrains Mono, monospace" fontSize="11" fontWeight="700" fill="#059669">
+                {prevSample.result}
+              </text>
+              <g transform="translate(377, 90) rotate(-7)">
+                <circle cx="0" cy="0" r="29" fill="#E6F7F0" stroke="#059669" strokeWidth="2.2" strokeDasharray="4 2" />
+                <circle cx="0" cy="0" r="22.5" stroke="#059669" strokeWidth="1" />
+                <text x="0" y="-2" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.5" fontWeight="700" fill="#059669">
+                  ESO
+                </text>
+                <text x="0" y="11" textAnchor="middle" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="9.5" fontWeight="700" fill="#059669">
+                  已完成 ✓
+                </text>
+              </g>
+            </g>
           </g>
 
           {/* =========================================================
-              ZONE 3B (MID RIGHT): 客户FMEA系统（精简纯净版，无 Playwright 徽章与地址栏）
+              ZONE 3B (MID RIGHT): 客户FMEA系统
              ========================================================= */}
           <g transform="translate(708, 178)">
             <rect x="0" y="0" width="434" height="174" rx="18" fill="#FFFFFF" />
@@ -987,7 +1056,6 @@ export function ReportDispatchStage({ paused }: Props) {
               客户FMEA系统
             </text>
 
-            {/* 3 Auto-Typed Form Fields */}
             <text x="18" y="51" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="9" fontWeight="600" fill="#64748B">
               报告编号
             </text>
@@ -1019,7 +1087,7 @@ export function ReportDispatchStage({ paused }: Props) {
               </text>
             </g>
 
-            {/* Original PDF Upload Dropzone with Actual Mini Report Scan */}
+            {/* Original PDF Upload Dropzone */}
             <rect
               id="fmea-upload-zone"
               x="18"
@@ -1095,7 +1163,7 @@ export function ReportDispatchStage({ paused }: Props) {
           </g>
 
           {/* =========================================================
-              ZONE 4 (BOTTOM RIGHT): 试验报告整理（常亮四级阶梯文件夹树，新报告来时平滑更新）
+              ZONE 4 (BOTTOM RIGHT): 试验报告整理（常亮四级目录：中枢先发指令 → 目录变换 → 报告再飞入）
              ========================================================= */}
           <g transform="translate(708, 368)">
             <rect x="0" y="0" width="434" height="178" rx="18" fill="#FFFFFF" />
@@ -1112,80 +1180,87 @@ export function ReportDispatchStage({ paused }: Props) {
               </g>
             </g>
 
-            {/* Permanently Lit 4-Level Indented Folder Tree */}
             <rect x="14" y="40" width="406" height="126" rx="14" fill="#F8FAFC" />
 
-            {/* Always-Lit Tree Connectors */}
+            {/* Permanently Lit Tree Connectors */}
             <path d="M 34 69 V 86 H 58" stroke="#2563EB" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
             <path d="M 70 98 V 115 H 94" stroke="#2563EB" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
             <path d="M 106 127 V 147 H 130" stroke="#059669" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
 
-            {/* LEVEL 1: 1级 类别（常亮） */}
-            <g id="tree-row-1" transform="translate(24, 47)">
-              <FolderIcon fill="#60A5FA" tabFill="#2563EB" />
-              <rect x="28" y="0" width="128" height="22" rx="11" fill="#EAF1FE" />
-              <text x="38" y="14.5" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="9" fontWeight="700" fill="#64748B">
-                1级 类别
-              </text>
-              <text x="86" y="14.5" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="10.5" fontWeight="800" fill="#2563EB">
-                {archiveSample.category}
-              </text>
-              <text x="386" y="14.5" textAnchor="end" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="8.5" fontWeight="600" fill="#94A3B8">
-                金属 / 非金属自动分库
-              </text>
-            </g>
-
-            {/* LEVEL 2: 2级 厂家（常亮） */}
-            <g id="tree-row-2" transform="translate(60, 76)">
-              <FolderIcon fill="#60A5FA" tabFill="#2563EB" />
-              <rect x="28" y="0" width="154" height="22" rx="11" fill="#EAF1FE" />
-              <text x="38" y="14.5" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="9" fontWeight="700" fill="#64748B">
-                2级 厂家
-              </text>
-              <text x="86" y="14.5" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="10.5" fontWeight="800" fill="#2563EB">
-                {archiveSample.manufacturer}
-              </text>
-            </g>
-
-            {/* LEVEL 3: 3级 牌号（常亮） */}
-            <g id="tree-row-3" transform="translate(96, 105)">
-              <FolderIcon fill="#60A5FA" tabFill="#2563EB" />
-              <rect x="28" y="0" width="154" height="22" rx="11" fill="#EAF1FE" />
-              <text x="38" y="14.5" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="9" fontWeight="700" fill="#64748B">
-                3级 牌号
-              </text>
-              <text x="86" y="14.5" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="800" fill="#2563EB">
-                {archiveSample.grade}
-              </text>
-            </g>
-
-            {/* LEVEL 4: 4级 规格（常亮，随新报告平滑更新并触发 +1 弹跳） */}
-            <g id="tree-row-4" transform="translate(132, 132)">
-              <g id="dir-l4-group">
-                <rect x="0" y="0" width="280" height="28" rx="12" fill="#E6F7F0" stroke="#059669" strokeWidth="1.5" />
-                <g transform="translate(8, 5)">
-                  <FolderIcon fill="#34D399" tabFill="#059669" />
-                </g>
-                <text x="36" y="17.5" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="9" fontWeight="700" fill="#059669">
-                  4级 规格
+            {/* LEVEL 1: 1级 类别 */}
+            <g transform="translate(24, 47)">
+              <g id="tree-row-1">
+                <FolderIcon fill="#60A5FA" tabFill="#2563EB" />
+                <rect x="28" y="0" width="128" height="22" rx="11" fill="#EAF1FE" />
+                <text x="38" y="14.5" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="9" fontWeight="700" fill="#64748B">
+                  1级 类别
                 </text>
-                <text x="82" y="18" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="10.5" fontWeight="800" fill="#0F172A">
-                  {archiveSample.spec}
+                <text x="86" y="14.5" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="10.5" fontWeight="800" fill="#2563EB">
+                  {archiveSample.category}
                 </text>
+                <text x="386" y="14.5" textAnchor="end" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="8.5" fontWeight="600" fill="#94A3B8">
+                  金属 / 非金属自动分库
+                </text>
+              </g>
+            </g>
 
-                <g transform="translate(192, 5)">
-                  <rect x="0" y="0" width="38" height="18" rx="9" fill="#FFFFFF" stroke="#059669" strokeWidth="1.2" />
-                  <text x="19" y="12.5" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.5" fontWeight="700" fill="#059669">
-                    PDF
+            {/* LEVEL 2: 2级 厂家 */}
+            <g transform="translate(60, 76)">
+              <g id="tree-row-2">
+                <FolderIcon fill="#60A5FA" tabFill="#2563EB" />
+                <rect x="28" y="0" width="154" height="22" rx="11" fill="#EAF1FE" />
+                <text x="38" y="14.5" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="9" fontWeight="700" fill="#64748B">
+                  2级 厂家
+                </text>
+                <text x="86" y="14.5" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="10.5" fontWeight="800" fill="#2563EB">
+                  {archiveSample.manufacturer}
+                </text>
+              </g>
+            </g>
+
+            {/* LEVEL 3: 3级 牌号 */}
+            <g transform="translate(96, 105)">
+              <g id="tree-row-3">
+                <FolderIcon fill="#60A5FA" tabFill="#2563EB" />
+                <rect x="28" y="0" width="154" height="22" rx="11" fill="#EAF1FE" />
+                <text x="38" y="14.5" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="9" fontWeight="700" fill="#64748B">
+                  3级 牌号
+                </text>
+                <text x="86" y="14.5" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="800" fill="#2563EB">
+                  {archiveSample.grade}
+                </text>
+              </g>
+            </g>
+
+            {/* LEVEL 4: 4级 规格 */}
+            <g transform="translate(132, 132)">
+              <g id="tree-row-4">
+                <g id="dir-l4-group">
+                  <rect x="0" y="0" width="280" height="28" rx="12" fill="#E6F7F0" stroke="#059669" strokeWidth="1.5" />
+                  <g transform="translate(8, 5)">
+                    <FolderIcon fill="#34D399" tabFill="#059669" />
+                  </g>
+                  <text x="36" y="17.5" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="9" fontWeight="700" fill="#059669">
+                    4级 规格
                   </text>
-                </g>
+                  <text x="82" y="18" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="10.5" fontWeight="800" fill="#0F172A">
+                    {archiveSample.spec}
+                  </text>
 
-                <g transform="translate(260, 14)">
-                  <g id="folder-badge">
-                    <rect x="-20" y="-10" width="40" height="20" rx="10" fill="#059669" />
-                    <text x="0" y="3.5" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fontWeight="700" fill="#FFFFFF">
-                      +1 ✓
+                  <g transform="translate(192, 5)">
+                    <rect x="0" y="0" width="38" height="18" rx="9" fill="#FFFFFF" stroke="#059669" strokeWidth="1.2" />
+                    <text x="19" y="12.5" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.5" fontWeight="700" fill="#059669">
+                      PDF
                     </text>
+                  </g>
+
+                  <g transform="translate(260, 14)">
+                    <g id="folder-badge">
+                      <rect x="-20" y="-10" width="40" height="20" rx="10" fill="#059669" />
+                      <text x="0" y="3.5" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fontWeight="700" fill="#FFFFFF">
+                        +1 ✓
+                      </text>
+                    </g>
                   </g>
                 </g>
               </g>
@@ -1193,7 +1268,7 @@ export function ReportDispatchStage({ paused }: Props) {
           </g>
 
           {/* =========================================================
-              TOP-LAYER ANIMATED TRAVELERS (Blue / Orange / Emerald Matching Boxes)
+              TOP-LAYER ANIMATED TRAVELERS (Never Clipped Behind Cards)
              ========================================================= */}
           <g transform="translate(212, 62)">
             <g id="chip-1">
@@ -1240,7 +1315,7 @@ export function ReportDispatchStage({ paused }: Props) {
             </g>
           </g>
 
-          {/* Glowing Data Pulses Leaving Master Ledger */}
+          {/* Glowing Data Pulses Leaving Master Ledger (ESO, FMEA, & Directory Classification Command) */}
           <g id="pulse-eso">
             <circle cx="0" cy="0" r="10" fill="#2563EB" fillOpacity="0.22" />
             <circle cx="0" cy="0" r="5" fill="#2563EB" />
@@ -1251,7 +1326,12 @@ export function ReportDispatchStage({ paused }: Props) {
             <circle cx="0" cy="0" r="5" fill="#0F172A" />
           </g>
 
-          {/* Real Report Scan Miniature Flying Along Bottom Arc Into L4 Spec Folder */}
+          <g id="pulse-archive">
+            <circle cx="0" cy="0" r="11" fill="#2563EB" fillOpacity="0.24" />
+            <circle cx="0" cy="0" r="5.5" fill="#2563EB" />
+          </g>
+
+          {/* Real Report Scan Miniature Flying Along Bottom Arc Into ALREADY-UPDATED L4 Spec Folder */}
           <g id="archive-pdf">
             <rect x="-20" y="-26" width="40" height="52" rx="7" fill="#FFFFFF" stroke="#059669" strokeWidth="2.2" />
             <image
@@ -1267,7 +1347,7 @@ export function ReportDispatchStage({ paused }: Props) {
         </svg>
       </div>
 
-      {/* Synchronized 5-Step Bottom Phase Rail */}
+      {/* Metronome 5-Step Bottom Phase Rail (Exact 1.50s Steady Cadence Per Cell) */}
       <div className="phase-rail" aria-label="实时阶段进度">
         {PHASE_STEPS.map((st, idx) => (
           <div
@@ -1276,6 +1356,9 @@ export function ReportDispatchStage({ paused }: Props) {
           >
             <span className="mono phase-rail__num">{st.num}</span>
             <span className="phase-rail__label">{st.label}</span>
+            <span className="phase-rail__bar" aria-hidden="true">
+              <span id={`phase-fill-${idx}`} className="phase-rail__fill" />
+            </span>
           </div>
         ))}
       </div>
