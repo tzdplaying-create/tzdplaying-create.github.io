@@ -339,6 +339,15 @@
   }
 }
 
+@keyframes targetFillLiftOrange {
+  0%, 60%, 100% {
+    fill: #ffffff;
+  }
+  76% {
+    fill: #fff7ed;
+  }
+}
+
 .pipe-particle {
   stroke-dasharray: 28 252;
   animation: particleFlow 2.6s linear infinite;
@@ -384,6 +393,10 @@
 
 .pipe-node-box--d2 {
   animation-delay: -0.9s;
+}
+
+.pipe-node-box--orange {
+  animation-name: targetFillLiftOrange;
 }
 
 .pipe-node-box--d3 {

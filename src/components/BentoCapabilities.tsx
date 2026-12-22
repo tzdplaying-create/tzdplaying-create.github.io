@@ -22,7 +22,6 @@ export function BentoCapabilities() {
           <h2 className="section-head__title">
             把复杂工程，拆成<span className="section-head__accent">可运转的模块</span>。
           </h2>
-          <p className="section-head__desc">悬停卡片，数据流将自动加速。</p>
         </div>
 
         <div ref={gridRef} className={`bento-grid${inView ? '' : ' is-offscreen'}`}>

@@ -153,7 +153,8 @@ export function ComplianceBatchStage({ paused }: Props) {
       gsap.set('#comp-gate-glow', { stroke: '#D97706' })
 
       if (hasPrevious) {
-        gsap.set('#comp-camds-glow', { opacity: 1 })
+        // Matches tail of previous Beat 5 smoothly so zero flash on loop restart!
+        gsap.set('#comp-camds-glow', { opacity: 0.68 })
       } else {
         gsap.set('#comp-camds-glow', { opacity: 0 })
       }
@@ -184,6 +185,7 @@ export function ComplianceBatchStage({ paused }: Props) {
 
       // CICES form internals
       gsap.set('#cices-bar-1, #cices-bar-2, #cices-bar-3', { scaleX: 0, transformOrigin: 'left center' })
+      gsap.set('#cices-form-vals', { opacity: 1 })
       gsap.set('#cices-in-1, #cices-in-2', { stroke: '#E2E8F0', fill: '#F8FAFC' })
       gsap.set('#cices-caret-1, #cices-caret-2', { opacity: 0 })
       gsap.set('#cices-submit-bg', { fill: '#0F172A' })
@@ -262,8 +264,8 @@ export function ComplianceBatchStage({ paused }: Props) {
       // BEAT 1 (0.00s – 2.80s): 01 BOM + 材料清单扫描提取 → 构建合规台账
       // =====================================================
       if (hasPrevious) {
-        // Smooth dim-down of previous cycle's CAMDS card glow
-        tl.to('#comp-camds-glow', { opacity: 0, duration: 0.9, ease: 'power2.inOut' }, 0.15)
+        // Smooth gentle exhale of previous cycle's CAMDS glow into calm standby
+        tl.to('#comp-camds-glow', { opacity: 0, duration: 0.85, ease: 'power2.inOut' }, 0.06)
       }
 
       tl.to('#comp-in-glow', { opacity: 0.95, duration: 0.42, ease: 'sine.inOut' }, 0.12)
@@ -435,49 +437,106 @@ export function ComplianceBatchStage({ paused }: Props) {
         .to('#comp-ledger-glow', { opacity: 0, duration: 0.62, ease: 'sine.inOut' }, 10.62)
 
       // =====================================================
-      // BEAT 5 (11.20s – 14.00s): 05 门禁放行 → AI 浏览器自动搭建 CAMDS → 发送客户 ✓
+      // BEAT 5 (11.20s – 14.00s): 05 门禁放行 → AI 浏览器自动搭建 CAMDS → 发送客户 ✓ + 丝滑收尾归位
       // =====================================================
-      tl.to('#comp-trail-unlock', { opacity: 1, strokeDashoffset: 0, duration: 0.5, ease: 'power2.inOut' }, 11.2)
-        .to('#comp-orb-unlock', { opacity: 1, scale: 1, duration: 0.12 }, 11.22)
-        .to(orbUnlockObj, { p: 1, duration: 0.5, ease: 'power2.inOut', onUpdate: updateOrbUnlock }, 11.22)
-        .to('#comp-orb-unlock', { opacity: 0, scale: 0.5, duration: 0.12 }, 11.7)
+      tl.to('#comp-trail-unlock', { opacity: 1, strokeDashoffset: 0, duration: 0.44, ease: 'power2.inOut' }, 11.2)
+        .to('#comp-orb-unlock', { opacity: 1, scale: 1, duration: 0.1 }, 11.22)
+        .to(orbUnlockObj, { p: 1, duration: 0.44, ease: 'power2.inOut', onUpdate: updateOrbUnlock }, 11.22)
+        .to('#comp-orb-unlock', { opacity: 0, scale: 0.5, duration: 0.1 }, 11.64)
 
         // CAMDS Emerald Breathing Border Glow
-        .to('#comp-camds-glow', { opacity: 0.92, duration: 0.38, ease: 'sine.inOut' }, 11.58)
-        .to('#comp-camds-glow', { opacity: 0.48, duration: 0.55, ease: 'sine.inOut' }, 12.04)
-        .to('#comp-camds-glow', { opacity: 1, duration: 0.34, ease: 'sine.inOut' }, 13.06)
+        .to('#comp-camds-glow', { opacity: 0.92, duration: 0.34, ease: 'sine.inOut' }, 11.52)
+        .to('#comp-camds-glow', { opacity: 0.52, duration: 0.44, ease: 'sine.inOut' }, 11.92)
+        .to('#comp-camds-glow', { opacity: 1, duration: 0.28, ease: 'sine.inOut' }, 12.66)
 
         // AI Cursor mounts 3 sub-part MDS nodes in stepped assembly tree
-        .to('#camds-cursor', { opacity: 1, x: 86, y: 108, duration: 0.24, ease: 'power2.out' }, 11.66)
-        .to('#camds-branch-1', { opacity: 1, strokeDashoffset: 0, duration: 0.24, ease: 'power2.out' }, 11.84)
-        .to('#camds-node-1', { opacity: 1, x: 0, duration: 0.26, ease: 'power2.out' }, 11.88)
-        .to('#camds-chk-1', { scale: 1, opacity: 1, duration: 0.22, ease: 'back.out(2)' }, 11.98)
+        .to('#camds-cursor', { opacity: 1, x: 86, y: 108, duration: 0.2, ease: 'power2.out' }, 11.56)
+        .to('#camds-branch-1', { opacity: 1, strokeDashoffset: 0, duration: 0.2, ease: 'power2.out' }, 11.72)
+        .to('#camds-node-1', { opacity: 1, x: 0, duration: 0.22, ease: 'power2.out' }, 11.75)
+        .to('#camds-chk-1', { scale: 1, opacity: 1, duration: 0.18, ease: 'back.out(2)' }, 11.84)
 
-        .to('#camds-cursor', { x: 106, y: 139, duration: 0.22, ease: 'power2.inOut' }, 12.1)
-        .to('#camds-branch-2', { opacity: 1, strokeDashoffset: 0, duration: 0.24, ease: 'power2.out' }, 12.26)
-        .to('#camds-node-2', { opacity: 1, x: 0, duration: 0.26, ease: 'power2.out' }, 12.3)
-        .to('#camds-chk-2', { scale: 1, opacity: 1, duration: 0.22, ease: 'back.out(2)' }, 12.4)
+        .to('#camds-cursor', { x: 106, y: 139, duration: 0.18, ease: 'power2.inOut' }, 11.94)
+        .to('#camds-branch-2', { opacity: 1, strokeDashoffset: 0, duration: 0.2, ease: 'power2.out' }, 12.08)
+        .to('#camds-node-2', { opacity: 1, x: 0, duration: 0.22, ease: 'power2.out' }, 12.11)
+        .to('#camds-chk-2', { scale: 1, opacity: 1, duration: 0.18, ease: 'back.out(2)' }, 12.2)
 
-        .to('#camds-cursor', { x: 126, y: 170, duration: 0.22, ease: 'power2.inOut' }, 12.52)
-        .to('#camds-branch-3', { opacity: 1, strokeDashoffset: 0, duration: 0.24, ease: 'power2.out' }, 12.68)
-        .to('#camds-node-3', { opacity: 1, x: 0, duration: 0.26, ease: 'power2.out' }, 12.72)
-        .to('#camds-chk-3', { scale: 1, opacity: 1, duration: 0.22, ease: 'back.out(2)' }, 12.82)
+        .to('#camds-cursor', { x: 126, y: 170, duration: 0.18, ease: 'power2.inOut' }, 12.3)
+        .to('#camds-branch-3', { opacity: 1, strokeDashoffset: 0, duration: 0.2, ease: 'power2.out' }, 12.44)
+        .to('#camds-node-3', { opacity: 1, x: 0, duration: 0.22, ease: 'power2.out' }, 12.47)
+        .to('#camds-chk-3', { scale: 1, opacity: 1, duration: 0.18, ease: 'back.out(2)' }, 12.56)
 
-        // Click "搭建发送" -> Sent to Customer ✓
-        .to('#camds-cursor', { x: 299, y: 164, duration: 0.24, ease: 'power2.inOut' }, 12.92)
-        .to('#camds-ripple', { scale: 1.75, opacity: 0.72, duration: 0.24, ease: 'power2.out' }, 13.14)
-        .to('#camds-ripple', { opacity: 0, duration: 0.2 }, 13.34)
-        .to('#camds-submit-bg', { fill: '#059669', duration: 0.18 }, 13.16)
-        .to('#camds-submit-txt', { opacity: 0, duration: 0.1 }, 13.14)
-        .to('#camds-submit-ok', { opacity: 1, duration: 0.18 }, 13.2)
-        .call(() => setCamdsSent(true), [], 13.2)
+        // Click "搭建发送" -> Sent to Customer ✓ (holds ~0.65s cleanly for viewer!)
+        .to('#camds-cursor', { x: 299, y: 164, duration: 0.2, ease: 'power2.inOut' }, 12.62)
+        .to('#camds-ripple', { scale: 1.75, opacity: 0.72, duration: 0.22, ease: 'power2.out' }, 12.8)
+        .to('#camds-ripple', { opacity: 0, duration: 0.18 }, 12.98)
+        .to('#camds-submit-bg', { fill: '#059669', duration: 0.18 }, 12.82)
+        .to('#camds-submit-txt', { opacity: 0, duration: 0.1 }, 12.8)
+        .to('#camds-submit-ok', { opacity: 1, duration: 0.18 }, 12.86)
+        .call(() => setCamdsSent(true), [], 12.86)
 
-        // Soft settle of trails before seamless next assembly loop (CAMDS glow stays warm & smoothly dims in next Beat 1!)
+        // Seamless graceful reset settle (13.34s -> 13.96s) — pixel-exact match to next cycle 0.00s!
         .to(
           ['#comp-trail-in', '#comp-trail-cices', '#comp-trail-issue', '#comp-trail-confirm', '#comp-trail-unlock', '#camds-cursor'],
-          { opacity: 0, duration: 0.5, ease: 'power2.inOut' },
-          13.42,
+          { opacity: 0, duration: 0.52, ease: 'power2.inOut' },
+          13.34,
         )
+        .to(['#bom-hl-1', '#bom-hl-2', '#bom-hl-3', '#mat-hl-1', '#mat-hl-2', '#mat-hl-3'], {
+          opacity: 0,
+          duration: 0.45,
+          ease: 'power2.inOut',
+        }, 13.34)
+        .to(['#cices-bar-1', '#cices-bar-2', '#cices-bar-3'], {
+          scaleX: 0,
+          duration: 0.5,
+          ease: 'power2.inOut',
+        }, 13.34)
+        .to('#cices-form-vals', { opacity: 0, duration: 0.42, ease: 'power2.inOut' }, 13.34)
+        .to('#cices-in-1, #cices-in-2', { stroke: '#E2E8F0', fill: '#F8FAFC', duration: 0.45, ease: 'power2.inOut' }, 13.36)
+        .to('#cices-submit-bg', { fill: '#0F172A', duration: 0.45, ease: 'power2.inOut' }, 13.38)
+        .to('#cices-submit-ok', { opacity: 0, duration: 0.22 }, 13.36)
+        .to('#cices-submit-txt', { opacity: 1, duration: 0.32 }, 13.52)
+        .to(['#lg-row-1', '#lg-row-2', '#lg-row-3'], {
+          y: 10,
+          opacity: 0.25,
+          duration: 0.5,
+          stagger: 0.04,
+          ease: 'power2.inOut',
+        }, 13.38)
+        .to(['#gate-pill-1', '#gate-pill-2', '#gate-pill-3'], {
+          scale: 0.94,
+          opacity: 0.45,
+          duration: 0.48,
+          stagger: 0.04,
+          ease: 'power2.inOut',
+        }, 13.38)
+        .to(['#camds-branch-1', '#camds-branch-2', '#camds-branch-3'], {
+          opacity: 0,
+          duration: 0.45,
+          ease: 'power2.inOut',
+        }, 13.42)
+        .to(['#camds-node-1', '#camds-node-2', '#camds-node-3'], {
+          x: -8,
+          opacity: 0.3,
+          duration: 0.48,
+          stagger: 0.04,
+          ease: 'power2.inOut',
+        }, 13.42)
+        .to(['#camds-chk-1', '#camds-chk-2', '#camds-chk-3'], {
+          scale: 0.4,
+          opacity: 0,
+          duration: 0.38,
+          ease: 'power2.inOut',
+        }, 13.4)
+        .to('#camds-submit-bg', { fill: '#0F172A', duration: 0.45, ease: 'power2.inOut' }, 13.44)
+        .to('#camds-submit-ok', { opacity: 0, duration: 0.22 }, 13.42)
+        .to('#camds-submit-txt', { opacity: 1, duration: 0.32 }, 13.58)
+        .to('#comp-camds-glow', { opacity: 0.68, duration: 0.48, ease: 'power2.inOut' }, 13.46)
+        .call(() => {
+          setCicesSent(false)
+          setCamdsSent(false)
+          setGateMode('idle')
+          setLedgerMode('idle')
+        }, [], 13.88)
         .to({}, { duration: 0.02 }, 13.98)
 
       tlRef.current = tl
@@ -742,19 +801,23 @@ export function ComplianceBatchStage({ paused }: Props) {
               总成重量汇总
             </text>
             <rect id="cices-in-1" x="260" y="68" width="264" height="32" rx="10" fill="#F8FAFC" stroke="#E2E8F0" strokeWidth="1.5" />
-            <text x="272" y="88" fontFamily="JetBrains Mono, Noto Sans SC, sans-serif" fontSize="10.8" fontWeight="700" fill="#0F172A">
-              {typedWeight}
-            </text>
-            <rect id="cices-caret-1" x={274 + approxTextWidth(typedWeight)} y="77" width="2" height="14" rx="1" fill="#2563EB" />
 
             <text x="260" y="114" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="9.2" fontWeight="600" fill="#64748B">
               碳足迹核算值
             </text>
             <rect id="cices-in-2" x="260" y="120" width="264" height="32" rx="10" fill="#F8FAFC" stroke="#E2E8F0" strokeWidth="1.5" />
-            <text x="272" y="140" fontFamily="JetBrains Mono, monospace" fontSize="11" fontWeight="700" fill="#EA580C">
-              {typedCarbon}
-            </text>
-            <rect id="cices-caret-2" x={274 + approxTextWidth(typedCarbon, 6.7, 9)} y="129" width="2" height="14" rx="1" fill="#EA580C" />
+
+            <g id="cices-form-vals">
+              <text x="272" y="88" fontFamily="JetBrains Mono, Noto Sans SC, sans-serif" fontSize="10.8" fontWeight="700" fill="#0F172A">
+                {typedWeight}
+              </text>
+              <rect id="cices-caret-1" x={274 + approxTextWidth(typedWeight)} y="77" width="2" height="14" rx="1" fill="#2563EB" />
+
+              <text x="272" y="140" fontFamily="JetBrains Mono, monospace" fontSize="11" fontWeight="700" fill="#EA580C">
+                {typedCarbon}
+              </text>
+              <rect id="cices-caret-2" x={274 + approxTextWidth(typedCarbon, 6.7, 9)} y="129" width="2" height="14" rx="1" fill="#EA580C" />
+            </g>
 
             <g transform="translate(392, 158)">
               <rect id="cices-submit-bg" x="0" y="0" width="132" height="36" rx="18" fill="#0F172A" />

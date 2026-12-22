@@ -33,7 +33,7 @@ export function PipelineFlowCard({ onSpotlight }: CardProps) {
           <path
             className="pipe-particle pipe-particle--d2"
             d="M 328 110 C 374 110, 386 110, 424 110"
-            stroke="#60A5FA"
+            stroke="#EA580C"
             strokeWidth="4.2"
             strokeLinecap="round"
           />
@@ -72,8 +72,8 @@ export function PipelineFlowCard({ onSpotlight }: CardProps) {
 
           {/* Downstream Node 2: Playwright FMEA */}
           <g transform="translate(424, 88)">
-            <rect className="pipe-node-halo pipe-node-halo--d2" x="-5" y="-5" width="124" height="54" rx="19" stroke="#60A5FA" strokeWidth="2.4" />
-            <rect className="pipe-node-box pipe-node-box--d2" x="0" y="0" width="114" height="44" rx="15" fill="#FFFFFF" />
+            <rect className="pipe-node-halo pipe-node-halo--d2" x="-5" y="-5" width="124" height="54" rx="19" stroke="#FB923C" strokeWidth="2.4" />
+            <rect className="pipe-node-box pipe-node-box--d2 pipe-node-box--orange" x="0" y="0" width="114" height="44" rx="15" fill="#FFFFFF" />
             <text x="57" y="26.5" textAnchor="middle" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="12" fontWeight="700" fill="#0F172A">
               FMEA 网页填报
             </text>
