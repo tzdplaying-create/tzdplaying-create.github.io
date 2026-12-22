@@ -5,6 +5,10 @@
   padding-block: clamp(44px, 5vw, 68px);
 }
 
+.workflow-block + .workflow-block {
+  margin-top: clamp(48px, 6vw, 80px);
+}
+
 .motion-stage {
   background: var(--surface);
   border-radius: var(--radius-xl);

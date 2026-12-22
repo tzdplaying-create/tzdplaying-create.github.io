@@ -106,113 +106,137 @@
 }
 
 /* =========================================
-   MICRO-ANIMATION 01: FILE TRANSFER & PARSE
+   MICRO-ANIMATION 01: DUAL-LANE DEDUP & HYBRID SORTER
 ========================================= */
-@keyframes fileFlowIn {
+@keyframes sorterFastSlide {
   0% {
-    transform: translateX(-18px) scale(0.92);
+    transform: translateX(-72px);
     opacity: 0;
   }
-  18% {
-    transform: translateX(0) scale(1);
+  12% {
+    opacity: 1;
+  }
+  82% {
+    transform: translateX(176px);
+    opacity: 1;
+  }
+  96%, 100% {
+    transform: translateX(218px);
+    opacity: 0;
+  }
+}
+
+@keyframes sorterDeepSlide {
+  0% {
+    transform: translateX(-74px);
+    opacity: 0;
+  }
+  14% {
     opacity: 1;
   }
   44% {
-    transform: translateX(132px) scale(0.96);
+    transform: translateX(80px);
     opacity: 1;
   }
-  56% {
-    transform: translateX(158px) scale(0.84);
-    opacity: 0;
+  62% {
+    transform: translateX(104px);
+    opacity: 1;
+  }
+  88% {
+    transform: translateX(182px);
+    opacity: 1;
   }
   100% {
-    transform: translateX(158px) scale(0.84);
+    transform: translateX(220px);
     opacity: 0;
   }
 }
 
-@keyframes scanBeamFlash {
-  0%, 34%, 64%, 100% {
-    transform: translateY(-28px);
-    opacity: 0;
+@keyframes sorterDedupPop {
+  0%, 48%, 100% {
+    transform: translateY(5px) scale(0.94);
+    opacity: 0.32;
   }
-  44% {
-    transform: translateY(-22px);
-    opacity: 0.95;
+  58%, 78% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
   }
-  56% {
-    transform: translateY(26px);
-    opacity: 0.95;
+  90% {
+    transform: translateY(2px) scale(0.96);
+    opacity: 0.45;
   }
 }
 
-@keyframes nodePulseCore {
-  0%, 34%, 66%, 100% {
-    transform: scale(1);
-    opacity: 0.2;
+@keyframes sorterOutPulse {
+  0%, 66%, 100% {
+    transform: scale(0.98);
+    opacity: 0;
   }
-  50% {
-    transform: scale(1.09);
+  78% {
+    transform: scale(1.06);
     opacity: 0.85;
   }
-}
-
-@keyframes rowEmerge {
-  0%, 42% {
-    transform: translateY(8px);
-    opacity: 0.22;
-  }
-  56%, 86% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-4px);
-    opacity: 0.22;
+  94% {
+    transform: scale(1.12);
+    opacity: 0;
   }
 }
 
-.bento-file-a {
-  animation: fileFlowIn 4.8s var(--ease-silk) infinite;
+.sorter-fast-a {
+  animation: sorterFastSlide 3.2s cubic-bezier(0.32, 0.72, 0, 1) infinite;
 }
 
-.bento-file-b {
-  animation: fileFlowIn 4.8s var(--ease-silk) -2.4s infinite;
+.sorter-fast-b {
+  animation: sorterFastSlide 3.2s cubic-bezier(0.32, 0.72, 0, 1) -1.6s infinite;
 }
 
-.bento-scan-laser {
-  animation: scanBeamFlash 2.4s ease-in-out infinite;
+.sorter-deep-a {
+  animation: sorterDeepSlide 4.8s ease-in-out infinite;
 }
 
-.bento-core-ring {
+.sorter-deep-b {
+  animation: sorterDeepSlide 4.8s ease-in-out -2.4s infinite;
+}
+
+.sorter-dedup-chip {
   transform-box: fill-box;
   transform-origin: center;
-  animation: nodePulseCore 2.4s ease-in-out infinite;
+  animation: sorterDedupPop 3.8s ease-in-out infinite;
 }
 
-.bento-row-1 {
-  animation: rowEmerge 2.4s var(--ease-expo) 0.05s infinite;
+.sorter-out-halo {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-.bento-row-2 {
-  animation: rowEmerge 2.4s var(--ease-expo) 0.22s infinite;
+.sorter-out-halo--fast {
+  animation: sorterOutPulse 1.6s ease-out infinite;
 }
 
-.bento-row-3 {
-  animation: rowEmerge 2.4s var(--ease-expo) 0.38s infinite;
+.sorter-out-halo--deep {
+  animation: sorterOutPulse 2.4s ease-out -0.5s infinite;
 }
 
-.bento-card:hover .bento-file-a,
-.bento-card:hover .bento-file-b {
-  animation-duration: 3.4s;
+.bento-card:hover .sorter-fast-a,
+.bento-card:hover .sorter-fast-b {
+  animation-duration: 2.1s;
 }
 
-.bento-card:hover .bento-scan-laser,
-.bento-card:hover .bento-core-ring,
-.bento-card:hover .bento-row-1,
-.bento-card:hover .bento-row-2,
-.bento-card:hover .bento-row-3 {
-  animation-duration: 1.7s;
+.bento-card:hover .sorter-deep-a,
+.bento-card:hover .sorter-deep-b {
+  animation-duration: 3.1s;
+}
+
+.bento-card:hover .sorter-dedup-chip {
+  animation-duration: 2.4s;
+}
+
+.bento-card:hover .sorter-out-halo--fast {
+  animation-duration: 1.05s;
+}
+
+.bento-card:hover .sorter-out-halo--deep {
+  animation-duration: 1.55s;
 }
 
 /* =========================================
