@@ -735,31 +735,30 @@ export function ReportDispatchStage({ paused }: Props) {
           />
 
           {/* =========================================================
-              SMOOTH ROUNDED BEZIER CONDUITS (Right two delivery curves = Warm Orange #EA580C!)
+              SMOOTH ROUNDED BEZIER CONDUITS (Flush butt endpoints -> zero piercing inside inset card glows!)
              ========================================================= */}
-          <path d="M 284 196 L 344 196" stroke="#CBD5E1" strokeWidth="3.5" strokeLinecap="round" />
-          <path id="trail-in" d="M 284 196 L 344 196" stroke="#2563EB" strokeWidth="4" strokeLinecap="round" strokeDasharray="120" />
+          <path d="M 284 196 L 344 196" stroke="#CBD5E1" strokeWidth="3.5" strokeLinecap="butt" />
+          <path id="trail-in" d="M 284 196 L 344 196" stroke="#2563EB" strokeWidth="4" strokeLinecap="butt" strokeDasharray="120" />
 
-          {/* Zone 2 -> ESO资料 (Orange) */}
-          <path d="M 646 150 C 678 150, 676 88, 708 88" stroke="#CBD5E1" strokeWidth="3.5" strokeLinecap="round" />
-          <path id="trail-eso" d="M 646 150 C 678 150, 676 88, 708 88" stroke="#EA580C" strokeWidth="4" strokeLinecap="round" strokeDasharray="220" />
+          {/* Zone 2 -> ESO/FESO资料 (Orange) */}
+          <path d="M 646 150 C 678 150, 676 88, 708 88" stroke="#CBD5E1" strokeWidth="3.5" strokeLinecap="butt" />
+          <path id="trail-eso" d="M 646 150 C 678 150, 676 88, 708 88" stroke="#EA580C" strokeWidth="4" strokeLinecap="butt" strokeDasharray="220" />
 
           {/* Zone 2 -> 客户FMEA系统 (Orange) */}
-          <path d="M 646 236 C 678 236, 676 264, 708 264" stroke="#CBD5E1" strokeWidth="3.5" strokeLinecap="round" />
-          <path id="trail-fmea" d="M 646 236 C 678 236, 676 264, 708 264" stroke="#EA580C" strokeWidth="4" strokeLinecap="round" strokeDasharray="220" />
+          <path d="M 646 236 C 678 236, 676 264, 708 264" stroke="#CBD5E1" strokeWidth="3.5" strokeLinecap="butt" />
+          <path id="trail-fmea" d="M 646 236 C 678 236, 676 264, 708 264" stroke="#EA580C" strokeWidth="4" strokeLinecap="butt" strokeDasharray="220" />
 
           {/* Step 1 Conduit: Master Ledger -> 试验报告整理 (Directory Classification Command) */}
-          <path d="M 495 330 C 495 452, 578 468, 708 468" stroke="#CBD5E1" strokeWidth="3.4" strokeLinecap="round" />
-          <path id="trail-ledger-archive" d="M 495 330 C 495 452, 578 468, 708 468" stroke="#2563EB" strokeWidth="4" strokeLinecap="round" strokeDasharray="420" />
+          <path d="M 495 330 C 495 452, 578 468, 708 468" stroke="#CBD5E1" strokeWidth="3.4" strokeLinecap="butt" />
+          <path id="trail-ledger-archive" d="M 495 330 C 495 452, 578 468, 708 468" stroke="#2563EB" strokeWidth="4" strokeLinecap="butt" strokeDasharray="420" />
 
           {/* Step 3 Conduit: Report PDF -> 试验报告整理 (Physical Report File Delivery) */}
-          <path d="M 192 354 C 228 486, 488 484, 708 484" stroke="#CBD5E1" strokeWidth="3.5" strokeLinecap="round" />
-          <path id="trail-archive" d="M 192 354 C 228 486, 488 484, 708 484" stroke="#059669" strokeWidth="4" strokeLinecap="round" strokeDasharray="680" />
+          <path d="M 192 354 C 228 486, 488 484, 708 484" stroke="#CBD5E1" strokeWidth="3.5" strokeLinecap="butt" />
+          <path id="trail-archive" d="M 192 354 C 228 486, 488 484, 708 484" stroke="#059669" strokeWidth="4" strokeLinecap="butt" strokeDasharray="680" />
 
           {/* =========================================================
               ZONE 1: SEAMLESS CONVEYOR REAL LAB TEST REPORTS & AI MAGNIFIER
              ========================================================= */}
-          <rect id="report-card-glow" x="14" y="10" width="274" height="348" rx="28" fill="none" stroke="#2563EB" strokeWidth="2.8" />
           <rect x="18" y="14" width="266" height="340" rx="24" fill="#E3ECF8" />
 
           {/* 3rd Report in Queue */}
@@ -850,6 +849,9 @@ export function ReportDispatchStage({ paused }: Props) {
             </text>
           </g>
 
+          {/* Zone 1 Inset Flush Breathing Border Glow (sits inside tray edge, underneath AI Lens) */}
+          <rect id="report-card-glow" x="19.4" y="15.4" width="263.2" height="337.2" rx="22.6" fill="none" stroke="#2563EB" strokeWidth="2.8" />
+
           {/* AI Optical Magnifier */}
           <g id="ai-lens">
             <polygon id="lens-beam" points="16,38 60,38 86,94 -10,94" fill="url(#beamGrad)" />
@@ -874,7 +876,6 @@ export function ReportDispatchStage({ paused }: Props) {
               ZONE 2: MASTER LEDGER (结构化数据中枢)
              ========================================================= */}
           <g transform="translate(344, 74)">
-            <rect id="ledger-card-glow" x="-4" y="-4" width="310" height="264" rx="24" fill="none" stroke="#2563EB" strokeWidth="2.8" />
             <rect x="0" y="0" width="302" height="256" rx="20" fill="#FFFFFF" />
 
             <rect x="14" y="12" width="28" height="28" rx="9" fill="#0F172A" />
@@ -984,6 +985,9 @@ export function ReportDispatchStage({ paused }: Props) {
                 })}
               </g>
             </g>
+
+            {/* Zone 2 Inset Flush Breathing Border Glow */}
+            <rect id="ledger-card-glow" x="1.4" y="1.4" width="299.2" height="253.2" rx="18.6" fill="none" stroke="#2563EB" strokeWidth="2.8" />
           </g>
 
           {/* =========================================================
@@ -1006,7 +1010,6 @@ export function ReportDispatchStage({ paused }: Props) {
             </g>
 
             <g id="eso-active-card">
-              <rect id="eso-card-glow" x="-4" y="-4" width="432" height="156" rx="22" fill="none" stroke="#EA580C" strokeWidth="2.8" />
               <rect x="0" y="0" width="424" height="148" rx="18" fill="#FFFFFF" stroke="rgba(15,23,42,0.06)" strokeWidth="1" />
               <text x="16" y="27" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="12.5" fontWeight="800" fill="#0F172A">
                 ESO/FESO资料
@@ -1062,6 +1065,9 @@ export function ReportDispatchStage({ paused }: Props) {
                   </text>
                 </g>
               </g>
+
+              {/* Zone 3A Inset Flush Breathing Border Glow */}
+              <rect id="eso-card-glow" x="1.4" y="1.4" width="421.2" height="145.2" rx="16.6" fill="none" stroke="#EA580C" strokeWidth="2.8" />
             </g>
 
             {/* Previous Completed ESO/FESO Card Gliding Away Smoothly During Beat 1 */}
@@ -1120,7 +1126,6 @@ export function ReportDispatchStage({ paused }: Props) {
               ZONE 3B (MID RIGHT): 客户FMEA系统
              ========================================================= */}
           <g transform="translate(708, 178)">
-            <rect id="fmea-card-glow" x="-4" y="-4" width="442" height="182" rx="22" fill="none" stroke="#EA580C" strokeWidth="2.8" />
             <rect x="0" y="0" width="434" height="174" rx="18" fill="#FFFFFF" />
 
             <text x="18" y="28" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="13.5" fontWeight="800" fill="#0F172A">
@@ -1226,6 +1231,9 @@ export function ReportDispatchStage({ paused }: Props) {
 
             <circle id="pw-ripple" cx="356" cy="142" r="16" fill="none" stroke="#059669" strokeWidth="2.8" />
 
+            {/* Zone 3B Inset Flush Breathing Border Glow (underneath cursor) */}
+            <rect id="fmea-card-glow" x="1.4" y="1.4" width="431.2" height="171.2" rx="16.6" fill="none" stroke="#EA580C" strokeWidth="2.8" />
+
             <g id="pw-cursor">
               <path d="M0 0 L0 18 L5 14 L9 22 L12 20.5 L8 12.5 L14 12.5 Z" fill="#0F172A" stroke="#FFFFFF" strokeWidth="1.5" strokeLinejoin="round" />
             </g>
@@ -1236,7 +1244,6 @@ export function ReportDispatchStage({ paused }: Props) {
               常亮底态 ↔ 激活高亮柔和过渡 + 1级→2级→3级→4级 逐层滚动切换文字动画
              ========================================================= */}
           <g transform="translate(708, 368)">
-            <rect id="archive-card-glow" x="-4" y="-4" width="442" height="186" rx="22" fill="none" stroke="#059669" strokeWidth="2.8" />
             <rect x="0" y="0" width="434" height="178" rx="18" fill="#FFFFFF" />
 
             <text x="16" y="25" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="13.5" fontWeight="800" fill="#0F172A">
@@ -1353,6 +1360,9 @@ export function ReportDispatchStage({ paused }: Props) {
                 </g>
               </g>
             </g>
+
+            {/* Zone 4 Inset Flush Breathing Border Glow */}
+            <rect id="archive-card-glow" x="1.4" y="1.4" width="431.2" height="175.2" rx="16.6" fill="none" stroke="#059669" strokeWidth="2.8" />
           </g>
 
           {/* =========================================================
