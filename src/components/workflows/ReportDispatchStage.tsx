@@ -120,7 +120,7 @@ const PHASE_STEPS = [
   { num: '01', label: '报告入台' },
   { num: '02', label: 'AI 识别抽取' },
   { num: '03', label: '写入数据中枢' },
-  { num: '04', label: 'ESO / FMEA 自动交付' },
+  { num: '04', label: 'ESO/FESO/FMEA 交付' },
   { num: '05', label: '四级目录归档' },
 ]
 
@@ -238,7 +238,7 @@ export function ReportDispatchStage({ paused }: Props) {
         gsap.set('#eso-next-card', { x: 14, y: 14, scale: 0.97, opacity: 0, transformOrigin: 'center center' })
 
         // Archive card starts in its freshly-archived ACTIVE glow state and gracefully settles to calm ready state!
-        gsap.set('#archive-card-glow', { opacity: 0.9 })
+        gsap.set('#archive-card-glow', { opacity: 1 })
         gsap.set('#tree-pill-1, #tree-pill-2, #tree-pill-3', { fill: '#DBEAFE' })
         gsap.set('#dir-l4-box', { fill: '#D1FAE5', stroke: '#059669' })
         gsap.set('#folder-badge', { scale: 1, opacity: 1, transformOrigin: 'center center' })
@@ -304,12 +304,14 @@ export function ReportDispatchStage({ paused }: Props) {
       gsap.set('#trail-eso, #trail-fmea', { strokeDashoffset: 220, opacity: 0 })
       gsap.set('#pulse-eso, #pulse-fmea, #pulse-archive', { opacity: 0, scale: 0.7, transformOrigin: 'center center' })
 
+      // Zone 1 / 2 / 3A / 3B Breathing Border Glows
+      gsap.set('#report-card-glow, #ledger-card-glow, #eso-card-glow, #fmea-card-glow', { opacity: 0 })
+
       // Zone 2: Master Ledger
       gsap.set('#ledger-slot-1, #ledger-slot-2, #ledger-slot-3, #ledger-slot-4, #ledger-slot-5', { fill: '#E2E8F0' })
       gsap.set('#ledger-slot-t1, #ledger-slot-t2, #ledger-slot-t3, #ledger-slot-t4, #ledger-slot-t5', { fill: '#64748B' })
       gsap.set('#ledger-new-row', { y: -26, opacity: 0 })
       gsap.set('#ledger-hist-rows', { y: 0 })
-      gsap.set('#ledger-card-glow', { opacity: 0 })
 
       // Zone 3A: ESO Active Card internals
       gsap.set('#eso-f1, #eso-f2, #eso-f3, #eso-f4', { opacity: 0 })
@@ -441,9 +443,12 @@ export function ReportDispatchStage({ paused }: Props) {
       }, 1.72)
 
       // =====================================================
-      // BEAT 2 (2.50s – 5.00s): 02 AI 识别抽取（从容扫过蓝/橘/绿 5 字段）
+      // BEAT 2 (2.50s – 5.00s): 02 AI 识别抽取（从容扫过蓝/橘/绿 5 字段 + 报告台蓝色边框呼吸灯）
       // =====================================================
-      tl.to('#lens-aura', { scale: 1.12, opacity: 0.72, duration: 0.55, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 2.5)
+      tl.to('#report-card-glow', { opacity: 0.95, duration: 0.42, ease: 'sine.inOut' }, 2.45)
+        .to('#report-card-glow', { opacity: 0.42, duration: 0.65, yoyo: true, repeat: 2, ease: 'sine.inOut' }, 2.92)
+        .to('#report-card-glow', { opacity: 0, duration: 0.56, ease: 'sine.inOut' }, 4.9)
+        .to('#lens-aura', { scale: 1.12, opacity: 0.72, duration: 0.55, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 2.5)
         .to('#lens-ring-spin', { rotate: 240, duration: 2.35, ease: 'none' }, 2.5)
         .to('#lens-beam', { opacity: 0.78, scaleY: 1, duration: 0.24 }, 2.52)
         .to('#lens-spark-1, #lens-spark-2, #lens-spark-3', {
@@ -517,12 +522,22 @@ export function ReportDispatchStage({ paused }: Props) {
         .to('#pulse-eso', { opacity: 0, scale: 0.5, duration: 0.18 }, 8.38)
         .to('#pulse-fmea', { opacity: 0, scale: 0.5, duration: 0.18 }, 8.46)
 
-        // ESO资料 fill + stamp
+        // ESO/FESO资料 fill + stamp + orange breathing border glow
+        .to('#eso-card-glow', { opacity: 0.95, duration: 0.36, ease: 'sine.inOut' }, 8.26)
+        .to('#eso-card-glow', { opacity: 0.45, duration: 0.36, ease: 'sine.inOut' }, 8.68)
+        .to('#eso-card-glow', { opacity: 1, duration: 0.32, ease: 'sine.inOut' }, 9.04)
+        .to('#eso-card-glow', { opacity: 0, duration: 0.68, ease: 'sine.inOut' }, 9.46)
         .to('#eso-fill-hl', { opacity: 1, duration: 0.26 }, 8.3)
         .to(['#eso-f1', '#eso-f2', '#eso-f3', '#eso-f4'], { opacity: 1, duration: 0.24, stagger: 0.1 }, 8.36)
         .to('#eso-stamp', { scale: 1, opacity: 1, rotate: -7, duration: 0.46, ease: 'back.out(2.1)' }, 8.92)
 
-        // 客户FMEA系统 auto-type + real report thumbnail upload + submit
+        // 客户FMEA系统 auto-type + real report thumbnail upload + submit + orange breathing border glow
+        .to('#fmea-card-glow', { opacity: 0.92, duration: 0.36, ease: 'sine.inOut' }, 8.3)
+        .to('#fmea-card-glow', { opacity: 0.42, duration: 0.48, ease: 'sine.inOut' }, 8.72)
+        .to('#fmea-card-glow', { opacity: 0.92, duration: 0.46, ease: 'sine.inOut' }, 9.2)
+        .to('#fmea-card-glow', { opacity: 0.55, duration: 0.32, ease: 'sine.inOut' }, 9.66)
+        .to('#fmea-card-glow', { opacity: 1, duration: 0.28, ease: 'sine.inOut' }, 9.98)
+        .to('#fmea-card-glow', { opacity: 0, duration: 0.68, ease: 'sine.inOut' }, 10.36)
         .to('#pw-cursor', { opacity: 1, x: 76, y: 74, duration: 0.28, ease: 'power2.out' }, 8.06)
         .to('#fmea-in-1', { stroke: '#2563EB', duration: 0.14 }, 8.3)
         .to('#fmea-caret-1', { opacity: 1, duration: 0.08 }, 8.3)
@@ -584,7 +599,11 @@ export function ReportDispatchStage({ paused }: Props) {
         .to('#pulse-archive', { opacity: 1, scale: 1, duration: 0.16 }, 10.02)
         .to(archivePulseObj, { p: 1, duration: 0.68, ease: 'power2.inOut', onUpdate: updateArchivePulse }, 10.02)
         .to('#pulse-archive', { opacity: 0, scale: 0.5, duration: 0.16 }, 10.64)
-        .to('#archive-card-glow', { opacity: 0.9, duration: 0.48, ease: 'power2.out' }, 10.45)
+        .to('#archive-card-glow', { opacity: 0.92, duration: 0.42, ease: 'sine.inOut' }, 10.45)
+        .to('#archive-card-glow', { opacity: 0.45, duration: 0.45, ease: 'sine.inOut' }, 10.95)
+        .to('#archive-card-glow', { opacity: 0.85, duration: 0.42, ease: 'sine.inOut' }, 11.4)
+        .to('#archive-card-glow', { opacity: 0.55, duration: 0.4, ease: 'sine.inOut' }, 11.82)
+        .to('#archive-card-glow', { opacity: 1, duration: 0.24, ease: 'sine.inOut' }, 12.22)
 
         // Step 2: 4-Level Independent Cascading Vertical Slot-Roll Text Transition + Tree Branch Trace!
         // L1 类别
@@ -662,7 +681,7 @@ export function ReportDispatchStage({ paused }: Props) {
           viewBox="0 0 1160 560"
           fill="none"
           role="img"
-          aria-label="四段式闭环自动化工作流：真实试验报告原件经 AI 放大镜识别写入结构化数据中枢，同步驱动 ESO资料、客户FMEA系统与试验报告四级目录整理"
+          aria-label="四段式闭环自动化工作流：真实试验报告原件经 AI 放大镜识别写入结构化数据中枢，同步驱动 ESO/FESO资料、客户FMEA系统与试验报告四级目录整理"
         >
           <defs>
             <linearGradient id="lensGlass" x1="0" y1="0" x2="1" y2="1">
@@ -740,6 +759,7 @@ export function ReportDispatchStage({ paused }: Props) {
           {/* =========================================================
               ZONE 1: SEAMLESS CONVEYOR REAL LAB TEST REPORTS & AI MAGNIFIER
              ========================================================= */}
+          <rect id="report-card-glow" x="14" y="10" width="274" height="348" rx="28" fill="none" stroke="#2563EB" strokeWidth="2.8" />
           <rect x="18" y="14" width="266" height="340" rx="24" fill="#E3ECF8" />
 
           {/* 3rd Report in Queue */}
@@ -967,34 +987,35 @@ export function ReportDispatchStage({ paused }: Props) {
           </g>
 
           {/* =========================================================
-              ZONE 3A (TOP RIGHT): ESO资料（零件号-零件名称.xlsm 无缝队列）
+              ZONE 3A (TOP RIGHT): ESO/FESO资料（零件号-零件名称.xlsm 无缝队列）
              ========================================================= */}
           <g transform="translate(708, 14)">
             <g id="eso-next-card">
               <rect x="0" y="0" width="424" height="148" rx="18" fill="#F8FAFC" stroke="rgba(15,23,42,0.07)" strokeWidth="1" />
-              <text x="18" y="27" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="13.5" fontWeight="800" fill="#0F172A">
-                ESO资料
+              <text x="16" y="27" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="12.5" fontWeight="800" fill="#0F172A">
+                ESO/FESO资料
               </text>
-              <rect x="82" y="12" width="42" height="22" rx="11" fill="#059669" />
-              <text x="103" y="26.5" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.2" fontWeight="700" fill="#FFFFFF">
+              <rect x="112" y="12.5" width="38" height="21" rx="10.5" fill="#059669" />
+              <text x="131" y="26.2" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8" fontWeight="700" fill="#FFFFFF">
                 XLSM
               </text>
-              <text x="131" y="26.5" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="10.2" fontWeight="600" fill="#475569">
+              <text x="156" y="26.2" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="9.4" fontWeight="600" fill="#475569">
                 {nextSample.esoPartFile}
               </text>
               <rect x="16" y="46" width="318" height="88" rx="12" fill="#FFFFFF" />
             </g>
 
             <g id="eso-active-card">
+              <rect id="eso-card-glow" x="-4" y="-4" width="432" height="156" rx="22" fill="none" stroke="#EA580C" strokeWidth="2.8" />
               <rect x="0" y="0" width="424" height="148" rx="18" fill="#FFFFFF" stroke="rgba(15,23,42,0.06)" strokeWidth="1" />
-              <text x="18" y="27" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="13.5" fontWeight="800" fill="#0F172A">
-                ESO资料
+              <text x="16" y="27" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="12.5" fontWeight="800" fill="#0F172A">
+                ESO/FESO资料
               </text>
-              <rect x="82" y="12" width="42" height="22" rx="11" fill="#059669" />
-              <text x="103" y="26.5" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.2" fontWeight="700" fill="#FFFFFF">
+              <rect x="112" y="12.5" width="38" height="21" rx="10.5" fill="#059669" />
+              <text x="131" y="26.2" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8" fontWeight="700" fill="#FFFFFF">
                 XLSM
               </text>
-              <text x="131" y="26.5" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="10.2" fontWeight="600" fill="#475569">
+              <text x="156" y="26.2" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="9.4" fontWeight="600" fill="#475569">
                 {sample.esoPartFile}
               </text>
 
@@ -1033,27 +1054,27 @@ export function ReportDispatchStage({ paused }: Props) {
                 <g id="eso-stamp">
                   <circle cx="0" cy="0" r="29" fill="#E6F7F0" stroke="#059669" strokeWidth="2.2" strokeDasharray="4 2" />
                   <circle cx="0" cy="0" r="22.5" stroke="#059669" strokeWidth="1" />
-                  <text x="0" y="-2" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.5" fontWeight="700" fill="#059669">
-                    ESO
+                  <text x="0" y="-2" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="7.4" fontWeight="700" fill="#059669">
+                    ESO/FESO
                   </text>
-                  <text x="0" y="11" textAnchor="middle" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="9.5" fontWeight="700" fill="#059669">
+                  <text x="0" y="10.5" textAnchor="middle" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="9.2" fontWeight="700" fill="#059669">
                     已完成 ✓
                   </text>
                 </g>
               </g>
             </g>
 
-            {/* Previous Completed ESO Card Gliding Away Smoothly During Beat 1 */}
+            {/* Previous Completed ESO/FESO Card Gliding Away Smoothly During Beat 1 */}
             <g id="eso-prev-card">
               <rect x="0" y="0" width="424" height="148" rx="18" fill="#FFFFFF" stroke="rgba(15,23,42,0.06)" strokeWidth="1" />
-              <text x="18" y="27" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="13.5" fontWeight="800" fill="#0F172A">
-                ESO资料
+              <text x="16" y="27" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="12.5" fontWeight="800" fill="#0F172A">
+                ESO/FESO资料
               </text>
-              <rect x="82" y="12" width="42" height="22" rx="11" fill="#059669" />
-              <text x="103" y="26.5" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.2" fontWeight="700" fill="#FFFFFF">
+              <rect x="112" y="12.5" width="38" height="21" rx="10.5" fill="#059669" />
+              <text x="131" y="26.2" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8" fontWeight="700" fill="#FFFFFF">
                 XLSM
               </text>
-              <text x="131" y="26.5" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="10.2" fontWeight="600" fill="#475569">
+              <text x="156" y="26.2" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="9.4" fontWeight="600" fill="#475569">
                 {prevSample.esoPartFile}
               </text>
 
@@ -1085,10 +1106,10 @@ export function ReportDispatchStage({ paused }: Props) {
               <g transform="translate(377, 90) rotate(-7)">
                 <circle cx="0" cy="0" r="29" fill="#E6F7F0" stroke="#059669" strokeWidth="2.2" strokeDasharray="4 2" />
                 <circle cx="0" cy="0" r="22.5" stroke="#059669" strokeWidth="1" />
-                <text x="0" y="-2" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.5" fontWeight="700" fill="#059669">
-                  ESO
+                <text x="0" y="-2" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="7.4" fontWeight="700" fill="#059669">
+                  ESO/FESO
                 </text>
-                <text x="0" y="11" textAnchor="middle" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="9.5" fontWeight="700" fill="#059669">
+                <text x="0" y="10.5" textAnchor="middle" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="9.2" fontWeight="700" fill="#059669">
                   已完成 ✓
                 </text>
               </g>
@@ -1099,6 +1120,7 @@ export function ReportDispatchStage({ paused }: Props) {
               ZONE 3B (MID RIGHT): 客户FMEA系统
              ========================================================= */}
           <g transform="translate(708, 178)">
+            <rect id="fmea-card-glow" x="-4" y="-4" width="442" height="182" rx="22" fill="none" stroke="#EA580C" strokeWidth="2.8" />
             <rect x="0" y="0" width="434" height="174" rx="18" fill="#FFFFFF" />
 
             <text x="18" y="28" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="13.5" fontWeight="800" fill="#0F172A">
@@ -1214,7 +1236,7 @@ export function ReportDispatchStage({ paused }: Props) {
               常亮底态 ↔ 激活高亮柔和过渡 + 1级→2级→3级→4级 逐层滚动切换文字动画
              ========================================================= */}
           <g transform="translate(708, 368)">
-            <rect id="archive-card-glow" x="-3.5" y="-3.5" width="441" height="185" rx="21.5" fill="none" stroke="#059669" strokeWidth="2.4" />
+            <rect id="archive-card-glow" x="-4" y="-4" width="442" height="186" rx="22" fill="none" stroke="#059669" strokeWidth="2.8" />
             <rect x="0" y="0" width="434" height="178" rx="18" fill="#FFFFFF" />
 
             <text x="16" y="25" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="13.5" fontWeight="800" fill="#0F172A">

@@ -11,7 +11,6 @@ export function WorkflowShowcase() {
           <h2 className="section-head__title">
             一份报告的<span className="section-head__accent">完整旅程</span>。
           </h2>
-          <p className="section-head__desc">PDF 识别、中枢入库、双路交付、四级归档，全自动闭环。</p>
         </div>
 
         <div className="motion-stage" ref={stageRef}>
