@@ -90,6 +90,82 @@ function MiniFolder({ fill, tabFill }: { fill: string; tabFill: string }) {
   )
 }
 
+function CicesLogo({ x, y, height = 20.6 }: { x: number; y: number; height?: number }) {
+  const width = (height * 180) / 62
+  return (
+    <svg
+      x={x}
+      y={y}
+      width={width}
+      height={height}
+      viewBox="0 0 180 62"
+      overflow="visible"
+      aria-hidden="true"
+    >
+      {/* c (blue) */}
+      <path
+        d="M 37.77 27.36 A 21 21 0 1 0 37.77 52.64 L 30.74 47.34 A 12.2 12.2 0 1 1 30.74 32.66 Z"
+        fill="#288DEE"
+      />
+      {/* i (coral red: circular dot + flat-capped stem) */}
+      <circle cx="46.5" cy="5.4" r="5.3" fill="#F13632" />
+      <rect x="41.9" y="20" width="9.2" height="40" fill="#F13632" />
+      {/* c (tangerine orange) */}
+      <path
+        d="M 92.77 27.36 A 21 21 0 1 0 92.77 52.64 L 85.74 47.34 A 12.2 12.2 0 1 1 85.74 32.66 Z"
+        fill="#F39338"
+      />
+      {/* e (blue) */}
+      <path
+        fillRule="evenodd"
+        d="M 138.51 44.5 L 106.66 44.5 A 12.2 12.2 0 0 0 127.61 47.51 L 134.55 52.93 A 21 21 0 1 1 138.51 44.5 Z M 106.17 37.0 A 12.2 12.2 0 0 1 129.83 37.0 Z"
+        fill="#288DEE"
+      />
+      {/* s (emerald teal) */}
+      <path
+        d="M 176.5 26.6 L 169.2 30.8 C 166.8 27.6, 163.8 26.5, 160.3 26.5 C 155.8 26.5, 153.2 28.2, 153.2 30.5 C 153.2 33.0, 155.8 34.4, 161.6 35.6 L 165.4 36.5 C 174.4 38.6, 179.0 42.8, 179.0 49.3 C 179.0 56.5, 171.8 61.0, 161.0 61.0 C 152.2 61.0, 145.6 57.6, 142.8 52.2 L 150.4 47.8 C 152.8 51.4, 156.4 53.2, 161.2 53.2 C 166.6 53.2, 169.8 51.4, 169.8 48.7 C 169.8 46.2, 167.2 44.8, 161.0 43.5 L 157.2 42.6 C 148.6 40.5, 144.4 36.5, 144.4 30.5 C 144.4 23.6, 151.0 19.0, 160.6 19.0 C 168.4 19.0, 173.8 21.8, 176.5 26.6 Z"
+        fill="#09A07D"
+      />
+    </svg>
+  )
+}
+
+function CamdsLogo({ x, y, height = 22.5 }: { x: number; y: number; height?: number }) {
+  const width = (height * 210) / 62
+  return (
+    <svg
+      x={x}
+      y={y}
+      width={width}
+      height={height}
+      viewBox="0 0 210 62"
+      overflow="visible"
+      aria-hidden="true"
+    >
+      <g fill="#0035AE">
+        {/* Sweeping curved arrow */}
+        <path d="M 0 62 L 0 29 L 8.5 33.8 C 24 19, 49 0.4, 69 0.4 C 82 0.4, 89.5 11.5, 89.5 29.5 C 88.2 14.5, 81.5 6.2, 70 6.2 C 55 8.5, 42 25.5, 31.5 42.5 L 38.5 45.8 Z" />
+        {/* C */}
+        <path d="M 85 33.2 L 76.2 33.2 L 76.2 26.8 C 76.2 25.5, 75.4 25.0, 74.3 25.0 C 73.2 25.0, 72.4 25.5, 72.4 26.8 L 72.4 49.2 C 72.4 50.5, 73.2 51.0, 74.3 51.0 C 75.4 51.0, 76.2 50.5, 76.2 49.2 L 76.2 43.2 L 85 43.2 L 85 48.2 C 85 54.4, 80.5 57.2, 74.0 57.2 C 67.5 57.2, 63 54.4, 63 48.2 L 63 27.8 C 63 21.6, 67.5 18.8, 74.0 18.8 C 80.5 18.8, 85 21.6, 85 27.8 Z" />
+        {/* A */}
+        <path
+          fillRule="evenodd"
+          d="M 95.0 19 L 108.0 19 L 115.0 57 L 105.5 57 L 104.7 48.5 L 98.3 48.5 L 97.5 57 L 88.0 57 Z M 101.5 26.5 L 104.0 42.5 L 99.0 42.5 Z"
+        />
+        {/* M */}
+        <path d="M 119 19 L 132.0 19 L 137.0 38.5 L 142.0 19 L 155 19 L 155 57 L 146.8 57 L 146.8 35.5 L 140.6 57 L 133.4 57 L 127.2 35.5 L 127.2 57 L 119 57 Z" />
+        {/* D */}
+        <path
+          fillRule="evenodd"
+          d="M 159 19 L 171.2 19 C 177.8 19, 181 22.2, 181 28.4 L 181 47.6 C 181 53.8, 177.8 57, 171.2 57 L 159 57 Z M 168.4 25.2 L 170.0 25.2 C 171.4 25.2, 172.0 26.2, 172.0 27.6 L 172.0 48.4 C 172.0 49.8, 171.4 50.8, 170.0 50.8 L 168.4 50.8 Z"
+        />
+        {/* S */}
+        <path d="M 207.8 31.8 L 198.8 31.8 L 198.8 26.8 C 198.8 25.5, 198.1 25.0, 197.0 25.0 C 195.8 25.0, 195.0 25.7, 195.0 27.2 L 195.0 28.4 C 195.0 29.8, 195.6 30.8, 197.8 32.6 L 204.2 37.8 C 206.8 40.0, 208 42.0, 208 45.8 L 208 48.4 C 208 54.4, 203.4 57.2, 197.0 57.2 C 190.5 57.2, 186 54.4, 186 48.4 L 186 43.4 L 195.0 43.4 L 195.0 49.0 C 195.0 50.4, 195.8 51.0, 197.0 51.0 C 198.2 51.0, 199.0 50.3, 199.0 48.8 L 199.0 46.8 C 199.0 45.2, 198.2 44.2, 196.0 42.4 L 189.6 37.2 C 187.0 35.0, 186 33.0, 186 29.6 L 186 27.6 C 186 21.6, 190.5 18.8, 197.0 18.8 C 203.4 18.8, 207.8 21.6, 207.8 27.6 Z" />
+      </g>
+    </svg>
+  )
+}
+
 interface Props {
   paused: boolean
 }
@@ -908,8 +984,9 @@ export function ComplianceBatchStage({ paused }: Props) {
           <g transform="translate(592, 20)">
             <rect x="0" y="0" width="548" height="212" rx="19" fill="#FFFFFF" />
 
-            <text x="22" y="33" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="14.5" fontWeight="800" fill="#0F172A">
-              CICES 碳排放
+            <CicesLogo x={22} y={15.5} height={20.6} />
+            <text x="89.5" y="33.5" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="14" fontWeight="800" fill="#0F172A">
+              碳排放
             </text>
             <rect x="434" y="15" width="92" height="25" rx="12.5" fill={cicesSent ? '#E6F7F0' : '#EEF2F7'} />
             <text
@@ -1041,8 +1118,9 @@ export function ComplianceBatchStage({ paused }: Props) {
           <g transform="translate(754, 264)">
             <rect x="0" y="0" width="386" height="218" rx="19" fill="#FFFFFF" />
 
-            <text x="22" y="33" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="14.5" fontWeight="800" fill="#0F172A">
-              CAMDS 平台
+            <CamdsLogo x={20} y={14.5} height={22.5} />
+            <text x="103" y="33.5" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="14" fontWeight="800" fill="#0F172A">
+              平台
             </text>
             <rect x="272" y="15" width="92" height="25" rx="12.5" fill={camdsBadgeStyle.bg} />
             <text
