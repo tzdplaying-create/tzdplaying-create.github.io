@@ -67,62 +67,155 @@ const ACC_CAUSES: ReadonlyArray<{
   textX: number
   fontSize: number
 }> = [
-  { key: 'comm', label: '沟通信息失真', iconX: 38, textX: 56, fontSize: 11 },
-  { key: 'mood', label: '情绪状态波动', iconX: 38, textX: 56, fontSize: 11 },
-  { key: 'exec', label: '执行过程出错', iconX: 38, textX: 56, fontSize: 11 },
-  { key: 'std', label: '标准理解不一', iconX: 38, textX: 56, fontSize: 11 },
-  { key: 'rework', label: '疲劳返工偏差', iconX: 38, textX: 56, fontSize: 11 },
-  { key: 'summary', label: '高离散 · 偏离规范', iconX: 25, textX: 43, fontSize: 10.6 },
+  { key: 'comm', label: '沟通信息失真', iconX: 34, textX: 54, fontSize: 12 },
+  { key: 'mood', label: '情绪状态波动', iconX: 34, textX: 54, fontSize: 12 },
+  { key: 'exec', label: '执行过程出错', iconX: 34, textX: 54, fontSize: 12 },
+  { key: 'std', label: '标准理解不一', iconX: 34, textX: 54, fontSize: 12 },
+  { key: 'rework', label: '疲劳返工偏差', iconX: 34, textX: 54, fontSize: 12 },
+  { key: 'summary', label: '高离散 · 偏离规范', iconX: 20, textX: 39, fontSize: 11.4 },
 ]
 
-type HarmonyStateKey = 'assign' | 'unbalanced' | 'mismatch' | 'drain'
-
-const HARMONY_STATE_LIST: ReadonlyArray<{
-  key: HarmonyStateKey
-  text: string
-  bg: string
+const BURDEN_CARDS: ReadonlyArray<{
+  id: number
+  lines: ReadonlyArray<string>
+  width: number
+  height: number
+  rx: number
+  gradId: string
+  topColor: string
+  botColor: string
   stroke: string
-  fg: string
-  iconCx: number
-  textX: number
+  fontSize: number
 }> = [
   {
-    key: 'assign',
-    text: '客户 Task 分摊',
-    bg: '#F1F5F9',
-    stroke: '#CBD5E1',
-    fg: '#334155',
-    iconCx: 115,
-    textX: 128,
+    id: 0,
+    lines: ['分工', '不均'],
+    width: 58,
+    height: 48,
+    rx: 13,
+    gradId: 'harBurdenGrad0',
+    topColor: '#475569',
+    botColor: '#334155',
+    stroke: '#64748B',
+    fontSize: 12,
   },
   {
-    key: 'unbalanced',
-    text: '分工不均',
-    bg: '#FFF7ED',
-    stroke: '#FED7AA',
-    fg: '#C2410C',
-    iconCx: 134,
-    textX: 147,
+    id: 1,
+    lines: ['信息不对齐'],
+    width: 90,
+    height: 32,
+    rx: 10,
+    gradId: 'harBurdenGrad1',
+    topColor: '#C81E1E',
+    botColor: '#991B1B',
+    stroke: '#DC2626',
+    fontSize: 11.8,
   },
   {
-    key: 'mismatch',
-    text: '信息不一致',
-    bg: '#FEF2F2',
-    stroke: '#FECACA',
-    fg: '#DC2626',
-    iconCx: 128,
-    textX: 141,
+    id: 2,
+    lines: ['低价值工作'],
+    width: 90,
+    height: 32,
+    rx: 10,
+    gradId: 'harBurdenGrad2',
+    topColor: '#334155',
+    botColor: '#1E293B',
+    stroke: '#475569',
+    fontSize: 11.8,
   },
   {
-    key: 'drain',
-    text: '低价值 · 低成长消耗',
-    bg: '#F8FAFC',
-    stroke: '#CBD5E1',
-    fg: '#64748B',
-    iconCx: 103,
-    textX: 116,
+    id: 3,
+    lines: ['无成长'],
+    width: 58,
+    height: 48,
+    rx: 13,
+    gradId: 'harBurdenGrad3',
+    topColor: '#2546A8',
+    botColor: '#1E3A8A',
+    stroke: '#3B63D6',
+    fontSize: 12.2,
+  },
+  {
+    id: 4,
+    lines: ['客户端反复投诉'],
+    width: 100,
+    height: 32,
+    rx: 10,
+    gradId: 'harBurdenGrad4',
+    topColor: '#B91C1C',
+    botColor: '#7F1D1D',
+    stroke: '#DC2626',
+    fontSize: 11.2,
+  },
+  {
+    id: 5,
+    lines: ['耗费时间精力'],
+    width: 96,
+    height: 32,
+    rx: 10,
+    gradId: 'harBurdenGrad5',
+    topColor: '#6D28D9',
+    botColor: '#4C1D95',
+    stroke: '#7C3AED',
+    fontSize: 11.5,
   },
 ]
+
+const DEPT_CENTERS = [55, 160, 265] as const
+
+interface BurdenDropPlan {
+  cardIdx: number
+  dept: 0 | 1 | 2
+  stackIndex: 0 | 1 | 2
+  landX: number
+  tilt: number
+}
+
+function buildRandomBurdenPlan(): BurdenDropPlan[] {
+  // Always distribute 6 blocks unevenly as [3, 2, 1] across 研发(0), 质量(1), Bex(2)
+  const depts: Array<0 | 1 | 2> = [0, 1, 2]
+  for (let i = depts.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[depts[i], depts[j]] = [depts[j], depts[i]]
+  }
+  const slots: Array<0 | 1 | 2> = [depts[0], depts[0], depts[0], depts[1], depts[1], depts[2]]
+
+  // Shuffle drop order of the 6 enlarged semantic burden blocks
+  const cardOrder = [0, 1, 2, 3, 4, 5]
+  for (let i = cardOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[cardOrder[i], cardOrder[j]] = [cardOrder[j], cardOrder[i]]
+  }
+  for (let i = slots.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[slots[i], slots[j]] = [slots[j], slots[i]]
+  }
+
+  const stackCounts: [number, number, number] = [0, 0, 0]
+  const prevTilt: [number, number, number] = [0, 0, 0]
+
+  return cardOrder.map((cardIdx, dropIdx) => {
+    const dept = slots[dropIdx]
+    const stackIndex = stackCounts[dept] as 0 | 1 | 2
+    stackCounts[dept] += 1
+
+    const tilt =
+      stackIndex === 0
+        ? randRange(-5.2, 5.2)
+        : prevTilt[dept] > 0
+          ? randRange(-6.2, -2.4)
+          : randRange(2.4, 6.2)
+
+    prevTilt[dept] = tilt
+
+    const w = BURDEN_CARDS[cardIdx].width
+    const jitter = w >= 96 ? randRange(-1.5, 1.5) : w > 70 ? randRange(-2.5, 2.5) : randRange(-5, 5)
+    const minX = w >= 96 ? 55 : w > 70 ? 52 : 42
+    const maxX = w >= 96 ? 265 : w > 70 ? 268 : 278
+    const landX = Math.min(maxX, Math.max(minX, DEPT_CENTERS[dept] + jitter))
+    return { cardIdx, dept, stackIndex, landX, tilt }
+  })
+}
 
 function AccCauseIcon({ kind, x, y }: { kind: AccCauseKey; x: number; y: number }) {
   return (
@@ -161,40 +254,6 @@ function AccCauseIcon({ kind, x, y }: { kind: AccCauseKey; x: number; y: number 
           <circle cx="11.2" cy="10.2" r="1.4" fill="#C2410C" stroke="none" />
           <circle cx="4.2" cy="10.6" r="1.4" fill="#F97316" stroke="none" />
           <path d="M3.2 4l7.4-.8.6 7-7 .4Z" strokeWidth="1" strokeDasharray="2 1.6" strokeOpacity="0.65" />
-        </>
-      )}
-    </g>
-  )
-}
-
-function HarmonyStateIcon({ kind, cx, cy, color }: { kind: HarmonyStateKey; cx: number; cy: number; color: string }) {
-  return (
-    <g transform={`translate(${cx - 7}, ${cy - 7})`} stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none">
-      {kind === 'assign' && (
-        <>
-          <rect x="2" y="1.8" width="10" height="10.4" rx="2" />
-          <path d="M4.8 5.2h4.4M4.8 8h3.2" />
-        </>
-      )}
-      {kind === 'unbalanced' && (
-        <>
-          <path d="M7 2.2v9.6M4.2 11.8h5.6" />
-          <path d="M2.2 6.2l9.6-2.4" />
-          <circle cx="3" cy="8.4" r="1.4" fill={color} stroke="none" />
-          <circle cx="11" cy="5.8" r="1.1" fill={color} stroke="none" opacity="0.6" />
-        </>
-      )}
-      {kind === 'mismatch' && (
-        <>
-          <path d="M2 5h8.5M8.2 2.8L10.5 5 8.2 7.2" />
-          <path d="M12 9.4H3.5M5.8 7.2L3.5 9.4l2.3 2.2" />
-        </>
-      )}
-      {kind === 'drain' && (
-        <>
-          <rect x="1.5" y="4" width="9.5" height="6" rx="1.4" />
-          <path d="M12.5 5.8v2.4" />
-          <rect x="3.2" y="5.6" width="2.2" height="2.8" rx="0.5" fill={color} stroke="none" />
         </>
       )}
     </g>
@@ -262,15 +321,18 @@ export function ThreeGainsStage({ paused }: Props) {
         gsap.set('#acc-cause-slot-5', { opacity: 1, y: 0 })
 
         gsap.set(['#har-card-1', '#har-card-2', '#har-card-3'], { y: 0, x: 0, rotate: 0, opacity: 1 })
-        gsap.set(['#har-fill-1', '#har-fill-2', '#har-fill-3'], { attr: { y: 290, height: 0 } })
+        gsap.set('.har-card-plate, .har-card-mint', { attr: { y: 82, height: 208 } })
+        gsap.set('.har-card-inner', { y: -34 })
         gsap.set('.har-card-mint', { opacity: 1 })
         gsap.set('.har-card-medallion', { fill: '#FFFFFF', fillOpacity: 0.85 })
         gsap.set('.har-card-name', { fill: '#065F46' })
         gsap.set('.har-card-icon', { stroke: '#059669' })
-        gsap.set('#har-status-card', { opacity: 1, y: 0, x: 0, rotate: 0 })
-        gsap.set('#har-status-bg', { fill: '#DCFCE7', stroke: '#86EFAC' })
-        gsap.set(['#har-status-slot-0', '#har-status-slot-1', '#har-status-slot-2', '#har-status-slot-3'], { opacity: 0, y: -15 })
+        gsap.set('#har-status-card', { opacity: 1, y: 0, x: 0 })
+        gsap.set('#har-status-bg', { attr: { x: 78, width: 164 }, fill: '#DCFCE7', stroke: '#86EFAC' })
+        gsap.set('#har-status-clip-rect', { attr: { x: 79, width: 162 } })
+        gsap.set('#har-status-slot-task', { opacity: 0, y: -15 })
         gsap.set('#har-status-slot-ai', { opacity: 1, y: 0 })
+        gsap.set(['.har-burden-card', '#har-suction-glow'], { opacity: 0 })
         return
       }
 
@@ -492,121 +554,175 @@ export function ThreeGainsStage({ paused }: Props) {
       }, 12.9)
 
       // =============================================================
-      // CARD 3: 团队和谐度提升 (Harmonized 32px Top Pastel Pill + 3 Ultra-Clean Sculptural Tiles)
+      // CARD 3: 团队和谐度提升 (Auto-Fit Black「客户端Task」-> Enlarged Deep Blocks -> Auto-Fit「AI取代重复性工作」!)
       // =============================================================
-      const CARD_TOP = 82
-      const CARD_H = 208
-      const CARD_BOT = CARD_TOP + CARD_H // 290
-      const allHarmonySlots = ['#har-status-slot-0', '#har-status-slot-1', '#har-status-slot-2', '#har-status-slot-3', '#har-status-slot-ai']
+      const burdenPlan = buildRandomBurdenPlan()
+      const CARD_BOT = 290
+      const REST_TOP = 142
+      const REST_H = CARD_BOT - REST_TOP // 148
+      const LIB_TOP = 82
+      const LIB_H = CARD_BOT - LIB_TOP // 208
 
-      const setCardFill = (sel: string, pct: number, time: number, dur: number, fill?: string, ease = 'power2.out') => {
-        const h = (pct / 100) * CARD_H
-        const vars: gsap.TweenVars = { attr: { y: CARD_BOT - h, height: h }, duration: dur, ease }
-        if (fill) vars.fill = fill
-        tl.to(sel, vars, time)
-      }
+      // Dynamic snug pill widths (centered at x = 160)
+      const TASK_PILL = { x: 95, width: 130 }
+      const AI_PILL = { x: 78, width: 164 }
 
-      const rollHarmonyStatus = (fromSel: string | null, toSel: string, bg: string, stroke: string, at: number, sheen = false) => {
-        if (fromSel === null) {
-          tl.to('#har-status-card', { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, at)
-            .fromTo(toSel, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: 'power3.out' }, at + 0.04)
-        } else {
-          tl.to(fromSel, { y: -15, opacity: 0, duration: 0.24, ease: 'power2.out' }, at)
-            .fromTo(toSel, { y: 15, opacity: 0 }, { y: 0, opacity: 1, duration: 0.44, ease: 'power3.out' }, at + 0.14)
-            .to('#har-status-bg', { fill: bg, stroke, duration: 0.4, ease: 'power2.out' }, at + 0.08)
-        }
-        if (sheen) {
-          tl.fromTo(
-            '#har-ai-shimmer',
-            { x: -60, opacity: 0.65 },
-            { x: 260, opacity: 0, duration: 0.72, ease: 'power2.inOut' },
-            at + 0.12,
-          )
-        }
-      }
-
-      tl.set(['#har-card-1', '#har-card-2', '#har-card-3'], { x: 0, y: 0, opacity: 1, rotate: 0, transformOrigin: 'center center' }, 0)
-        .set(['#har-fill-1', '#har-fill-2', '#har-fill-3'], { attr: { y: CARD_BOT, height: 0 } }, 0)
-        .set('#har-fill-1', { fill: '#EA580C' }, 0)
-        .set('#har-fill-2', { fill: '#F97316' }, 0)
-        .set('#har-fill-3', { fill: '#FDBA74' }, 0)
+      // Initial clean slate state
+      tl.set(['#har-card-1', '#har-card-2', '#har-card-3'], { x: 0, y: 0, opacity: 1, rotate: 0, transformOrigin: 'center bottom' }, 0)
+        .set('.har-card-plate, .har-card-mint', { attr: { y: REST_TOP, height: REST_H } }, 0)
         .set('.har-card-plate', { fill: '#F1F5F9' }, 0)
         .set('.har-card-mint', { opacity: 0 }, 0)
+        .set('.har-card-inner', { y: 0 }, 0)
         .set('.har-card-medallion', { fill: '#E2E8F0', fillOpacity: 0.9 }, 0)
         .set('.har-card-name', { fill: '#0F172A' }, 0)
         .set('.har-card-icon', { stroke: '#334155' }, 0)
-        .set('#har-status-card', { opacity: 0, y: 5, x: 0, rotate: 0, svgOrigin: '160 28' }, 0)
-        .set('#har-status-bg', { fill: HARMONY_STATE_LIST[0].bg, stroke: HARMONY_STATE_LIST[0].stroke }, 0)
-        .set(allHarmonySlots, { y: 15, opacity: 0 }, 0)
-        .set('#har-ai-shimmer', { x: -60, opacity: 0 }, 0)
-        .set('#har-replace-spin', { rotation: 0, svgOrigin: '110 28' }, 0)
-        .set('#har-replace-spark', { scale: 1, svgOrigin: '110 28' }, 0)
+        .set('#har-status-card', { opacity: 0, y: -6, x: 0 }, 0)
+        .set('#har-status-bg', { attr: { x: TASK_PILL.x, width: TASK_PILL.width }, fill: '#0F172A', stroke: '#0F172A' }, 0)
+        .set('#har-status-clip-rect', { attr: { x: TASK_PILL.x + 1, width: TASK_PILL.width - 2 } }, 0)
+        .set('#har-status-slot-task', { y: 14, opacity: 0 }, 0)
+        .set('#har-status-slot-ai', { y: 15, opacity: 0 }, 0)
+        .set('#har-ai-shimmer', { x: 40, opacity: 0 }, 0)
+        .set('#har-suction-glow', { opacity: 0, scale: 0.85, svgOrigin: '160 48' }, 0)
+        .set('#har-replace-spin', { rotation: 0, svgOrigin: '105 27' }, 0)
+        .set('#har-replace-spark', { scale: 1, svgOrigin: '105 27' }, 0)
+        .set('.har-burden-card', { x: 160, y: 42, scale: 0.35, rotation: 0, opacity: 0 }, 0)
 
-      // Act 1 (0.2s -> 3.0s): 客户 Task 分摊 -> 分工不均
-      rollHarmonyStatus(null, '#har-status-slot-0', HARMONY_STATE_LIST[0].bg, HARMONY_STATE_LIST[0].stroke, 0.2)
-      setCardFill('#har-fill-1', 88, 0.5, 1.35, '#EA580C', 'power3.out')
-      setCardFill('#har-fill-2', 48, 0.62, 1.25, '#F97316', 'power3.out')
-      setCardFill('#har-fill-3', 20, 0.74, 1.15, '#FDBA74', 'power3.out')
+      // Act 1 (0.2s): Auto-fit obsidian-black「客户端Task」pill arrives cleanly at top
+      tl.to('#har-status-card', { opacity: 1, y: 0, duration: 0.42, ease: 'power3.out' }, 0.2)
+        .to('#har-status-slot-task', { y: 0, opacity: 1, duration: 0.42, ease: 'power3.out' }, 0.24)
 
-      tl.to('#har-card-1', { y: 15, rotate: -1.6, duration: 1.0, ease: 'power3.out' }, 0.75)
-        .to('#har-card-1 .har-card-name', { fill: '#FFFFFF', duration: 0.4 }, 1.05)
-        .to('#har-card-1 .har-card-icon', { stroke: '#FFFFFF', duration: 0.4 }, 1.15)
-        .to('#har-card-1 .har-card-medallion', { fill: '#FFFFFF', fillOpacity: 0.22, duration: 0.4 }, 1.15)
-        .to('#har-card-2', { y: 2, rotate: 0.8, duration: 0.92, ease: 'power3.out' }, 0.85)
-        .to('#har-card-2 .har-card-name', { fill: '#FFFFFF', duration: 0.4 }, 1.15)
-        .to('#har-card-3', { y: -12, rotate: 1.3, duration: 0.88, ease: 'power2.out' }, 0.95)
+      // Act 2 (0.65s .. 3.8s):「客户端Task」throws 6 enlarged deep blocks ([3, 2, 1]) onto 研发 / 质量 / Bex!
+      // Refined 3-step light-to-mid greyscale evenly interpolated between #F1F5F9 and #CBD5E1:
+      // Rest #F1F5F9 -> 1 burden #E5EBF2 -> 2 burdens #D8E0EB -> 3 burdens #CBD5E1
+      const STRESS_THEMES = [
+        { top: 156, innerY: 10, plate: '#E5EBF2', medallion: '#D5DEE9', medallionOp: 0.9, icon: '#334155', name: '#0F172A' },
+        { top: 168, innerY: 18, plate: '#D8E0EB', medallion: '#C4CFE0', medallionOp: 0.9, icon: '#1E293B', name: '#0F172A' },
+        { top: 180, innerY: 25, plate: '#CBD5E1', medallion: '#B6C3D5', medallionOp: 0.9, icon: '#0F172A', name: '#0F172A' },
+      ] as const
 
-      rollHarmonyStatus('#har-status-slot-0', '#har-status-slot-1', HARMONY_STATE_LIST[1].bg, HARMONY_STATE_LIST[1].stroke, 1.75)
-      tl.to('#har-card-1', { x: -2.4, duration: 0.08, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 1.95)
+      const dropTimes = [0.65, 1.18, 1.72, 2.26, 2.8, 3.34]
+      const deptStacks: [BurdenDropPlan[], BurdenDropPlan[], BurdenDropPlan[]] = [[], [], []]
 
-      // Act 2A (3.0s -> 4.95s): 信息不一致
-      rollHarmonyStatus('#har-status-slot-1', '#har-status-slot-2', HARMONY_STATE_LIST[2].bg, HARMONY_STATE_LIST[2].stroke, 3.0)
-      tl.to('#har-card-1', { x: -5.5, rotate: -2.8, duration: 0.22, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 3.1)
-        .to('#har-fill-1', { fill: '#DC2626', duration: 0.24, yoyo: true, repeat: 2 }, 3.15)
-        .to('#har-card-2', { x: 5.5, rotate: 2.6, duration: 0.22, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 3.32)
-        .to('#har-fill-2', { fill: '#F59E0B', duration: 0.24, yoyo: true, repeat: 2 }, 3.38)
-        .to('#har-card-3', { x: -4.5, rotate: -2.2, duration: 0.22, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 3.52)
-        .to('#har-card-3 .har-card-plate', { fill: '#E2E8F0', duration: 0.24, yoyo: true, repeat: 2 }, 3.55)
+      burdenPlan.forEach((item, stepIdx) => {
+        const tDrop = dropTimes[stepIdx]
+        const tHit = tDrop + 0.42
+        const theme = STRESS_THEMES[item.stackIndex]
+        const newTop = theme.top
+        const newH = CARD_BOT - newTop
+        const cardSel = `#har-burden-${item.cardIdx}`
+        const deptSel = `#har-card-${item.dept + 1}`
+        const plateSel = `${deptSel} .har-card-plate, ${deptSel} .har-card-mint`
+        const innerSel = `${deptSel} .har-card-inner`
+        const deptTilt = item.dept === 0 ? -1.4 : item.dept === 2 ? 1.4 : item.tilt > 0 ? 1.1 : -1.1
 
-      // Act 2B (4.95s -> 6.8s): 低价值 · 低成长消耗
-      rollHarmonyStatus('#har-status-slot-2', '#har-status-slot-3', HARMONY_STATE_LIST[3].bg, HARMONY_STATE_LIST[3].stroke, 4.95)
-      tl.to(['#har-fill-1', '#har-fill-2', '#har-fill-3'], { fill: '#94A3B8', duration: 0.65, ease: 'sine.inOut' }, 5.05)
-        .to('#har-card-1', { y: 18, rotate: 0, duration: 0.85, ease: 'power1.inOut' }, 5.05)
-        .to('#har-card-2', { y: 6, rotate: 0, duration: 0.85, ease: 'power1.inOut' }, 5.05)
-        .to('#har-card-3', { y: -6, rotate: 0, duration: 0.85, ease: 'power1.inOut' }, 5.05)
+        // Recompute exact stacked center Y for all blocks on this department after head squishes to newTop
+        const stack = deptStacks[item.dept]
+        stack.push(item)
+        const stackedYs: number[] = []
+        let cursorY = newTop + 3
+        stack.forEach((sItem, idxInStack) => {
+          const hh = BURDEN_CARDS[sItem.cardIdx].height / 2
+          const cy = idxInStack === 0 ? cursorY - hh : cursorY - hh + 5
+          stackedYs.push(cy)
+          cursorY = cy - hh
+        })
 
-      // Act 3 (6.8s -> 12.9s): Top pill smoothly morphs into soft emerald「AI取代重复性工作」& frees 3 clean tiles!
-      rollHarmonyStatus('#har-status-slot-3', '#har-status-slot-ai', '#DCFCE7', '#86EFAC', 6.8, true)
-      tl.to('#har-replace-spin', { rotation: 360, duration: 2.4, ease: 'power1.inOut' }, 7.0)
-        .to('#har-replace-spark', { scale: 1.24, duration: 0.55, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 7.1)
-        .to(['#har-fill-1', '#har-fill-2', '#har-fill-3'], {
-          attr: { y: CARD_BOT, height: 0 },
-          duration: 0.85,
-          ease: 'power3.inOut',
-        }, 7.15)
+        // Move already-landed blocks on this department downward as the department tile squishes further
+        for (let k = 0; k < stack.length - 1; k++) {
+          tl.to(`#har-burden-${stack[k].cardIdx}`, { y: stackedYs[k], duration: 0.26, ease: 'power2.out' }, tHit)
+        }
+
+        const landY = stackedYs[stackedYs.length - 1]
+
+        // Subtle downward ejection pulse on black「客户端Task」pill
+        tl.to('#har-status-card', { y: 2.2, duration: 0.09, ease: 'power2.out' }, tDrop)
+          .to('#har-status-card', { y: 0, duration: 0.2, ease: 'power2.out' }, tDrop + 0.09)
+
+        // Enlarged block launches from beneath「客户端Task」and drops with gravity onto department head
+        tl.fromTo(
+          cardSel,
+          { x: 160, y: 42, scale: 0.35, rotation: randRange(-14, 14), opacity: 0 },
+          { x: item.landX, y: landY, scale: 1, rotation: item.tilt, opacity: 1, duration: 0.42, ease: 'power2.in' },
+          tDrop,
+        )
+          .to(cardSel, { y: landY + 3.5, duration: 0.08, ease: 'power1.out' }, tHit)
+          .to(cardSel, { y: landY, duration: 0.18, ease: 'power2.out' }, tHit + 0.08)
+
+        // Department tile compresses + shifts clearly in stress color (peach -> orange -> crimson-rose!)
+        tl.to(plateSel, { attr: { y: newTop, height: newH }, duration: 0.3, ease: 'power2.out' }, tHit)
+          .to(`${deptSel} .har-card-plate`, { fill: theme.plate, duration: 0.32, ease: 'power2.out' }, tHit)
+          .to(`${deptSel} .har-card-medallion`, { fill: theme.medallion, fillOpacity: theme.medallionOp, duration: 0.32 }, tHit)
+          .to(`${deptSel} .har-card-icon`, { stroke: theme.icon, duration: 0.32 }, tHit)
+          .to(`${deptSel} .har-card-name`, { fill: theme.name, duration: 0.32 }, tHit)
+          .to(innerSel, { y: theme.innerY, duration: 0.3, ease: 'power2.out' }, tHit)
+          .to(deptSel, { rotate: deptTilt * (item.stackIndex + 1) * 0.68, duration: 0.26, ease: 'power2.out' }, tHit)
+      })
+
+      // Subtle stressed micro-sway while burdens pile heavily (4.25s .. 5.6s)
+      tl.to('.har-burden-card', { y: '+=2', duration: 0.65, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 4.25)
+
+      // Act 3 (5.85s): Dynamic-Island Auto-Width Morph from black「客户端Task」(130px) -> emerald「AI取代重复性工作」(164px)!
+      tl.to('#har-status-slot-task', { y: -15, opacity: 0, duration: 0.24, ease: 'power2.out' }, 5.85)
+        .fromTo('#har-status-slot-ai', { y: 15, opacity: 0 }, { y: 0, opacity: 1, duration: 0.44, ease: 'power3.out' }, 5.99)
+        .to(
+          '#har-status-bg',
+          { attr: { x: AI_PILL.x, width: AI_PILL.width }, fill: '#DCFCE7', stroke: '#86EFAC', duration: 0.44, ease: 'power3.out' },
+          5.9,
+        )
+        .to('#har-status-clip-rect', { attr: { x: AI_PILL.x + 1, width: AI_PILL.width - 2 }, duration: 0.44, ease: 'power3.out' }, 5.9)
+        .fromTo('#har-ai-shimmer', { x: 40, opacity: 0.65 }, { x: 260, opacity: 0, duration: 0.72, ease: 'power2.inOut' }, 6.0)
+        .to('#har-replace-spin', { rotation: 360, duration: 2.5, ease: 'power1.inOut' }, 6.05)
+        .to('#har-replace-spark', { scale: 1.24, duration: 0.52, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 6.1)
+        // Soft emerald magnetic aura blooms under the AI pill during suction
+        .to('#har-suction-glow', { opacity: 0.78, scale: 1.06, duration: 0.45, ease: 'power2.out' }, 6.05)
+        .to('#har-suction-glow', { opacity: 0, scale: 0.9, duration: 0.55, ease: 'power2.in' }, 7.45)
+
+      // Phase 3A (6.16s): Zero-gravity lift + Phase 3B: Magnetic vortex suction straight into top AI pill!
+      burdenPlan.forEach((item, idx) => {
+        const cardSel = `#har-burden-${item.cardIdx}`
+        const tLift = 6.16 + idx * 0.04
+        const tSuck = 6.45 + idx * 0.085
+
+        tl.to(cardSel, { y: '-=10', rotation: item.tilt + (item.tilt > 0 ? 4 : -4), duration: 0.26, ease: 'power2.out' }, tLift)
+          .to(
+            cardSel,
+            {
+              x: 160,
+              y: 27,
+              scale: 0.12,
+              rotation: item.landX < 160 ? 32 : -32,
+              opacity: 0,
+              duration: 0.56,
+              ease: 'power3.in',
+            },
+            tSuck,
+          )
+          .to('#har-status-bg', { stroke: '#34D399', duration: 0.12, ease: 'power2.out' }, tSuck + 0.44)
+          .to('#har-status-bg', { stroke: '#86EFAC', duration: 0.28, ease: 'power2.out' }, tSuck + 0.56)
+      })
+
+      // Act 4 (7.1s .. 12.9s): Elastic Spring-Back Liberation -> 3 tall mint tiles aligned in calm harmony!
+      tl.to('.har-card-plate, .har-card-mint', { attr: { y: LIB_TOP, height: LIB_H }, duration: 0.82, ease: 'back.out(1.35)' }, 7.1)
+        .to('.har-card-inner', { y: -34, duration: 0.82, ease: 'back.out(1.35)' }, 7.1)
+        .to(['#har-card-1', '#har-card-2', '#har-card-3'], { rotate: 0, x: 0, y: 0, duration: 0.72, ease: 'power3.out' }, 7.05)
+        .to('.har-card-mint', { opacity: 1, duration: 0.62, ease: 'power2.out' }, 7.2)
+        .to('.har-card-medallion', { fill: '#FFFFFF', fillOpacity: 0.85, duration: 0.55 }, 7.2)
+        .to('.har-card-name', { fill: '#065F46', duration: 0.5 }, 7.2)
+        .to('.har-card-icon', { stroke: '#059669', duration: 0.5 }, 7.2)
+        .fromTo('#har-ai-shimmer', { x: 40, opacity: 0.55 }, { x: 260, opacity: 0, duration: 0.75, ease: 'power2.inOut' }, 7.45)
         .to(['#har-card-1', '#har-card-2', '#har-card-3'], {
-          x: 0,
-          y: 0,
-          rotate: 0,
-          duration: 0.95,
-          ease: 'power3.out',
-        }, 7.35)
-        .to('.har-card-mint', { opacity: 1, duration: 0.65, ease: 'power2.out' }, 7.45)
-        .to('.har-card-medallion', { fill: '#FFFFFF', fillOpacity: 0.85, duration: 0.6 }, 7.45)
-        .to('.har-card-name', { fill: '#065F46', duration: 0.5 }, 7.45)
-        .to('.har-card-icon', { stroke: '#059669', duration: 0.5 }, 7.45)
-        // Subtle calm synchronous breath in liberated state
-        .to(['#har-card-1', '#har-card-2', '#har-card-3'], {
-          y: -6,
+          y: -5,
           duration: 1.0,
           yoyo: true,
           repeat: 1,
           ease: 'sine.inOut',
         }, 8.85)
 
-      // Silky Reset
+      // Silky Synchronized Reset (12.9s -> 13.7s)
       tl.to('#har-status-card', { opacity: 0, duration: 0.4 }, 12.9)
-        .to(['#har-card-1', '#har-card-2', '#har-card-3'], { y: 0, duration: 0.55, ease: 'power2.inOut' }, 13.0)
+        .to('.har-card-plate, .har-card-mint', { attr: { y: REST_TOP, height: REST_H }, duration: 0.58, ease: 'power2.inOut' }, 13.0)
+        .to('.har-card-inner', { y: 0, duration: 0.58, ease: 'power2.inOut' }, 13.0)
+        .to('.har-card-plate', { fill: '#F1F5F9', duration: 0.55 }, 13.0)
         .to('.har-card-mint', { opacity: 0, duration: 0.55 }, 13.0)
         .to('.har-card-medallion', { fill: '#E2E8F0', fillOpacity: 0.9, duration: 0.55 }, 13.0)
         .to('.har-card-name', { fill: '#0F172A', duration: 0.55 }, 13.0)
@@ -714,14 +830,14 @@ export function ThreeGainsStage({ paused }: Props) {
                 </text>
               </g>
 
-              {/* Prominent AI Agent Completion Icon Card */}
+              {/* Prominent AI Agent Completion Icon Card (enlarged unified 34px top row y=10..44) */}
               <g id="eff-ai-badge">
-                <rect x="150" y="12" width="162" height="32" rx="16" fill="#EAF1FE" stroke="#BFDBFE" strokeWidth="1.2" />
+                <rect x="140" y="10" width="174" height="34" rx="17" fill="#EAF1FE" stroke="#BFDBFE" strokeWidth="1.2" />
                 <path
-                  d="M168.5 21.5L163 29h4.3l-.9 5.5L172 27h-4.3l.8-5.5Z"
+                  d="M159.5 20L153.5 28.2h4.6l-1 6L163.2 26h-4.6l.9-6Z"
                   fill="#2563EB"
                 />
-                <text x="177" y="32" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="10.6" fontWeight="800" fill="#1D4ED8">
+                <text x="169" y="31.5" textRendering="geometricPrecision" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="11.4" fontWeight="800" fill="#1D4ED8">
                   16小时完工 · 领先20+天
                 </text>
               </g>
@@ -772,7 +888,7 @@ export function ThreeGainsStage({ paused }: Props) {
             >
               <defs>
                 <clipPath id="accPillClip">
-                  <rect x="9" y="13" width="142" height="30" rx="15" />
+                  <rect x="5" y="11" width="149" height="32" rx="16" />
                 </clipPath>
                 <linearGradient id="accSheenGrad" x1="0" y1="0" x2="1" y2="0">
                   <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
@@ -781,23 +897,23 @@ export function ThreeGainsStage({ paused }: Props) {
                 </linearGradient>
               </defs>
 
-              {/* Top-left live 1-shot-1-cause butter-smooth clipped vertical roll */}
+              {/* Top-left live 1-shot-1-cause butter-smooth clipped vertical roll (enlarged 34px top row y=10..44) */}
               <g id="acc-eng-pill">
-                <rect id="acc-eng-pill-bg" x="8" y="12" width="144" height="32" rx="16" fill="#FFF7ED" stroke="#FED7AA" strokeWidth="1.2" />
+                <rect id="acc-eng-pill-bg" x="4" y="10" width="151" height="34" rx="17" fill="#FFF7ED" stroke="#FED7AA" strokeWidth="1.2" />
                 <g clipPath="url(#accPillClip)">
                   <polygon
                     id="acc-pill-sheen"
-                    points="0,12 42,12 30,44 -12,44"
+                    points="0,10 44,10 32,44 -12,44"
                     fill="url(#accSheenGrad)"
                   />
                   {ACC_CAUSES.map((cause, idx) => (
                     <g key={cause.key} id={`acc-cause-slot-${idx}`}>
                       <g className="acc-slot-icon">
-                        <AccCauseIcon kind={cause.key} x={cause.iconX} y={21} />
+                        <AccCauseIcon kind={cause.key} x={cause.iconX} y={20} />
                       </g>
                       <text
                         x={cause.textX}
-                        y="32"
+                        y="31.5"
                         textRendering="geometricPrecision"
                         fontFamily="Inter, Noto Sans SC, sans-serif"
                         fontSize={cause.fontSize}
@@ -811,14 +927,14 @@ export function ThreeGainsStage({ paused }: Props) {
                 </g>
               </g>
 
-              {/* Top-right AI Agent 100% 精准执行 icon card */}
+              {/* Top-right AI Agent 100% 精准执行 icon card (enlarged 34px top row y=10..44) */}
               <g id="acc-ai-pill">
-                <rect id="acc-ai-pill-bg" x="168" y="12" width="144" height="32" rx="16" fill="#EAF1FE" stroke="#BFDBFE" strokeWidth="1.2" />
-                <g transform="translate(192, 21)" stroke="#1D4ED8" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none">
-                  <circle cx="7" cy="7" r="5.6" />
-                  <path d="M4.6 7.1l1.7 1.7 3.2-3.4" />
+                <rect id="acc-ai-pill-bg" x="165" y="10" width="151" height="34" rx="17" fill="#EAF1FE" stroke="#BFDBFE" strokeWidth="1.2" />
+                <g transform="translate(188, 20)" stroke="#1D4ED8" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" fill="none">
+                  <circle cx="7" cy="7" r="5.8" />
+                  <path d="M4.5 7.1l1.8 1.8 3.3-3.5" />
                 </g>
-                <text x="211" y="32" textRendering="geometricPrecision" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="11" fontWeight="800" fill="#1D4ED8">
+                <text x="208" y="31.5" textRendering="geometricPrecision" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="12" fontWeight="800" fill="#1D4ED8">
                   100% 精准执行
                 </text>
               </g>
@@ -941,7 +1057,7 @@ export function ThreeGainsStage({ paused }: Props) {
         </article>
 
         {/* =========================================================
-            CARD 3: 团队和谐度提升 (Harmonized 32px Top Pastel Pill + 3 Ultra-Clean Sculptural Tiles)
+            CARD 3: 团队和谐度提升 (Black「客户端Task」-> Random Stacking Burdens -> AI Suction -> Elastic Liberation!)
            ========================================================= */}
         <article className="gain-card gain-card--emerald">
           <header className="gain-card__head">
@@ -954,20 +1070,11 @@ export function ThreeGainsStage({ paused }: Props) {
               viewBox="0 0 320 316"
               fill="none"
               role="img"
-              aria-label="团队和谐度提升极简大卡片编排：顶部柔和状态胶囊依次演绎客户Task分摊、分工不均、信息不一致与低价值消耗，随后平滑切换为浅翡翠绿AI取代重复性工作，研发、质量、Bex三张高挑部门卡片齐平焕绿"
+              aria-label="团队和谐度提升动态演绎：顶部黑底白字客户端Task卡片向下随机抛出分工不均、信息不对齐、低价值工作、无成长、客户端反复投诉、耗费时间精力六张深色负载块砸堆在研发、质量、Bex三个部门头顶并触发明显受压变色，随后顶部平滑展开切换为AI取代重复性工作并吸走全部负担，三部门弹性回弹齐平焕绿"
             >
               <defs>
                 <clipPath id="harStatusClip">
-                  <rect x="43" y="13" width="234" height="30" rx="15" />
-                </clipPath>
-                <clipPath id="harClip1">
-                  <rect x="8" y="82" width="94" height="208" rx="22" />
-                </clipPath>
-                <clipPath id="harClip2">
-                  <rect x="113" y="82" width="94" height="208" rx="22" />
-                </clipPath>
-                <clipPath id="harClip3">
-                  <rect x="218" y="82" width="94" height="208" rx="22" />
+                  <rect id="har-status-clip-rect" x="96" y="11" width="128" height="32" rx="16" />
                 </clipPath>
                 <linearGradient id="harMintGrad" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#DDFCEB" />
@@ -979,62 +1086,220 @@ export function ThreeGainsStage({ paused }: Props) {
                   <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.82" />
                   <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
                 </linearGradient>
+                <radialGradient id="harSuctionGrad" cx="50%" cy="20%" r="65%">
+                  <stop offset="0%" stopColor="#34D399" stopOpacity="0.34" />
+                  <stop offset="65%" stopColor="#A7F3D0" stopOpacity="0.12" />
+                  <stop offset="100%" stopColor="#ECFDF5" stopOpacity="0" />
+                </radialGradient>
+                {BURDEN_CARDS.map((card) => (
+                  <linearGradient key={card.gradId} id={card.gradId} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor={card.topColor} />
+                    <stop offset="100%" stopColor={card.botColor} />
+                  </linearGradient>
+                ))}
+                <filter id="harBurdenShadow" x="-18%" y="-25%" width="136%" height="168%">
+                  <feDropShadow dx="0" dy="3.5" stdDeviation="4" floodColor="#0F172A" floodOpacity="0.18" />
+                </filter>
               </defs>
 
-              {/* Top Unified 32px Soft Pastel Status/Outcome Pill (exact y=12..44 match with Card 1 & Card 2!) */}
+              {/* Soft emerald magnetic suction halo directly below top pill during vacuum phase */}
+              <ellipse id="har-suction-glow" cx="160" cy="56" rx="82" ry="26" fill="url(#harSuctionGrad)" opacity="0" />
+
+              {/* 3 Sculptural Medallion Department Tiles (compress under heavy blocks -> rebound to 94×208 mint harmony!) */}
+              {/* Tile 1: 研发 */}
+              <g id="har-card-1">
+                <rect className="har-card-plate" x="8" y="142" width="94" height="148" rx="22" fill="#F1F5F9" />
+                <rect className="har-card-mint" x="8" y="142" width="94" height="148" rx="22" fill="url(#harMintGrad)" opacity="0" />
+                <g className="har-card-inner">
+                  <circle className="har-card-medallion" cx="55" cy="192" r="21" fill="#E2E8F0" fillOpacity="0.9" />
+                  <g
+                    className="har-card-icon"
+                    transform="translate(43, 180)"
+                    stroke="#334155"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                  >
+                    <path d="M8.5 7L4 12l4.5 5" />
+                    <path d="M15.5 7L20 12l-4.5 5" />
+                    <path d="M13.5 5.5L10.5 18.5" />
+                  </g>
+                  <text className="har-card-name" x="55" y="244" textAnchor="middle" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="17" fontWeight="800" fill="#0F172A">
+                    研发
+                  </text>
+                </g>
+              </g>
+
+              {/* Tile 2: 质量 */}
+              <g id="har-card-2">
+                <rect className="har-card-plate" x="113" y="142" width="94" height="148" rx="22" fill="#F1F5F9" />
+                <rect className="har-card-mint" x="113" y="142" width="94" height="148" rx="22" fill="url(#harMintGrad)" opacity="0" />
+                <g className="har-card-inner">
+                  <circle className="har-card-medallion" cx="160" cy="192" r="21" fill="#E2E8F0" fillOpacity="0.9" />
+                  <g
+                    className="har-card-icon"
+                    transform="translate(148, 180)"
+                    stroke="#334155"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                  >
+                    <path d="M12 3.5l7 3v5.2c0 4.3-2.9 7.5-7 8.8-4.1-1.3-7-4.5-7-8.8V6.5l7-3Z" />
+                    <path d="M9 12l2.1 2.1L15.2 10" />
+                  </g>
+                  <text className="har-card-name" x="160" y="244" textAnchor="middle" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="17" fontWeight="800" fill="#0F172A">
+                    质量
+                  </text>
+                </g>
+              </g>
+
+              {/* Tile 3: Bex */}
+              <g id="har-card-3">
+                <rect className="har-card-plate" x="218" y="142" width="94" height="148" rx="22" fill="#F1F5F9" />
+                <rect className="har-card-mint" x="218" y="142" width="94" height="148" rx="22" fill="url(#harMintGrad)" opacity="0" />
+                <g className="har-card-inner">
+                  <circle className="har-card-medallion" cx="265" cy="192" r="21" fill="#E2E8F0" fillOpacity="0.9" />
+                  <g
+                    className="har-card-icon"
+                    transform="translate(253, 180)"
+                    stroke="#334155"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                  >
+                    <circle cx="12" cy="5.8" r="2.3" />
+                    <circle cx="6.2" cy="17.2" r="2.3" />
+                    <circle cx="17.8" cy="17.2" r="2.3" />
+                    <path d="M10.8 7.9L7.4 15M13.2 7.9l3.4 7.1M8.6 17.2h6.8" />
+                  </g>
+                  <text className="har-card-name" x="265" y="244" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="17" fontWeight="800" fill="#0F172A">
+                    Bex
+                  </text>
+                </g>
+              </g>
+
+              {/* 4 Enlarged Deep Rounded-Square & Rounded-Rectangle Burden Blocks (centered at 0,0!) */}
+              {BURDEN_CARDS.map((card) => (
+                <g
+                  key={card.id}
+                  id={`har-burden-${card.id}`}
+                  className="har-burden-card"
+                  filter="url(#harBurdenShadow)"
+                >
+                  <rect
+                    x={-card.width / 2}
+                    y={-card.height / 2}
+                    width={card.width}
+                    height={card.height}
+                    rx={card.rx}
+                    fill={`url(#${card.gradId})`}
+                    stroke={card.stroke}
+                    strokeWidth="1"
+                  />
+                  {card.lines.length === 1 ? (
+                    <text
+                      x="0"
+                      y="4.2"
+                      textAnchor="middle"
+                      textRendering="geometricPrecision"
+                      fontFamily="Inter, Noto Sans SC, sans-serif"
+                      fontSize={card.fontSize}
+                      fontWeight="800"
+                      fill="#FFFFFF"
+                    >
+                      {card.lines[0]}
+                    </text>
+                  ) : (
+                    <>
+                      <text
+                        x="0"
+                        y="-3.5"
+                        textAnchor="middle"
+                        textRendering="geometricPrecision"
+                        fontFamily="Inter, Noto Sans SC, sans-serif"
+                        fontSize={card.fontSize}
+                        fontWeight="800"
+                        fill="#FFFFFF"
+                      >
+                        {card.lines[0]}
+                      </text>
+                      <text
+                        x="0"
+                        y="12.5"
+                        textAnchor="middle"
+                        textRendering="geometricPrecision"
+                        fontFamily="Inter, Noto Sans SC, sans-serif"
+                        fontSize={card.fontSize}
+                        fontWeight="800"
+                        fill="#FFFFFF"
+                      >
+                        {card.lines[1]}
+                      </text>
+                    </>
+                  )}
+                </g>
+              ))}
+
+              {/* Top Auto-Fit Width 34px Pill (y=10..44, morphs smoothly from 130px black「客户端Task」-> 164px emerald「AI取代重复性工作」!) */}
               <g id="har-status-card">
                 <rect
                   id="har-status-bg"
-                  x="42"
-                  y="12"
-                  width="236"
-                  height="32"
-                  rx="16"
-                  fill="#F1F5F9"
-                  stroke="#CBD5E1"
+                  x="95"
+                  y="10"
+                  width="130"
+                  height="34"
+                  rx="17"
+                  fill="#0F172A"
+                  stroke="#0F172A"
                   strokeWidth="1.2"
                 />
                 <g clipPath="url(#harStatusClip)">
                   <polygon
                     id="har-ai-shimmer"
-                    points="0,12 46,12 34,44 -12,44"
+                    points="0,10 46,10 34,44 -12,44"
                     fill="url(#harShimmerGrad)"
                   />
-                  {HARMONY_STATE_LIST.map((st, idx) => (
-                    <g key={st.key} id={`har-status-slot-${idx}`}>
-                      <HarmonyStateIcon kind={st.key} cx={st.iconCx} cy={28} color={st.fg} />
-                      <text
-                        x={st.textX}
-                        y="32"
-                        textRendering="geometricPrecision"
-                        fontFamily="Inter, Noto Sans SC, sans-serif"
-                        fontSize="11.5"
-                        fontWeight="800"
-                        fill={st.fg}
-                      >
-                        {st.text}
-                      </text>
+                  {/* Act 1-2 Slot: Snug Auto-Fit Obsidian-Black「客户端Task」 */}
+                  <g id="har-status-slot-task">
+                    <g transform="translate(112, 20)" stroke="#FFFFFF" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" fill="none">
+                      <rect x="1.8" y="1.8" width="10.4" height="10.4" rx="2.2" />
+                      <path d="M4.6 5.4h4.8M4.6 8.4h3.2" />
                     </g>
-                  ))}
-                  {/* Act 3 Conclusion Slot:「AI取代重复性工作」in exact same refined pastel pill scale */}
+                    <text
+                      x="133"
+                      y="31.5"
+                      textRendering="geometricPrecision"
+                      fontFamily="Inter, Noto Sans SC, sans-serif"
+                      fontSize="12.4"
+                      fontWeight="800"
+                      fill="#FFFFFF"
+                    >
+                      客户端Task
+                    </text>
+                  </g>
+
+                  {/* Act 3-4 Slot: Snug Auto-Fit Pastel Emerald「AI取代重复性工作」 */}
                   <g id="har-status-slot-ai">
-                    <g id="har-replace-spin" stroke="#059669" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none">
-                      <path d="M116.4 25.4A7 7 0 0 0 104.5 23.8" />
-                      <path d="M116.9 22.5v3h-3" />
-                      <path d="M103.6 30.6A7 7 0 0 0 115.5 32.2" />
-                      <path d="M103.1 33.5v-3h3" />
+                    <g id="har-replace-spin" stroke="#059669" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" fill="none">
+                      <path d="M111.6 24.4A7.2 7.2 0 0 0 99.4 22.8" />
+                      <path d="M112.1 21.4v3.1h-3.1" />
+                      <path d="M98.4 29.6A7.2 7.2 0 0 0 110.6 31.2" />
+                      <path d="M97.9 32.6v-3.1h3.1" />
                     </g>
                     <path
                       id="har-replace-spark"
-                      d="M110 24.4l.95 2.65 2.65.95-2.65.95-.95 2.65-.95-2.65-2.65-.95 2.65-.95.95-2.65Z"
+                      d="M105 23.3l.98 2.72 2.72.98-2.72.98-.98 2.72-.98-2.72-2.72-.98 2.72-.98.98-2.72Z"
                       fill="#059669"
                     />
                     <text
-                      x="124"
-                      y="32"
+                      x="120"
+                      y="31.5"
                       textRendering="geometricPrecision"
                       fontFamily="Inter, Noto Sans SC, sans-serif"
-                      fontSize="11.5"
+                      fontSize="12.4"
                       fontWeight="800"
                       fill="#047857"
                     >
@@ -1042,85 +1307,6 @@ export function ThreeGainsStage({ paused }: Props) {
                     </text>
                   </g>
                 </g>
-              </g>
-
-              {/* 3 Ultra-Clean Sculptural Medallion Department Tiles (94×208 each · y = 82..290 · NO dots, NO dashes!) */}
-              {/* Tall Tile 1: 研发 */}
-              <g id="har-card-1">
-                <rect className="har-card-plate" x="8" y="82" width="94" height="208" rx="22" fill="#F1F5F9" />
-                <rect className="har-card-mint" x="8" y="82" width="94" height="208" rx="22" fill="url(#harMintGrad)" opacity="0" />
-                <g clipPath="url(#harClip1)">
-                  <rect id="har-fill-1" x="8" y="290" width="94" height="0" fill="#EA580C" />
-                </g>
-                <circle className="har-card-medallion" cx="55" cy="156" r="22" fill="#E2E8F0" fillOpacity="0.9" />
-                <g
-                  className="har-card-icon"
-                  transform="translate(43, 144)"
-                  stroke="#334155"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
-                >
-                  <path d="M8.5 7L4 12l4.5 5" />
-                  <path d="M15.5 7L20 12l-4.5 5" />
-                  <path d="M13.5 5.5L10.5 18.5" />
-                </g>
-                <text className="har-card-name" x="55" y="216" textAnchor="middle" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="17.5" fontWeight="800" fill="#0F172A">
-                  研发
-                </text>
-              </g>
-
-              {/* Tall Tile 2: 质量 */}
-              <g id="har-card-2">
-                <rect className="har-card-plate" x="113" y="82" width="94" height="208" rx="22" fill="#F1F5F9" />
-                <rect className="har-card-mint" x="113" y="82" width="94" height="208" rx="22" fill="url(#harMintGrad)" opacity="0" />
-                <g clipPath="url(#harClip2)">
-                  <rect id="har-fill-2" x="113" y="290" width="94" height="0" fill="#F97316" />
-                </g>
-                <circle className="har-card-medallion" cx="160" cy="156" r="22" fill="#E2E8F0" fillOpacity="0.9" />
-                <g
-                  className="har-card-icon"
-                  transform="translate(148, 144)"
-                  stroke="#334155"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
-                >
-                  <path d="M12 3.5l7 3v5.2c0 4.3-2.9 7.5-7 8.8-4.1-1.3-7-4.5-7-8.8V6.5l7-3Z" />
-                  <path d="M9 12l2.1 2.1L15.2 10" />
-                </g>
-                <text className="har-card-name" x="160" y="216" textAnchor="middle" fontFamily="Inter, Noto Sans SC, sans-serif" fontSize="17.5" fontWeight="800" fill="#0F172A">
-                  质量
-                </text>
-              </g>
-
-              {/* Tall Tile 3: Bex */}
-              <g id="har-card-3">
-                <rect className="har-card-plate" x="218" y="82" width="94" height="208" rx="22" fill="#F1F5F9" />
-                <rect className="har-card-mint" x="218" y="82" width="94" height="208" rx="22" fill="url(#harMintGrad)" opacity="0" />
-                <g clipPath="url(#harClip3)">
-                  <rect id="har-fill-3" x="218" y="290" width="94" height="0" fill="#FDBA74" />
-                </g>
-                <circle className="har-card-medallion" cx="265" cy="156" r="22" fill="#E2E8F0" fillOpacity="0.9" />
-                <g
-                  className="har-card-icon"
-                  transform="translate(253, 144)"
-                  stroke="#334155"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
-                >
-                  <circle cx="12" cy="5.8" r="2.3" />
-                  <circle cx="6.2" cy="17.2" r="2.3" />
-                  <circle cx="17.8" cy="17.2" r="2.3" />
-                  <path d="M10.8 7.9L7.4 15M13.2 7.9l3.4 7.1M8.6 17.2h6.8" />
-                </g>
-                <text className="har-card-name" x="265" y="216" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="17.5" fontWeight="800" fill="#0F172A">
-                  Bex
-                </text>
               </g>
             </svg>
           </div>
