@@ -94,9 +94,6 @@ export function PipelineFlowCard({ onSpotlight }: CardProps) {
         <div className="bento-card__head">
           <h3 className="bento-card__title">自动化数据流转管线</h3>
         </div>
-        <p className="bento-card__desc">
-          一次提取同时驱动交付包制作、Playwright 网页填报与多级目录归类。
-        </p>
       </div>
     </article>
   )

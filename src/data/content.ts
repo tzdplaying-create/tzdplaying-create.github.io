@@ -55,9 +55,9 @@ export const PROFILE = {
     eyebrow: 'CONTEXT ENGINEER · AI WORKFLOW ARCHITECT',
     headlineLine1: '把行业经验，',
     headlineLine2Prefix: '变成可复用的',
-    headlineLine2Accent: 'AI 资产。',
-    description: '专注 Context Engineering 与本地优先自动化——让复杂业务自己运转，把注意力还给人。',
-    primaryCta: '观看动态演示',
+    headlineLine2Accent: '数字资产。',
+    description: 'Context Engineering & Life Harness',
+    primaryCta: '查看落地演示',
     secondaryCta: '咨询与合作',
   },
   contact: {

@@ -79,9 +79,6 @@ export function InfoExtractCard({ onSpotlight }: CardProps) {
         <div className="bento-card__head">
           <h3 className="bento-card__title">信息识别与精准抓取</h3>
         </div>
-        <p className="bento-card__desc">
-          结合领域术语表定位关键字段，自动框选抽取并保留原文溯源锚点。
-        </p>
       </div>
     </article>
   )

@@ -4,8 +4,8 @@ import { X } from 'lucide-react'
 import { PROFILE } from '../data/content'
 
 const NAV_ITEMS = [
-  { id: 'capabilities', label: '核心能力', href: '#capabilities' },
   { id: 'workflows', label: '全链路', href: '#workflows' },
+  { id: 'capabilities', label: '核心能力', href: '#capabilities' },
   { id: 'tools', label: '工程软件', href: '#tools' },
   { id: 'thinking', label: '四个判断', href: '#thinking' },
   { id: 'services', label: '合作方式', href: '#services' },

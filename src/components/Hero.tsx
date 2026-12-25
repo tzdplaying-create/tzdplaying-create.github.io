@@ -116,8 +116,8 @@ export function Hero({ ready }: HeroProps) {
             </p>
 
             <div className="hero__cta-row" data-hero-fade>
-              <a href="#capabilities" className="btn-primary">
-                <span>探索动态能力</span>
+              <a href="#workflows" className="btn-primary">
+                <span>{PROFILE.hero.primaryCta}</span>
                 <ArrowDownRight size={16} strokeWidth={2.2} />
               </a>
               <a href="#contact" className="btn-secondary">
@@ -125,10 +125,6 @@ export function Hero({ ready }: HeroProps) {
                 <ArrowUpRight size={16} strokeWidth={2.2} />
               </a>
             </div>
-
-            <p className="hero__quote-line" data-hero-fade>
-              “{PROFILE.bioQuote}”
-            </p>
           </div>
 
           <figure className="portrait-card" data-hero-plate>

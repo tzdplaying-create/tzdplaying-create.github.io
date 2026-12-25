@@ -18,9 +18,9 @@ export function BentoCapabilities() {
   return (
     <section className="section" id="capabilities">
       <div className="container">
-        <div className="section-head" data-reveal>
+        <div className="section-head" data-reveal style={{ marginBottom: 'clamp(18px, 2.4vw, 28px)' }}>
           <h2 className="section-head__title">
-            把复杂工程，拆成<span className="section-head__accent">可运转的模块</span>。
+            四项能力的<span className="section-head__accent">模块拆解</span>。
           </h2>
         </div>
 

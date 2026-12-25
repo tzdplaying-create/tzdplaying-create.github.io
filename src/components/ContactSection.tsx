@@ -97,6 +97,7 @@ export function ContactSection() {
 
         <footer className="site-footer">
           <div>© 2026 {PROFILE.name}</div>
+          <p className="site-footer__quote">“{PROFILE.bioQuote}”</p>
           <a href="#top" className="site-footer__top">
             <span>回到顶部</span>
             <ArrowUp size={14} strokeWidth={2.2} />

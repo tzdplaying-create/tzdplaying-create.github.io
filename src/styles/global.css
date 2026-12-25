@@ -415,7 +415,7 @@ blockquote {
 }
 
 .hero__title {
-  font-size: clamp(2.75rem, 5.2vw, 4.55rem);
+  font-size: clamp(1.75rem, 4.35vw, 4.15rem);
   font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.03em;
@@ -430,21 +430,22 @@ blockquote {
 
 .hero__line-inner {
   display: block;
+  white-space: nowrap;
 }
 
 .hero__title-accent {
   color: var(--accent);
   display: inline-block;
-  margin-left: 0.1em;
   white-space: nowrap;
 }
 
 .hero__lead {
   margin-top: 24px;
-  max-width: 540px;
+  max-width: 660px;
   font-size: clamp(1.05rem, 1.3vw, 1.18rem);
   line-height: 1.75;
   color: var(--ink-2);
+  text-wrap: pretty;
 }
 
 .hero__cta-row {
@@ -494,13 +495,6 @@ blockquote {
   transform: translateY(-2px);
 }
 
-.hero__quote-line {
-  margin-top: 38px;
-  font-size: 14px;
-  color: var(--muted);
-  font-style: italic;
-}
-
 /* Smooth Soft-Solid Portrait Mat */
 .portrait-card {
   width: 100%;
@@ -538,7 +532,7 @@ blockquote {
   transform: scale(1.03);
 }
 
-/* Seamless Rounded 4-Block Proof Strip (Alternating Soft Solid Tones) */
+/* Unified Pure-White 4-Block Proof Card (1px Subtle Vertical Dividers) */
 .metrics-strip {
   margin-top: clamp(44px, 5.5vw, 64px);
   border-radius: var(--radius-lg);
@@ -552,11 +546,10 @@ blockquote {
 .metric-cell {
   padding: 26px 28px;
   background: var(--surface);
-  transition: background-color 220ms ease;
 }
 
-.metric-cell:nth-child(even) {
-  background: var(--bg-subtle);
+.metric-cell + .metric-cell {
+  border-left: 1px solid var(--line);
 }
 
 .metric-cell__val {
@@ -1074,6 +1067,12 @@ blockquote {
   color: var(--muted);
 }
 
+.site-footer__quote {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
+}
+
 .site-footer__top {
   display: inline-flex;
   align-items: center;
@@ -1111,16 +1110,16 @@ blockquote {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .metric-cell + .metric-cell {
+    border-left: none;
+  }
+
   .metric-cell:nth-child(even) {
-    background: var(--bg-subtle);
+    border-left: 1px solid var(--line);
   }
 
-  .metric-cell:nth-child(3) {
-    background: var(--bg-subtle);
-  }
-
-  .metric-cell:nth-child(4) {
-    background: var(--surface);
+  .metric-cell:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
   }
 
   .services-grid,
@@ -1164,12 +1163,12 @@ blockquote {
     grid-template-columns: 1fr;
   }
 
-  .metric-cell:nth-child(odd) {
-    background: var(--surface);
+  .metric-cell:nth-child(even) {
+    border-left: none;
   }
 
-  .metric-cell:nth-child(even) {
-    background: var(--bg-subtle);
+  .metric-cell + .metric-cell {
+    border-top: 1px solid var(--line);
   }
 }
 

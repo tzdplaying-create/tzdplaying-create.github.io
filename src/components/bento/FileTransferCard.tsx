@@ -157,9 +157,6 @@ export function FileTransferCard({ onSpotlight }: CardProps) {
         <div className="bento-card__head">
           <h3 className="bento-card__title">文件传递与混合解析</h3>
         </div>
-        <p className="bento-card__desc">
-          多格式文档自动去重分流，经本地离线引擎扫描输出零串行结构化数据。
-        </p>
       </div>
     </article>
   )

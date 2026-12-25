@@ -107,8 +107,8 @@ export function App() {
 
       <main ref={mainRef}>
         <Hero ready />
-        <BentoCapabilities />
         <WorkflowShowcase />
+        <BentoCapabilities />
         <BuiltTools />
         <ThinkingSection />
         <ServicesSection />

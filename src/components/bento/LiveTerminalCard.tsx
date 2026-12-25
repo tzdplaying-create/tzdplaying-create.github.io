@@ -89,9 +89,6 @@ export function LiveTerminalCard({ onSpotlight, active = true }: CardProps) {
         <div className="bento-card__head">
           <h3 className="bento-card__title">实时读取与核验状态</h3>
         </div>
-        <p className="bento-card__desc">
-          每一步读取、识别与断言核验透明可见，缺失或冲突项绝不静默放行。
-        </p>
       </div>
     </article>
   )
