@@ -114,7 +114,6 @@ export function Navbar() {
       <header className={`site-nav${scrolled ? ' is-scrolled' : ''}`}>
         <div className="container site-nav__inner">
           <a href="#top" className="brand-mark" aria-label="TANG Theo 返回顶部">
-            <span className="brand-mark__dot" aria-hidden="true" />
             <span>{PROFILE.name}</span>
           </a>
 
@@ -132,7 +131,7 @@ export function Navbar() {
 
           <div className="nav-right">
             <a href="#contact" className="nav-pill-cta">
-              联系合作
+              联系合作 <span aria-hidden="true">↗</span>
             </a>
 
             <button

@@ -1,155 +1,21 @@
-import { useLayoutEffect, useRef } from 'react'
-import { gsap } from 'gsap'
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
-import { METRICS, PROFILE } from '../data/content'
+import { ArrowDown, ArrowDownRight } from 'lucide-react'
+import Flow from './Flow'
 
-interface HeroProps {
-  ready: boolean
-}
-
-export function Hero({ ready }: HeroProps) {
-  const heroRef = useRef<HTMLElement>(null)
-
-  useLayoutEffect(() => {
-    if (!ready) return
-    const root = heroRef.current
-    if (!root) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const ctx = gsap.context(() => {
-      const lines = root.querySelectorAll('.hero__line-inner')
-      const reveals = root.querySelectorAll('[data-hero-fade]')
-      const plate = root.querySelector('[data-hero-plate]')
-      const counters = root.querySelectorAll<HTMLElement>('[data-count-target]')
-
-      gsap.fromTo(
-        lines,
-        { yPercent: 108 },
-        {
-          yPercent: 0,
-          duration: 0.82,
-          stagger: 0.08,
-          ease: 'expo.out',
-          clearProps: 'transform',
-        },
-      )
-
-      gsap.fromTo(
-        reveals,
-        { y: 16, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.66,
-          stagger: 0.06,
-          delay: 0.1,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        },
-      )
-
-      if (plate) {
-        gsap.fromTo(
-          plate,
-          { y: 18, scale: 0.98, opacity: 0 },
-          {
-            y: 0,
-            scale: 1,
-            opacity: 1,
-            duration: 0.78,
-            delay: 0.08,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-          },
-        )
-      }
-
-      counters.forEach((el) => {
-        const raw = el.dataset.countTarget ?? ''
-        const match = raw.match(/^([\d,.]+)(.*)$/)
-        if (!match) return
-        const numeric = parseFloat(match[1].replace(/,/g, ''))
-        const suffix = match[2] || ''
-        const hasDecimal = match[1].includes('.')
-        const hasComma = match[1].includes(',')
-        const obj = { val: 0 }
-
-        gsap.to(obj, {
-          val: numeric,
-          duration: 1.2,
-          delay: 0.2,
-          ease: 'expo.out',
-          onUpdate: () => {
-            const formatted = hasDecimal
-              ? obj.val.toFixed(1)
-              : hasComma
-                ? Math.round(obj.val).toLocaleString('en-US')
-                : String(Math.round(obj.val))
-            el.textContent = `${formatted}${suffix}`
-          },
-        })
-      })
-    }, root)
-
-    return () => ctx.revert()
-  }, [ready])
-
+export function Hero() {
   return (
-    <section className="hero" id="top" ref={heroRef}>
-      <div className="container hero__content">
-        <div className="hero__grid">
-          <div className="hero__copy">
-            <h1 className="hero__title">
-              <span className="hero__line-mask">
-                <span className="hero__line-inner">{PROFILE.hero.headlineLine1}</span>
-              </span>
-              <span className="hero__line-mask">
-                <span className="hero__line-inner">
-                  {PROFILE.hero.headlineLine2Prefix}
-                  <span className="hero__title-accent">{PROFILE.hero.headlineLine2Accent}</span>
-                </span>
-              </span>
-            </h1>
-
-            <p className="hero__lead" data-hero-fade>
-              {PROFILE.hero.description}
-            </p>
-
-            <div className="hero__cta-row" data-hero-fade>
-              <a href="#workflows" className="btn-primary">
-                <span>{PROFILE.hero.primaryCta}</span>
-                <ArrowDownRight size={16} strokeWidth={2.2} />
-              </a>
-              <a href="#contact" className="btn-secondary">
-                <span>{PROFILE.hero.secondaryCta}</span>
-                <ArrowUpRight size={16} strokeWidth={2.2} />
-              </a>
-            </div>
-          </div>
-
-          <figure className="portrait-card" data-hero-plate>
-            <div className="portrait-card__frame">
-              <img
-                className="portrait-card__img"
-                src="/assets/portrait.jpg"
-                alt="TANG Theo"
-                loading="eager"
-              />
-            </div>
-          </figure>
-        </div>
-
-        <div className="metrics-strip" aria-label="核心量化结果" data-hero-fade>
-          {METRICS.map((item) => (
-            <div className="metric-cell" key={item.label}>
-              <div className="metric-cell__val">
-                <span data-count-target={item.value}>{item.value}</span>
-                {item.unit && <span className="metric-cell__unit">{item.unit}</span>}
-              </div>
-              <div className="metric-cell__label">{item.label}</div>
-            </div>
-          ))}
-        </div>
+    <section className="quiet quiet-flow" id="top">
+      <div className="quiet-art flow-art"><Flow/></div>
+      <div className="quiet-center">
+       <div className="quiet-copy">
+        <h1>重复的事，<br/>交给 <em>AI</em><i>。</i></h1>
+        <p>为制造业团队搭建 AI 工作流。<br/>从报告中提取数据，自动填表、归档。</p>
+        <a href="#workflows" className="quiet-act">查看实际案例<ArrowDownRight/></a>
+       </div>
+      </div>
+      <div className="quiet-foot">
+        <a className="quiet-down" href="#workflows" aria-label="下滑查看实际案例">
+          <ArrowDown aria-hidden="true" /><span>向下探索</span>
+        </a>
       </div>
     </section>
   )

@@ -40,7 +40,12 @@ export function App() {
       const el = document.querySelector<HTMLElement>(href)
       if (!el) return
       e.preventDefault()
-      lenis.scrollTo(el, { offset: -20 })
+      if (href === '#workflows' && target.closest('#top')) {
+        const position = document.getElementById('top')!.offsetHeight
+        lenis.scrollTo(Math.max(0, position - 104))
+      } else {
+        lenis.scrollTo(el, { offset: -20 })
+      }
     }
 
     document.addEventListener('click', onClickAnchor)
@@ -106,7 +111,7 @@ export function App() {
       <Navbar />
 
       <main ref={mainRef}>
-        <Hero ready />
+        <Hero />
         <WorkflowShowcase />
         <BentoCapabilities />
         <BuiltTools />
