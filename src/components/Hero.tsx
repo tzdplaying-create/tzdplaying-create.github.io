@@ -7,8 +7,8 @@ export function Hero() {
       <div className="quiet-art flow-art"><Flow/></div>
       <div className="quiet-center">
        <div className="quiet-copy">
-        <h1>重复的事，<br/>交给 <em>AI</em><i>。</i></h1>
-        <p>为制造业团队搭建 AI 工作流。<br/>从报告中提取数据，自动填表、归档。</p>
+        <h1>让复杂的工作，<br/>变得简单<i>。</i></h1>
+        <p>将知识、经验与工作方法，<br/>转化为可复用、可持续迭代的智能工具。</p>
         <a href="#workflows" className="quiet-act">查看实际案例<ArrowDownRight/></a>
        </div>
       </div>

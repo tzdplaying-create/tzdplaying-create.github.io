@@ -3,6 +3,8 @@ import { gsap } from 'gsap'
 import { X } from 'lucide-react'
 import { PROFILE } from '../data/content'
 
+const wordmark = new URL('../assets/tang-theo.svg', import.meta.url).href
+
 const NAV_ITEMS = [
   { id: 'workflows', label: '全链路', href: '#workflows' },
   { id: 'capabilities', label: '核心能力', href: '#capabilities' },
@@ -115,6 +117,7 @@ export function Navbar() {
         <div className="container site-nav__inner">
           <a href="#top" className="brand-mark" aria-label="TANG Theo 返回顶部">
             <span>{PROFILE.name}</span>
+            <img src={wordmark} alt="" />
           </a>
 
           <nav className="nav-links" aria-label="主导航">

@@ -3,7 +3,10 @@
 .site-nav{height:var(--nav-size);color:var(--print)}
 .site-nav.is-scrolled{--print:#101827;--sheet:#fff;--fine:#333944}
 .site-nav__inner{width:calc(100% - var(--edge)*2);max-width:1800px}
-.brand-mark{font:600 21px/1.1 'Inter','Segoe UI',sans-serif;letter-spacing:-1.05px;color:inherit;gap:10px}
+.brand-mark{position:relative;white-space:nowrap;font:600 21px/1.1 'Inter','Segoe UI',sans-serif;letter-spacing:-1.05px;color:inherit;gap:10px}
+/* Keep the original text width so the wordmark does not shift the navigation. */
+.brand-mark>span{opacity:0}
+.brand-mark>img{position:absolute;left:0;top:50%;transform:translateY(-50%);width:5.95em;height:auto;max-width:none}
 .nav-links a{color:var(--print);opacity:.84;font-size:14px;padding-inline:clamp(8px,1.12vw,24px);font-weight:450;transition:opacity .25s}
 .nav-links a:hover{opacity:1;color:inherit;background:transparent;text-decoration:underline;text-underline-offset:6px}
 .nav-pill-cta,.menu-trigger{color:inherit;font-weight:500;background:none;box-shadow:none}
@@ -31,7 +34,7 @@
 .quiet-act:hover svg{transform:translate(3px,3px)}
 .quiet-flow .quiet-center{justify-content:flex-start;text-align:left;padding-inline:2.65vw}
 .quiet-flow{background:linear-gradient(123deg,#fcfcfb 17%,#f6f8fc 68%,#f1f5fc)}
-.quiet-flow h1{font-size:clamp(64px,min(7.85vw,13.45vh),154px);line-height:1.11;font-weight:550}
+.quiet-flow h1{font-size:clamp(46px,min(6.05vw,13.45vh),154px);line-height:1.11;font-weight:550}
 .quiet-flow h1 em{font-family:'Arial',sans-serif;font-size:1.1em;font-weight:500;letter-spacing:-.075em}
 .quiet-flow h1 i{color:#144de5;margin-left:.06em}
 .quiet-flow .quiet-act{height:52px;padding:0 23px 0 26px;color:white;border-radius:50px;background:#171a21}
@@ -63,7 +66,7 @@
  .menu-trigger{font-size:14px}
  .quiet-art.flow-art{inset:41% -9% 3% -19%;mask-image:none}
  .quiet-flow .quiet-center{align-self:start;margin:clamp(18px,4.2svh,70px) auto 0;padding-left:1.5vw}
- .quiet-flow h1{font-size:clamp(48px,min(14.55vw,7.55svh),88px);line-height:1.12}
+ .quiet-flow h1{font-size:min(11.6vw,7.55svh,88px);line-height:1.12}
  .quiet p{font-size:clamp(14px,3.62vw,19px);margin-top:19px;line-height:1.8}
  .quiet-flow p{max-width:none;font-size:clamp(13px,3.57vw,19px)}
  .quiet-act{margin-top:22px;font-size:14px}
@@ -78,7 +81,7 @@
  .quiet-foot{bottom:14px}
  .quiet-flow .quiet-center{margin-top:2svh}
  .quiet-art.flow-art{inset:48% -14% 7% -9%}
- .quiet-flow h1{font-size:min(13.6vw,7.8svh)}
+ .quiet-flow h1{font-size:min(11.6vw,7.8svh)}
  .quiet-flow p,.quiet-flow .quiet-act{margin-top:14px}
 }
 @media (min-width:781px) and (max-aspect-ratio:4/5) {
@@ -94,6 +97,14 @@
  .quiet p{font-size:13px;line-height:1.6;margin-top:12px}
  .quiet .quiet-act{height:36px;font-size:12px;margin-top:16px}
  .quiet-foot{bottom:9px}
+}
+
+@media (orientation:landscape) and (max-width:1024px) and (max-height:374px){
+ .quiet-foot{bottom:calc(100% - 100svh + 9px)}
+}
+@media (orientation:landscape) and (max-width:1024px) and (max-height:319px){
+ /* Clear the case button and keep the label readable over the flow. */
+ .quiet-foot{left:auto;padding:2px 10px;border-radius:20px;background:rgb(255 255 255 / 85%)}
 }
 
 @media(min-width:781px){.site-nav .menu-trigger{display:none}}
