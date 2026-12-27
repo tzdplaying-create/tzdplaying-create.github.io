@@ -9,12 +9,7 @@
 .brand-mark>img{position:absolute;left:0;top:50%;transform:translateY(-50%);width:5.95em;height:auto;max-width:none}
 .nav-links a{color:var(--print);opacity:.84;font-size:14px;padding-inline:clamp(8px,1.12vw,24px);font-weight:450;transition:opacity .25s}
 .nav-links a:hover{opacity:1;color:inherit;background:transparent;text-decoration:underline;text-underline-offset:6px}
-.nav-pill-cta,.menu-trigger{color:inherit;font-weight:500;background:none;box-shadow:none}
-.nav-pill-cta{border:1px solid color-mix(in srgb,currentColor 33%,transparent);padding-inline:19px;font-size:14px;height:42px;gap:14px}
-.nav-pill-cta span{font:20px Arial,sans-serif;transition:transform .2s}
-.nav-pill-cta:hover{color:var(--sheet);background:var(--print)}
-.nav-pill-cta:hover span{transform:translate(2px,-2px)}
-.menu-trigger{padding-right:0}
+.menu-trigger{color:inherit;font-weight:500;background:none;box-shadow:none;padding-right:0}
 .menu-trigger:hover{background:transparent}
 .menu-trigger__plus:after,.menu-trigger__plus:before{background:currentColor}
 .quiet{
@@ -107,4 +102,8 @@
  .quiet-foot{left:auto;padding:2px 10px;border-radius:20px;background:rgb(255 255 255 / 85%)}
 }
 
-@media(min-width:781px){.site-nav .menu-trigger{display:none}}
+@media(min-width:781px){
+ .site-nav__inner{display:grid;grid-template-columns:1fr auto 1fr}
+ .brand-mark{justify-self:start}
+ .site-nav .menu-trigger{display:none}
+}

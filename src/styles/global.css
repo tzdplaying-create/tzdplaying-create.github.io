@@ -181,31 +181,6 @@ blockquote {
   box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.07);
 }
 
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.nav-pill-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 40px;
-  padding: 0 20px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #ffffff;
-  font-size: 13.5px;
-  font-weight: 600;
-  transition: background-color 200ms ease, transform 240ms var(--ease-expo);
-}
-
-.nav-pill-cta:hover {
-  background: var(--accent);
-  transform: translateY(-1px);
-}
-
 .menu-trigger {
   display: inline-flex;
   align-items: center;
@@ -1133,8 +1108,7 @@ blockquote {
     margin-left: 0;
   }
 
-  .nav-links,
-  .nav-pill-cta {
+  .nav-links {
     display: none;
   }
 

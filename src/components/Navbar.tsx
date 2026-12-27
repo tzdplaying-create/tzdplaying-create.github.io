@@ -132,22 +132,16 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="nav-right">
-            <a href="#contact" className="nav-pill-cta">
-              联系合作 <span aria-hidden="true">↗</span>
-            </a>
-
-            <button
-              type="button"
-              className="menu-trigger"
-              aria-expanded={menuOpen}
-              aria-controls="stagger-nav-panel"
-              onClick={() => setMenuOpen((v) => !v)}
-            >
-              <span>导航</span>
-              <span className="menu-trigger__plus" aria-hidden="true" />
-            </button>
-          </div>
+          <button
+            type="button"
+            className="menu-trigger"
+            aria-expanded={menuOpen}
+            aria-controls="stagger-nav-panel"
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            <span>导航</span>
+            <span className="menu-trigger__plus" aria-hidden="true" />
+          </button>
         </div>
       </header>
 
